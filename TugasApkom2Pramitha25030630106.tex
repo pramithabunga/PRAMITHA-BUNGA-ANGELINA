@@ -1,0 +1,460 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{LAPORAN PRAKTIKUM DAN EKSPLORASI EULER MATH TOOLBOX (EMT)}
+\eulersubheading{Pengenalan Cara Kerja EMT, Praktik Perintah Dasar, Penyelesaian}
+\begin{eulercomment}
+Latihan, dan Eksplorasi Lanjutan
+
+Nama : Pramitha Bunga Angelina\\
+NIM  : 25030630106\\
+Kelas: Matematika F
+
+\begin{eulercomment}
+\eulerheading{1. Pendahuluan dan Pengenalan Cara Kerja EMT}
+\begin{eulercomment}
+Euler Math Toolbox (disingkat EMT atau Euler) merupakan sistem
+komputasi matematika terintegrasi yang memadukan kernel numerik Euler
+dengan sistem aljabar komputer (CAS) Maxima.
+
+- Kernel Numerik \& GUI: Dikembangkan oleh Prof. R. Grothmann dari
+Universitas EichstÃ¤tt, Jerman, menggunakan bahasa matriks yang sangat
+efisien untuk perhitungan numerik, aljabar linear, statistika, serta
+grafik 2D dan 3D. - Komputasi Simbolik (Maxima): Terintegrasi langsung
+di latar belakang untuk perhitungan aljabar eksak, penyederhanaan
+ekspresi, pemfaktoran, limit, turunan, integral simbolik, dan
+aritmatika bilangan bulat presisi tak terbatas. - Dukungan Eksternal:
+Dapat dihubungkan dengan LaTeX (penulisan formula matematis), Povray
+(rendering grafik 3D fotorealistik), Tiny C Compiler (kompilasi kode C
+cepat), dan Python.
+
+Pintasan Keyboard Utama di EMT: [F1] membuka jendela bantuan (Help),
+[F5] mengedit teks komentar, [F9] membuka editor internal, [F11]
+mengatur tata letak jendela, [Ctrl]+[G] menyembunyikan jendela grafik,
+[TAB] beralih antara jendela teks dan grafik, serta
+[Shift]+[Ctrl]+[Enter] menyisipkan baris perintah baru.
+
+\begin{eulercomment}
+\eulerheading{2. Baris Perintah dan Penggunaan Variabel}
+\begin{eulercomment}
+EMT berorientasi pada baris perintah yang diawali tanda prompt '\textgreater{}'.
+Tanda titik koma (;) digunakan untuk menyembunyikan hasil output,
+sedangkan tanda koma (,) atau akhir baris mencetak hasil perhitungan
+ke layar. Pemisah desimal wajib menggunakan tanda titik (.).
+\end{eulercomment}
+\begin{eulerprompt}
+>r=1.25; pi*r^2, 2*pi*r
+\end{eulerprompt}
+\begin{euleroutput}
+  4.90873852123
+  7.85398163397
+\end{euleroutput}
+\begin{eulerprompt}
+>r := 1.25 // Menggunakan := sebagai operator assignment
+\end{eulerprompt}
+\begin{euleroutput}
+  1.25
+\end{euleroutput}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Latihan 1: Perhitungan Aritmatika Dasar dan Penggunaan Variabel}
+\begin{eulercomment}
+Menghitung luas permukaan dan volume tabung dengan jari-jari r = 7 cm dan
+tinggi t = 15 cm menggunakan perintah multibaris (...), serta menguji
+prioritas operator perpangkatan:
+\end{eulercomment}
+\begin{eulerprompt}
+>r := 7; t := 15; ...
+>luas_permukaan := 2 * pi * r * (r + t), ...
+>volume_tabung := pi * r^2 * t
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable luas not found!
+  Error in:
+  r := 7; t := 15; luas_permukaan := 2 * pi * r * (r + t), volum ...
+                                  ^
+\end{euleroutput}
+\begin{eulerprompt}
+>(25 * 4 + 18) / 2 - 3^3, 2^(3^2), (2^3)^2
+\end{eulerprompt}
+\begin{euleroutput}
+  32
+  512
+  64
+\end{euleroutput}
+\begin{eulercomment}
+\begin{eulercomment}
+\eulerheading{3. Fungsi Matematika dan Operator Referensi (%)}
+\begin{eulercomment}
+Fungsi trigonometri di EMT bekerja dalam satuan radian. Untuk menggunakan
+satuan derajat, tambahkan simbol derajat (Â°) atau tombol [F7]. Tanda '\%'
+merujuk pada hasil perhitungan sebelumnya dalam satu baris perintah yang sama.
+\end{eulercomment}
+\begin{eulerprompt}
+>sin(45Â°), cos(pi), log(sqrt(E))
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable Â not found!
+  Error in degree
+  Error in:
+  sin(45Â°), cos(pi), log(sqrt(E)) ...
+          ^
+\end{euleroutput}
+\begin{eulerprompt}
+>(sqrt(5)+1)/2, %^2-%+1 // Memeriksa solusi x^2-x+1=0
+\end{eulerprompt}
+\begin{euleroutput}
+  1.61803398875
+  2
+\end{euleroutput}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{Latihan 2: Eksplorasi Fungsi-Fungsi Matematika (Help -> Reference)}
+\begin{eulercomment}
+Praktik berbagai fungsi trigonometri, hiperbolik, logaritma, eksponensial,
+pembulatan, serta kombinatorika dan teori bilangan:
+\end{eulercomment}
+\begin{eulerprompt}
+>tan(60Â°), sin(30Â°)^2 + cos(30Â°)^2, arctan(1) * 4
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable Â not found!
+  Error in degree
+  Error in:
+  tan(60Â°), sin(30Â°)^2 + cos(30Â°)^2, arctan(1) * 4 ...
+          ^
+\end{euleroutput}
+\begin{eulerprompt}
+>sinh(1), cosh(1), cosh(1)^2 - sinh(1)^2
+\end{eulerprompt}
+\begin{euleroutput}
+  1.17520119364
+  1.54308063482
+  1
+\end{euleroutput}
+\begin{eulerprompt}
+>log10(1000), log(E^3), exp(2)
+\end{eulerprompt}
+\begin{euleroutput}
+  3
+  3
+  7.38905609893
+\end{euleroutput}
+\begin{eulerprompt}
+>round(pi, 4), floor(3.89), ceil(3.12), mod(29, 5)
+\end{eulerprompt}
+\begin{euleroutput}
+  3.1416
+  3
+  4
+  4
+\end{euleroutput}
+\begin{eulerprompt}
+>bin(10, 3), gcd(48, 180), lcm(12, 18) // Kombinasi C(10,3), FPB, dan KPK
+\end{eulerprompt}
+\begin{euleroutput}
+  120
+  12
+  36
+\end{euleroutput}
+\begin{eulercomment}
+\begin{eulercomment}
+\eulerheading{4. Konversi Satuan, Format Tampilan Nilai, dan Manajemen Variabel}
+\begin{eulercomment}
+EMT mengenali berbagai satuan fisika dan mengonversinya otomatis ke Sistem
+Internasional (SI), atau ke satuan tertentu menggunakan operator '-\textgreater{}'. Selain
+itu, presisi tampilan bilangan dapat diatur dengan short, long, longest,
+maupun fraction.
+\end{eulercomment}
+\begin{eulerprompt}
+>1miles, 4km -> miles, 4inch -> " mm"
+\end{eulerprompt}
+\begin{euleroutput}
+  1609.344
+  2.48548476895
+  101.6 mm
+\end{euleroutput}
+\begin{eulerprompt}
+>longest pi, short pi, fraction pi
+\end{eulerprompt}
+\begin{euleroutput}
+        3.141592653589793 
+  3.1416
+  312689/99532
+\end{euleroutput}
+\begin{eulerprompt}
+>1/7+1/4, fraction %
+\end{eulerprompt}
+\begin{euleroutput}
+  0.392857142857
+  11/28
+\end{euleroutput}
+\begin{eulercomment}
+Perintah listvar digunakan untuk memeriksa daftar variabel aktif di memori,
+dan remvalue digunakan untuk menghapus variabel tertentu:
+\end{eulercomment}
+\begin{eulerprompt}
+>a=4; b=15; c=2; D=sqrt(b^2/(a^2*4)-c/a); -b/(2*a)+D, -b/(2*a)-D
+\end{eulerprompt}
+\begin{euleroutput}
+  -0.138444501319
+  -3.61155549868
+\end{euleroutput}
+\begin{eulerprompt}
+>remvalue a,b,c,D
+\end{eulerprompt}
+\begin{eulercomment}
+\begin{eulercomment}
+\eulerheading{5. Matriks, Vektor, dan Bilangan Kompleks}
+\begin{eulercomment}
+Vektor dan matriks didefinisikan menggunakan kurung siku [...], koma (,)
+sebagai pemisah kolom, dan titik koma (;) sebagai pemisah baris. Bilangan
+imajiner dituliskan dengan huruf kapital I.
+\end{eulercomment}
+\begin{eulerprompt}
+>v=[4,5,6,3,2,1]; c=1:5; w=0:0.1:1; mean(w^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.35
+\end{euleroutput}
+\begin{eulerprompt}
+>A=[1,2,3;4,5,6;7,8,9]
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2             3 
+              4             5             6 
+              7             8             9 
+\end{euleroutput}
+\begin{eulerprompt}
+>z=2+3*I, re(z), im(z), conj(z), deg(arg(z))
+\end{eulerprompt}
+\begin{euleroutput}
+  2+3i
+  2
+  3
+  2-3i
+  56.309932474
+\end{euleroutput}
+\begin{eulerprompt}
+>sqrt(complex(-1))
+\end{eulerprompt}
+\begin{euleroutput}
+  0+1i
+\end{euleroutput}
+\begin{eulercomment}
+\begin{eulercomment}
+\eulerheading{6. Matematika Simbolik dengan Maxima}
+\begin{eulercomment}
+Perintah simbolik di EMT diawali dengan tanda '\&' (ekspresi simbolik), '::'
+(modus kompatibilitas Maxima), atau ':::' (sintaks asli Maxima). Penyimpanan
+ekspresi simbolik ke variabel menggunakan '\&=' dan substitusi nilai
+menggunakan kata kunci 'with'.
+\end{eulercomment}
+\begin{eulerprompt}
+>&expand((a+b)^2), &factor(x^2+5*x+6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              2            2
+                             b  + 2 a b + a
+  
+  
+                             (x + 2) (x + 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&solve(a*x^2+b*x+c,x) // Rumus abc simbolik
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       2                         2
+               - sqrt(b  - 4 a c) - b      sqrt(b  - 4 a c) - b
+          [x = ----------------------, x = --------------------]
+                        2 a                        2 a
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>p1 &= (x^3+1)/(x+1); &ratsimp(p1), &p1 with x=3
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2
+                                x  - x + 1
+  
+  
+                                    7
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&diff(p1,x), &integrate(p1,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2      3
+                             3 x      x  + 1
+                             ----- - --------
+                             x + 1          2
+                                     (x + 1)
+  
+  
+                               3      2
+                            2 x  - 3 x  + 6 x
+                            -----------------
+                                    6
+  
+\end{euleroutput}
+\begin{eulercomment}
+\begin{eulercomment}
+\eulerheading{7. Penyelesaian Soal Matematika dan Eksplorasi Lanjutan EMT}
+\begin{eulercomment}
+Bagian ini merupakan hasil pengerjaan soal-soal matematika serta eksplorasi
+fitur lanjutan berdasarkan dokumentasi Panduan EMT (euler\_en.pdf), mencakup
+aljabar, sistem persamaan linear, kalkulus, aljabar linear matriks, serta
+visualisasi grafik 2D dan 3D.
+
+\end{eulercomment}
+\eulersubheading{7.1 Aljabar dan Sistem Persamaan Linear}
+\begin{eulercomment}
+Soal 1: Menentukan akar-akar persamaan kuadrat 2x\textasciicircum{}2 - 7x + 3 = 0 secara
+simbolik maupun numerik, serta memfaktorkan polinomial x\textasciicircum{}3 - 6x\textasciicircum{}2 + 11x - 6.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve(2*x^2 - 7*x + 3 = 0, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                          1
+                              [x = 3, x = -]
+                                          2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>polysolve([3, -7, 2])
+\end{eulerprompt}
+\begin{euleroutput}
+  [ 0.5+0i ,  3+0i  ]
+\end{euleroutput}
+\begin{eulerprompt}
+>&factor(x^3 - 6*x^2 + 11*x - 6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         (x - 3) (x - 2) (x - 1)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Soal 2: Menyelesaikan sistem persamaan linear tiga variabel: 2x + y - z = 8,
+-3x - y + 2z = -11, dan -2x + y + 2z = -3.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve([2*x + y - z = 8, -3*x - y + 2*z = -11, -2*x + y + 2*z = -3], [x, y, z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                        [[x = 2, y = 3, z = - 1]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{7.2 Kalkulus: Limit, Turunan, dan Integral Tentu}
+\begin{eulercomment}
+Soal 3: Menghitung limit (sin(3x))/x untuk x -\textgreater{} 0, turunan pertama dan
+kedua dari f(x) = x\textasciicircum{}3 e\textasciicircum{}(-x), serta membandingkan integral tentu simbolik
+dan numerik dari (x\textasciicircum{}2 + 2x) pada interval [0, 3].
+\end{eulercomment}
+\begin{eulerprompt}
+>&limit(sin(3*x)/x, x, 0)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>f &= x^3 * exp(-x);
+>&diff(f, x) // Turunan pertama
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              2  - x    3  - x
+                           3 x  E    - x  E
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&diff(f, x, 2) // Turunan kedua
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       3  - x      2  - x        - x
+                      x  E    - 6 x  E    + 6 x E
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&integrate(x^2 + 2*x, x, 0, 3), integrate("x^2 + 2*x", 0, 3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    18
+  
+  18
+\end{euleroutput}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{7.3 Aljabar Linear dan Operasi Matriks}
+\begin{eulercomment}
+Soal 4: Menghitung determinan, invers matriks dalam bentuk pecahan, perkalian
+matriks M . M\textasciicircum{}(-1), dan nilai eigen dari matriks M = [4, 2; 1, 3].
+\end{eulercomment}
+\begin{eulerprompt}
+>M := [4, 2; 1, 3]; det(M)
+\end{eulerprompt}
+\begin{euleroutput}
+  10
+\end{euleroutput}
+\begin{eulerprompt}
+>fracprint(inv(M))
+\end{eulerprompt}
+\begin{euleroutput}
+       3/10      -1/5 
+      -1/10       2/5 
+\end{euleroutput}
+\begin{eulerprompt}
+>M . inv(M)
+\end{eulerprompt}
+\begin{euleroutput}
+              1             0 
+              0             1 
+\end{euleroutput}
+\begin{eulerprompt}
+>re(eigenvalues(M))
+\end{eulerprompt}
+\begin{euleroutput}
+  [5,  2]
+\end{euleroutput}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{7.4 Visualisasi Grafik 2D dan 3D}
+\begin{eulercomment}
+Soal 5 (Grafik 2D): Memplot fungsi f(x) = sin(x) dan g(x) = cos(x) pada
+interval [0, 2*pi] menggunakan plot2d dan labelbox.
+image: grafik\_2d\_sin\_cos.png
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("sin(x)", 0, 2*pi, color=blue, thickness=2, title="Grafik Fungsi Sinus dan Cosinus", xl="x (radian)", yl="y"); ...
+>plot2d("cos(x)", >add, color=red, style="--", thickness=2); ...
+>labelbox(["sin(x)", "cos(x)"], colors=[blue, red], styles=["-", "--"]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom2Pramitha25030630106-001.png}
+\begin{eulercomment}
+Soal 6 (Grafik 3D): Memplot permukaan tiga dimensi f(x, y) = sin(sqrt(x\textasciicircum{}2 + y\textasciicircum{}2))
+pada domain [-6, 6] x [-6, 6] menggunakan plot3d dengan pewarnaan spektral.
+image: grafik\_3d\_gelombang.png
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("sin(sqrt(x^2+y^2))", r=6, >hue, >spectral, n=80, title="Grafik 3D Gelombang Melingkar"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom2Pramitha25030630106-002.png}
+\end{eulernotebook}
+\end{document}

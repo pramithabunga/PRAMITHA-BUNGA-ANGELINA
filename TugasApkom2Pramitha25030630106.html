@@ -1,0 +1,372 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+
+<head>
+<title>LAPORAN PRAKTIKUM DAN EKSPLORASI EULER MATH TOOLBOX (EMT)</title>
+<style type="text/css">
+body { width : 700px; font-family: arial, sans-serif; font-size: 10pt; margin: 20px; margin-left: auto; margin-right: auto; }
+pre { font-family : "Courier New", monospace; background: #EEE; padding: 10px; margin-left: 15%; }
+pre.output { color: #000; background:none; margin-left: 5%; }
+pre.udf { color : #006; margin-left: 0; }
+pre.prompt { color : #700; margin-left: 0; }
+pre.comment { color : #040; background: none; margin-left: 7%; }
+p.comment { color : #040; margin-left: 5%; margin-right: 5%; }
+p.indentedcomment { color : #040; margin-left: 10%; }
+h1.title { font-family : arial, sans-serif; text-align : right; font-size : 24pt; padding-bottom: 5pt; }
+h1.comment, h1.comment a { font-family : arial, sans-serif; text-align : right; font-size : 16pt; color : #000; }
+h1.comment, h2.comment a { font-family : arial, sans-serif; text-align : right; font-size : 12pt; color : #000; }
+h1.title, h1.comment, h2.comment { border-bottom: 2px solid #e9b06e; }
+ul.comment { font-family : arial, sans-serif; font-size : 10pt; color : #040; margin-left: 10%; margin-right: 10%; padding-left:0; }
+img.euler { }
+p.image { text-align:center; margin-left:50px; }
+a:link { color:#448; font-weight:bolder; text-decoration:none; }
+a:visited { color:#446; font-weight:bolder; text-decoration:none; }
+</style>
+</head>
+
+<body>
+<h1 class="title">LAPORAN PRAKTIKUM DAN EKSPLORASI EULER MATH TOOLBOX (EMT)</h1>
+<pre class="comment">Latihan, dan Eksplorasi Lanjutan
+
+Nama : Pramitha Bunga Angelina
+NIM  : 25030630106
+Kelas: Matematika F
+</pre>
+<h1 class="comment"><a name="1._Pendahuluan_dan_Pengenalan_Cara_Kerja_EMT">1. Pendahuluan dan Pengenalan Cara Kerja EMT</a></h1>
+<pre class="comment">Euler Math Toolbox (disingkat EMT atau Euler) merupakan sistem
+komputasi matematika terintegrasi yang memadukan kernel numerik Euler
+dengan sistem aljabar komputer (CAS) Maxima.
+
+- Kernel Numerik &amp; GUI: Dikembangkan oleh Prof. R. Grothmann dari
+Universitas EichstÃ¤tt, Jerman, menggunakan bahasa matriks yang sangat
+efisien untuk perhitungan numerik, aljabar linear, statistika, serta
+grafik 2D dan 3D. - Komputasi Simbolik (Maxima): Terintegrasi langsung
+di latar belakang untuk perhitungan aljabar eksak, penyederhanaan
+ekspresi, pemfaktoran, limit, turunan, integral simbolik, dan
+aritmatika bilangan bulat presisi tak terbatas. - Dukungan Eksternal:
+Dapat dihubungkan dengan LaTeX (penulisan formula matematis), Povray
+(rendering grafik 3D fotorealistik), Tiny C Compiler (kompilasi kode C
+cepat), dan Python.
+
+Pintasan Keyboard Utama di EMT: [F1] membuka jendela bantuan (Help),
+[F5] mengedit teks komentar, [F9] membuka editor internal, [F11]
+mengatur tata letak jendela, [Ctrl]+[G] menyembunyikan jendela grafik,
+[TAB] beralih antara jendela teks dan grafik, serta
+[Shift]+[Ctrl]+[Enter] menyisipkan baris perintah baru.
+</pre>
+<h1 class="comment"><a name="2._Baris_Perintah_dan_Penggunaan_Variabel">2. Baris Perintah dan Penggunaan Variabel</a></h1>
+<pre class="comment">EMT berorientasi pada baris perintah yang diawali tanda prompt '&gt;'.
+Tanda titik koma (;) digunakan untuk menyembunyikan hasil output,
+sedangkan tanda koma (,) atau akhir baris mencetak hasil perhitungan
+ke layar. Pemisah desimal wajib menggunakan tanda titik (.).
+</pre>
+<pre class="prompt">&gt;r=1.25; pi*r^2, 2*pi*r
+</pre>
+<pre class="output">4.90873852123
+7.85398163397
+</pre>
+<pre class="prompt">&gt;r := 1.25 // Menggunakan := sebagai operator assignment
+</pre>
+<pre class="output">1.25
+</pre>
+<h2 class="comment">Latihan 1: Perhitungan Aritmatika Dasar dan Penggunaan Variabel</h2>
+<pre class="comment">Menghitung luas permukaan dan volume tabung dengan jari-jari r = 7 cm dan
+tinggi t = 15 cm menggunakan perintah multibaris (...), serta menguji
+prioritas operator perpangkatan:
+</pre>
+<pre class="prompt">&gt;r := 7; t := 15; ...
+ luas_permukaan := 2 * pi * r * (r + t), ...
+ volume_tabung := pi * r^2 * t
+</pre>
+<pre class="output">Variable luas not found!
+Error in:
+r := 7; t := 15; luas_permukaan := 2 * pi * r * (r + t), volum ...
+                                ^
+</pre>
+<pre class="prompt">&gt;(25 * 4 + 18) / 2 - 3^3, 2^(3^2), (2^3)^2
+</pre>
+<pre class="output">32
+512
+64
+</pre>
+<h1 class="comment"><a name="3._Fungsi_Matematika_dan_Operator_Referensi_(%)">3. Fungsi Matematika dan Operator Referensi (%)</a></h1>
+<pre class="comment">Fungsi trigonometri di EMT bekerja dalam satuan radian. Untuk menggunakan
+satuan derajat, tambahkan simbol derajat (Â°) atau tombol [F7]. Tanda '%'
+merujuk pada hasil perhitungan sebelumnya dalam satu baris perintah yang sama.
+</pre>
+<pre class="prompt">&gt;sin(45Â°), cos(pi), log(sqrt(E))
+</pre>
+<pre class="output">Variable Â not found!
+Error in degree
+Error in:
+sin(45Â°), cos(pi), log(sqrt(E)) ...
+        ^
+</pre>
+<pre class="prompt">&gt;(sqrt(5)+1)/2, %^2-%+1 // Memeriksa solusi x^2-x+1=0
+</pre>
+<pre class="output">1.61803398875
+2
+</pre>
+<h2 class="comment">Latihan 2: Eksplorasi Fungsi-Fungsi Matematika (Help -> Reference)</h2>
+<pre class="comment">Praktik berbagai fungsi trigonometri, hiperbolik, logaritma, eksponensial,
+pembulatan, serta kombinatorika dan teori bilangan:
+</pre>
+<pre class="prompt">&gt;tan(60Â°), sin(30Â°)^2 + cos(30Â°)^2, arctan(1) * 4
+</pre>
+<pre class="output">Variable Â not found!
+Error in degree
+Error in:
+tan(60Â°), sin(30Â°)^2 + cos(30Â°)^2, arctan(1) * 4 ...
+        ^
+</pre>
+<pre class="prompt">&gt;sinh(1), cosh(1), cosh(1)^2 - sinh(1)^2
+</pre>
+<pre class="output">1.17520119364
+1.54308063482
+1
+</pre>
+<pre class="prompt">&gt;log10(1000), log(E^3), exp(2)
+</pre>
+<pre class="output">3
+3
+7.38905609893
+</pre>
+<pre class="prompt">&gt;round(pi, 4), floor(3.89), ceil(3.12), mod(29, 5)
+</pre>
+<pre class="output">3.1416
+3
+4
+4
+</pre>
+<pre class="prompt">&gt;bin(10, 3), gcd(48, 180), lcm(12, 18) // Kombinasi C(10,3), FPB, dan KPK
+</pre>
+<pre class="output">120
+12
+36
+</pre>
+<h1 class="comment"><a name="4._Konversi_Satuan,_Format_Tampilan_Nilai,_dan_Manajemen_Variabel">4. Konversi Satuan, Format Tampilan Nilai, dan Manajemen Variabel</a></h1>
+<pre class="comment">EMT mengenali berbagai satuan fisika dan mengonversinya otomatis ke Sistem
+Internasional (SI), atau ke satuan tertentu menggunakan operator '-&gt;'. Selain
+itu, presisi tampilan bilangan dapat diatur dengan short, long, longest,
+maupun fraction.
+</pre>
+<pre class="prompt">&gt;1miles, 4km -&gt; miles, 4inch -&gt; " mm"
+</pre>
+<pre class="output">1609.344
+2.48548476895
+101.6 mm
+</pre>
+<pre class="prompt">&gt;longest pi, short pi, fraction pi
+</pre>
+<pre class="output">      3.141592653589793 
+3.1416
+312689/99532
+</pre>
+<pre class="prompt">&gt;1/7+1/4, fraction %
+</pre>
+<pre class="output">0.392857142857
+11/28
+</pre>
+<pre class="comment">Perintah listvar digunakan untuk memeriksa daftar variabel aktif di memori,
+dan remvalue digunakan untuk menghapus variabel tertentu:
+</pre>
+<pre class="prompt">&gt;a=4; b=15; c=2; D=sqrt(b^2/(a^2*4)-c/a); -b/(2*a)+D, -b/(2*a)-D
+</pre>
+<pre class="output">-0.138444501319
+-3.61155549868
+</pre>
+<pre class="prompt">&gt;remvalue a,b,c,D
+</pre>
+<h1 class="comment"><a name="5._Matriks,_Vektor,_dan_Bilangan_Kompleks">5. Matriks, Vektor, dan Bilangan Kompleks</a></h1>
+<pre class="comment">Vektor dan matriks didefinisikan menggunakan kurung siku [...], koma (,)
+sebagai pemisah kolom, dan titik koma (;) sebagai pemisah baris. Bilangan
+imajiner dituliskan dengan huruf kapital I.
+</pre>
+<pre class="prompt">&gt;v=[4,5,6,3,2,1]; c=1:5; w=0:0.1:1; mean(w^2)
+</pre>
+<pre class="output">0.35
+</pre>
+<pre class="prompt">&gt;A=[1,2,3;4,5,6;7,8,9]
+</pre>
+<pre class="output">            1             2             3 
+            4             5             6 
+            7             8             9 
+</pre>
+<pre class="prompt">&gt;z=2+3*I, re(z), im(z), conj(z), deg(arg(z))
+</pre>
+<pre class="output">2+3i
+2
+3
+2-3i
+56.309932474
+</pre>
+<pre class="prompt">&gt;sqrt(complex(-1))
+</pre>
+<pre class="output">0+1i
+</pre>
+<h1 class="comment"><a name="6._Matematika_Simbolik_dengan_Maxima">6. Matematika Simbolik dengan Maxima</a></h1>
+<pre class="comment">Perintah simbolik di EMT diawali dengan tanda '&amp;' (ekspresi simbolik), '::'
+(modus kompatibilitas Maxima), atau ':::' (sintaks asli Maxima). Penyimpanan
+ekspresi simbolik ke variabel menggunakan '&amp;=' dan substitusi nilai
+menggunakan kata kunci 'with'.
+</pre>
+<pre class="prompt">&gt;&amp;expand((a+b)^2), &amp;factor(x^2+5*x+6)
+</pre>
+<pre class="output">
+                            2            2
+                           b  + 2 a b + a
+
+
+                           (x + 2) (x + 3)
+
+</pre>
+<pre class="prompt">&gt;&amp;solve(a*x^2+b*x+c,x) // Rumus abc simbolik
+</pre>
+<pre class="output">
+                     2                         2
+             - sqrt(b  - 4 a c) - b      sqrt(b  - 4 a c) - b
+        [x = ----------------------, x = --------------------]
+                      2 a                        2 a
+
+</pre>
+<pre class="prompt">&gt;p1 &amp;= (x^3+1)/(x+1); &amp;ratsimp(p1), &amp;p1 with x=3
+</pre>
+<pre class="output">
+                               2
+                              x  - x + 1
+
+
+                                  7
+
+</pre>
+<pre class="prompt">&gt;&amp;diff(p1,x), &amp;integrate(p1,x)
+</pre>
+<pre class="output">
+                              2      3
+                           3 x      x  + 1
+                           ----- - --------
+                           x + 1          2
+                                   (x + 1)
+
+
+                             3      2
+                          2 x  - 3 x  + 6 x
+                          -----------------
+                                  6
+
+</pre>
+<h1 class="comment"><a name="7._Penyelesaian_Soal_Matematika_dan_Eksplorasi_Lanjutan_EMT">7. Penyelesaian Soal Matematika dan Eksplorasi Lanjutan EMT</a></h1>
+<pre class="comment">Bagian ini merupakan hasil pengerjaan soal-soal matematika serta eksplorasi
+fitur lanjutan berdasarkan dokumentasi Panduan EMT (euler_en.pdf), mencakup
+aljabar, sistem persamaan linear, kalkulus, aljabar linear matriks, serta
+visualisasi grafik 2D dan 3D.
+</pre>
+<h2 class="comment">7.1 Aljabar dan Sistem Persamaan Linear</h2>
+<pre class="comment">Soal 1: Menentukan akar-akar persamaan kuadrat 2x^2 - 7x + 3 = 0 secara
+simbolik maupun numerik, serta memfaktorkan polinomial x^3 - 6x^2 + 11x - 6.
+</pre>
+<pre class="prompt">&gt;&amp;solve(2*x^2 - 7*x + 3 = 0, x)
+</pre>
+<pre class="output">
+                                        1
+                            [x = 3, x = -]
+                                        2
+
+</pre>
+<pre class="prompt">&gt;polysolve([3, -7, 2])
+</pre>
+<pre class="output">[ 0.5+0i ,  3+0i  ]
+</pre>
+<pre class="prompt">&gt;&amp;factor(x^3 - 6*x^2 + 11*x - 6)
+</pre>
+<pre class="output">
+                       (x - 3) (x - 2) (x - 1)
+
+</pre>
+<pre class="comment">Soal 2: Menyelesaikan sistem persamaan linear tiga variabel: 2x + y - z = 8,
+-3x - y + 2z = -11, dan -2x + y + 2z = -3.
+</pre>
+<pre class="prompt">&gt;&amp;solve([2*x + y - z = 8, -3*x - y + 2*z = -11, -2*x + y + 2*z = -3], [x, y, z])
+</pre>
+<pre class="output">
+                      [[x = 2, y = 3, z = - 1]]
+
+</pre>
+<h2 class="comment">7.2 Kalkulus: Limit, Turunan, dan Integral Tentu</h2>
+<pre class="comment">Soal 3: Menghitung limit (sin(3x))/x untuk x -&gt; 0, turunan pertama dan
+kedua dari f(x) = x^3 e^(-x), serta membandingkan integral tentu simbolik
+dan numerik dari (x^2 + 2x) pada interval [0, 3].
+</pre>
+<pre class="prompt">&gt;&amp;limit(sin(3*x)/x, x, 0)
+</pre>
+<pre class="output">
+                                  3
+
+</pre>
+<pre class="prompt">&gt;f &amp;= x^3 * exp(-x);
+&gt;&amp;diff(f, x) // Turunan pertama
+</pre>
+<pre class="output">
+                            2  - x    3  - x
+                         3 x  E    - x  E
+
+</pre>
+<pre class="prompt">&gt;&amp;diff(f, x, 2) // Turunan kedua
+</pre>
+<pre class="output">
+                     3  - x      2  - x        - x
+                    x  E    - 6 x  E    + 6 x E
+
+</pre>
+<pre class="prompt">&gt;&amp;integrate(x^2 + 2*x, x, 0, 3), integrate("x^2 + 2*x", 0, 3)
+</pre>
+<pre class="output">
+                                  18
+
+18
+</pre>
+<h2 class="comment">7.3 Aljabar Linear dan Operasi Matriks</h2>
+<pre class="comment">Soal 4: Menghitung determinan, invers matriks dalam bentuk pecahan, perkalian
+matriks M . M^(-1), dan nilai eigen dari matriks M = [4, 2; 1, 3].
+</pre>
+<pre class="prompt">&gt;M := [4, 2; 1, 3]; det(M)
+</pre>
+<pre class="output">10
+</pre>
+<pre class="prompt">&gt;fracprint(inv(M))
+</pre>
+<pre class="output">     3/10      -1/5 
+    -1/10       2/5 
+</pre>
+<pre class="prompt">&gt;M . inv(M)
+</pre>
+<pre class="output">            1             0 
+            0             1 
+</pre>
+<pre class="prompt">&gt;re(eigenvalues(M))
+</pre>
+<pre class="output">[5,  2]
+</pre>
+<h2 class="comment">7.4 Visualisasi Grafik 2D dan 3D</h2>
+<pre class="comment">Soal 5 (Grafik 2D): Memplot fungsi f(x) = sin(x) dan g(x) = cos(x) pada
+interval [0, 2*pi] menggunakan plot2d dan labelbox.
+image: grafik_2d_sin_cos.png
+</pre>
+<pre class="prompt">&gt;plot2d("sin(x)", 0, 2*pi, color=blue, thickness=2, title="Grafik Fungsi Sinus dan Cosinus", xl="x (radian)", yl="y"); ...
+ plot2d("cos(x)", &gt;add, color=red, style="--", thickness=2); ...
+ labelbox(["sin(x)", "cos(x)"], colors=[blue, red], styles=["-", "--"]):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasApkom2Pramitha25030630106-001.png" width="448" height="448" alt="TugasApkom2Pramitha25030630106" />
+</p>
+<pre class="comment">Soal 6 (Grafik 3D): Memplot permukaan tiga dimensi f(x, y) = sin(sqrt(x^2 + y^2))
+pada domain [-6, 6] x [-6, 6] menggunakan plot3d dengan pewarnaan spektral.
+image: grafik_3d_gelombang.png
+</pre>
+<pre class="prompt">&gt;plot3d("sin(sqrt(x^2+y^2))", r=6, &gt;hue, &gt;spectral, n=80, title="Grafik 3D Gelombang Melingkar"):
+</pre>
+<p class="image">
+<img class="euler" src="images/TugasApkom2Pramitha25030630106-002.png" width="448" height="448" alt="TugasApkom2Pramitha25030630106" />
+</p>
+</body>
+</html>

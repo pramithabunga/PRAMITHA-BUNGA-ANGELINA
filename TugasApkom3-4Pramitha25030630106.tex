@@ -1,0 +1,1878 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{TUGAS EULER MATH TOOLBOX (EMT) - MATERI ALJABAR}
+\begin{eulercomment}
+LAPORAN EKSPLORASI DAN PENYELESAIAN SOAL ALJABAR MENGGUNAKAN EMT
+
+Nama : Pramitha Bunga Angelina\\
+NIM  : 25030630106\\
+Kelas: Matematika F
+
+Dokumen notebook ini disusun sebagai hasil praktik mandiri dan
+eksplorasi fitur komputasi aljabar pada Euler Math Toolbox (EMT).
+Pembahasan mencakup konsep dasar, sintaks numerik maupun simbolik
+(Maxima), visualisasi grafik, penyelesaian soal latihan buku, serta
+pengecekan hasil perhitungan.
+
+\begin{eulercomment}
+\eulerheading{DAFTAR ISI MATERI}
+\begin{eulercomment}
+A. Pengantar Antarmuka \& Aturan Operasi Dasar EMT\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ B. Eksponen Negatif & Konversi Notasi Ilmiah (Latihan R.2)
+ C. Operasi Polinom & Pemfaktoran Aljabar (Latihan R.3 & R.4)
+ D. Penyelesaian Persamaan & Pecahan Rasional (Latihan R.5 & R.6)
+ E. Fungsi, Komposisi Fungsi, & Visualisasi Grafik (Latihan 2.3)
+ F. Operasi Bilangan Kompleks (Latihan 3.1)
+ G. Persamaan Kuadrat & Analisis Titik Potong Kurva (Latihan 3.2)
+ H. Pertidaksamaan & Nilai Mutlak (Latihan 3.5)
+ I. Sistem Persamaan Linear, Vektor, & Matriks (Latihan 9.2 & 9.6)
+ J. Penerapan Aljabar & Matematika Keuangan (Latihan R.2)
+ K. Eksplorasi Fitur Tambahan EMT & Bentuk Akar (Latihan R.7)
+ L. Kesimpulan & Daftar Pustaka
+\end{eulerttcomment}
+\begin{eulercomment}
+
+\begin{eulercomment}
+\eulerheading{A. PENGANTAR ANTARMUKA DAN ATURAN OPERASI DASAR EMT}
+\begin{eulercomment}
+Euler Math Toolbox (EMT) mengintegrasikan perhitungan numerik presisi
+tinggi, visualisasi grafik 2D/3D, serta sistem aljabar komputer (CAS)
+berbasis Maxima untuk manipulasi bentuk simbolik.
+
+Beberapa aturan penulisan sintaks dasar di EMT:\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - Operator aritmetika standar: + (tambah), - (kurang), * (kali
+\end{eulerttcomment}
+\begin{eulercomment}
+elemen),   / (bagi), dan \textasciicircum{} (pangkat).\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - Operator titik (.) digunakan khusus untuk perkalian matriks.
+ - Tanda := dipakai untuk mendefinisikan nilai variabel atau fungsi.
+ - Tanda titik koma (;) di akhir baris berfungsi menyembunyikan
+\end{eulerttcomment}
+\begin{eulercomment}
+keluaran.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - Perintah yang diawali tanda & akan dieksekusi secara simbolik oleh
+\end{eulerttcomment}
+\begin{eulercomment}
+Maxima.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - Tanda % memanggil kembali hasil evaluasi dari baris perintah
+\end{eulerttcomment}
+\begin{eulercomment}
+sebelumnya.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ latex: a^\{m\} \(\backslash\)cdot a^\{n\} = a^\{m+n\}, \(\backslash\)quad (a^\{m\})^\{n\} = a^\{mn\}, \(\backslash\)quad
+\end{eulerttcomment}
+\begin{eulercomment}
+a\textasciicircum{}\{-n\} = \textbackslash{}frac\{1\}\{a\textasciicircum{}n\} \textbackslash{} (a \textbackslash{}ne 0)
+
+\end{eulercomment}
+\eulersubheading{Contoh Praktik Dasar & Eksplorasi Awal}
+\begin{eulerprompt}
+>a:=3; b:=5; pi*a^2*b/3
+\end{eulerprompt}
+\begin{euleroutput}
+  47.1238898038
+\end{euleroutput}
+\begin{eulercomment}
+Perhitungan volume kerucut dengan jari-jari a=3 dan tinggi b=5 menghasilkan 47.1238898038.
+\end{eulercomment}
+\begin{eulerprompt}
+>2/5 + 3/8, fraction %
+\end{eulerprompt}
+\begin{euleroutput}
+  0.775
+  31/40
+\end{euleroutput}
+\begin{eulercomment}
+EMT menampilkan hasil desimal 0.775 dan mengubahnya menjadi pecahan 31/40 melalui perintah fraction.
+\end{eulercomment}
+\begin{eulerprompt}
+>sin(pi/3), cos(pi/6), sqrt(144), 6!
+\end{eulerprompt}
+\begin{euleroutput}
+  0.866025403784
+  0.866025403784
+  12
+  720
+\end{euleroutput}
+\begin{eulercomment}
+Nilai fungsi trigonometri (dalam radian), akar kuadrat, dan faktorial berturut-turut adalah 0.866025, 0.866025, 12, dan 720.
+\end{eulercomment}
+\begin{eulerprompt}
+>&expand((2*x-5)^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                             4 x  - 20 x + 25
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&factor(x^2-25)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 5) (x + 5)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Perintah expand menjabarkan bentuk kuadrat, sedangkan factor menguraikan kembali selisih dua kuadrat.
+
+\end{eulercomment}
+\eulersubheading{Eksplorasi Bentuk Aljabar Berpangkat dari Notebook Contoh}
+\begin{eulerformula}
+\[
+6x^{-3}y^5 \cdot (-7x^2y^{-9}) = -\frac{42}{xy^4}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>&6*x^(-3)*y^5*(-7)*x^2*y^(-9)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     42
+                                  - ----
+                                       4
+                                    x y
+  
+\end{euleroutput}
+\begin{eulercomment}
+Dengan syarat x dan y tidak sama dengan nol, pangkat variabel dijumlahkan sehingga menghasilkan pangkat negatif yang diubah ke penyebut.
+\end{eulercomment}
+\begin{eulerprompt}
+>&expand((6*x^(-3)+y^5)*(-7*x^2-y^(-9)))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            2  5   1      6     42
+                       - 7 x  y  - -- - ----- - --
+                                    4    3  9   x
+                                   y    x  y
+  
+\end{euleroutput}
+\begin{eulercomment}
+Perkalian dua suku aljabar dijabarkan menggunakan sifat distributif.
+
+\begin{eulercomment}
+\eulerheading{B. EKSPONEN NEGATIF DAN KONVERSI NOTASI ILMIAH}
+\begin{eulercomment}
+Bilangan berpangkat negatif dapat diubah menjadi bentuk pangkat
+positif dengan memindahkan posisi basisnya (pembilang menjadi penyebut
+atau sebaliknya). Sementara itu, notasi ilmiah menuliskan bilangan ke
+dalam bentuk a x 10\textasciicircum{}n dengan syarat 1 \textless{}= \textbar{}a\textbar{} \textless{} 10.
+
+\end{eulercomment}
+\eulersubheading{B.1 Penyederhanaan Eksponen Negatif (Latihan R.2)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 1 — R.2 Tentukan bentuk pangkat positif dari:
+ latex: 3^\{-7\}
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&ratsimp(3^(-7))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    1
+                                   ----
+                                   2187
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Hasilnya adalah 1/2187 karena pangkat negatif diubah
+menjadi pecahan 1/(3\textasciicircum{}7).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 3 — R.2 Tentukan bentuk pangkat positif dari:
+ latex: \(\backslash\)frac\{x^\{-5\}\}\{y^\{-4\}\}
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&ratsimp(x^(-5)/y^(-4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     4
+                                    y
+                                    --
+                                     5
+                                    x
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Dengan syarat x, y != 0, hasil penyederhanaannya adalah y\textasciicircum{}4 / x\textasciicircum{}5.
+
+\end{eulercomment}
+\eulersubheading{Soal 4 — R.2}
+\begin{eulercomment}
+Tentukan bentuk pangkat positif dari:\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ latex: \(\backslash\)frac\{a^\{-2\}\}\{b^\{-8\}\}
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&ratsimp(a^(-2)/b^(-8))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     8
+                                    b
+                                    --
+                                     2
+                                    a
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Dengan syarat a, b != 0, hasil penyederhanaannya adalah b\textasciicircum{}8 / a\textasciicircum{}2.
+
+\end{eulercomment}
+\eulersubheading{Soal 5 — R.2}
+\begin{eulercomment}
+Tentukan bentuk pangkat positif dari:\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ latex: \(\backslash\)frac\{m^\{-1\}n^\{-12\}\}\{t^\{-6\}\}
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&ratsimp(m^(-1)*n^(-12)/t^(-6))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    6
+                                   t
+                                  -----
+                                     12
+                                  m n
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Dengan syarat m, n, t != 0, hasil penyederhanaannya adalah t\textasciicircum{}6 / (m * n\textasciicircum{}12).
+
+\end{eulercomment}
+\eulersubheading{Soal 6 — R.2}
+\begin{eulercomment}
+Tentukan bentuk pangkat positif dari:\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ latex: \(\backslash\)frac\{x^\{-9\}y^\{-17\}\}\{z^\{-11\}\}
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&ratsimp(x^(-9)*y^(-17)/z^(-11))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    11
+                                   z
+                                  ------
+                                   9  17
+                                  x  y
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Dengan syarat x, y, z != 0, hasil penyederhanaannya
+adalah z\textasciicircum{}11 / (x\textasciicircum{}9 * y\textasciicircum{}17).
+
+\end{eulercomment}
+\eulersubheading{B.2 Konversi ke Notasi Ilmiah (Latihan R.2)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 51 — R.2 Nyatakan dalam notasi ilmiah: 16.500.000
+\end{eulerttcomment}
+\begin{eulerprompt}
+>16500000/(10^7)
+\end{eulerprompt}
+\begin{euleroutput}
+  1.65
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Koefisien a = 1.65 dan eksponen n = 7, sehingga ditulis
+1,65 x 10\textasciicircum{}7.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 52 — R.2 Nyatakan dalam notasi ilmiah: 359.000
+\end{eulerttcomment}
+\begin{eulerprompt}
+>359000/(10^5)
+\end{eulerprompt}
+\begin{euleroutput}
+  3.59
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Koefisien a = 3.59 dan eksponen n = 5, sehingga ditulis
+3,59 x 10\textasciicircum{}5.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 53 — R.2 Nyatakan dalam notasi ilmiah: 0,000000437
+\end{eulerttcomment}
+\begin{eulerprompt}
+>4.37e-07/(10^-7)
+\end{eulerprompt}
+\begin{euleroutput}
+  4.37
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Pergeseran koma 7 langkah ke kanan menghasilkan bentuk
+4,37 x 10\textasciicircum{}(-7).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 54 — R.2 Nyatakan dalam notasi ilmiah: 0,0056
+\end{eulerttcomment}
+\begin{eulerprompt}
+>0.0056/(10^-3)
+\end{eulerprompt}
+\begin{euleroutput}
+  5.6
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Pergeseran koma 3 langkah ke kanan menghasilkan bentuk
+5,6 x 10\textasciicircum{}(-3).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 55 — R.2 Nyatakan dalam notasi ilmiah: 234.600.000.000
+\end{eulerttcomment}
+\begin{eulerprompt}
+>234600000000/(10^11)
+\end{eulerprompt}
+\begin{euleroutput}
+  2.346
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Koefisien a = 2.346 dan eksponen n = 11, sehingga ditulis 2,346 x 10\textasciicircum{}11.
+
+\begin{eulercomment}
+\eulerheading{C. OPERASI POLINOM DAN PEMFAKTORAN ALJABAR}
+\begin{eulercomment}
+Operasi perkalian pada suku banyak (polinom) memanfaatkan sifat
+distributif, sedangkan pemfaktoran menguraikan kembali polinom menjadi
+perkalian faktor-faktor penyusunnya.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ latex: (a+b)^2 = a^2 + 2ab + b^2, \(\backslash\)qquad a^2 - b^2 = (a-b)(a+b)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&expand((3*x-2)*(x+4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                             3 x  + 10 x - 8
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&factor(3*x^2+10*x-8)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            (x + 4) (3 x - 2)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Perintah expand dan factor menunjukkan bahwa penjabaran dan
+pemfaktoran merupakan dua operasi yang saling berkebalikan.
+
+\end{eulercomment}
+\eulersubheading{C.1 Perkalian Polinom (Latihan R.3)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 20 — R.3: (z + 4)(z - 2)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&expand((z+4)*(z-2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                               z  + 2 z - 8
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Hasil penjabaran distributif adalah z\textasciicircum{}2 + 2z - 8.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 21 — R.3: (x + 6)(x + 3)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&expand((x+6)*(x+3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               2
+                              x  + 9 x + 18
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Hasil penjabaran distributif adalah x\textasciicircum{}2 + 9x + 18.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 22 — R.3: (a - 8)(a - 1)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&expand((a-8)*(a-1))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                               a  - 9 a + 8
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Hasil penjabaran distributif adalah a\textasciicircum{}2 - 9a + 8.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 27 — R.3: (x + 3)^2
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&expand((x+3)^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                               x  + 6 x + 9
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Menggunakan rumus kuadrat binomial, diperoleh x\textasciicircum{}2 + 6x +
+9.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 37 — R.3: (n + 6)(n - 6)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&expand((n+6)*(n-6))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  2
+                                 n  - 36
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Menggunakan pola selisih dua kuadrat, diperoleh n\textasciicircum{}2 -
+36.
+
+\end{eulercomment}
+\eulersubheading{C.2 Pemfaktoran Bentuk Kuadrat (Latihan R.4)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 19 — R.4: w^2 - 7w + 10
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&factor(w^2-7*w+10)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (w - 5) (w - 2)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Dua bilangan yang jumlahnya -7 dan hasil kalinya 10
+adalah -5 dan -2, sehingga faktornya (w - 5)(w - 2).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 20 — R.4: p^2 + 6p + 8
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&factor(p^2+6*p+8)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (p + 2) (p + 4)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Faktornya adalah (p + 2)(p + 4).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 21 — R.4: x^2 + 6x + 5
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&factor(x^2+6*x+5)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x + 1) (x + 5)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Faktornya adalah (x + 1)(x + 5).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 22 — R.4: x^2 - 8x + 12
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&factor(x^2-8*x+12)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 6) (x - 2)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Faktornya adalah (x - 6)(x - 2).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 23 — R.4: t^2 + 8t + 15
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&factor(t^2+8*t+15)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (t + 3) (t + 5)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Faktornya adalah (t + 3)(t + 5).
+
+\begin{eulercomment}
+\eulerheading{D. PENYELESAIAN PERSAMAAN DAN PECAHAN RASIONAL}
+\begin{eulercomment}
+EMT memiliki dua pendekatan utama untuk mencari akar persamaan:
+penyelesaian eksak/simbolik menggunakan \&solve(...) dan pendekatan
+numerik menggunakan solve("ekspresi", tebakan\_awal).
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve(x^2-5=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       [x = - sqrt(5), x = sqrt(5)]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>solve("x^2-5",2)
+\end{eulerprompt}
+\begin{euleroutput}
+  2.2360679775
+\end{euleroutput}
+\begin{eulercomment}
+Penyelesaian simbolik menghasilkan -sqrt(5) dan sqrt(5), sedangkan
+penyelesaian numerik dengan tebakan awal 2 menghasilkan 2.2360679775.
+
+\end{eulercomment}
+\eulersubheading{D.1 Persamaan Linear dan Kuadrat (Latihan R.5)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 1 — R.5: x - 5 = 7
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&solve(x-5=7,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 12]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Diperoleh solusi x = 12.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 3 — R.5: 3x + 4 = -8
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&solve(3*x+4=-8,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 4]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Diperoleh solusi x = -4.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 5 — R.5: 5y - 12 = 3
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&solve(5*y-12=3,y)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [y = 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Diperoleh solusi y = 3.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 13 — R.5: 8x + 48 = 3x - 12
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&solve(8*x+48=3*x-12,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 12]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Diperoleh solusi x = -12.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 35 — R.5: x^2 + 3x - 28 = 0
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&solve(x^2+3*x-28=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = 4, x = - 7]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Diperoleh dua akar penyelesaian, yaitu x = 4 atau x =
+-7.
+
+\end{eulercomment}
+\eulersubheading{D.2 Penyederhanaan Pecahan Aljabar & Syarat Domain (Latihan R.6)}
+\begin{eulercomment}
+Dalam menyederhanakan pecahan rasional P(x)/Q(x), syarat domain tetap
+mengacu pada bentuk awal sebelum faktor persekutuan dicoret (penyebut
+awal tidak boleh bernilai nol).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 9 — R.6: (x^2 - 4)/(x^2 - 4x + 4)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&ratsimp((x^2-4)/(x^2-4*x+4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 2
+                                  -----
+                                  x - 2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Bentuk sederhananya (x + 2)/(x - 2) dengan syarat domain
+x != 2.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 10 — R.6: (x^2 + 2x - 3)/(x^2 - 9)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&ratsimp((x^2+2*x-3)/(x^2-9))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x - 1
+                                  -----
+                                  x - 3
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Bentuk sederhananya (x - 1)/(x - 3) dengan syarat domain
+x != -3 dan x != 3.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 11 — R.6: (x^3 - 6x^2 + 9x)/(x^3 - 3x^2)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&ratsimp((x^3-6*x^2+9*x)/(x^3-3*x^2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x - 3
+                                  -----
+                                    x
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Bentuk sederhananya (x - 3)/x dengan syarat domain x !=
+0 dan x != 3.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 12 — R.6: (y^5 - 5y^4 + 4y^3)/(y^3 - 6y^2 + 8y)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&ratsimp((y^5-5*y^4+4*y^3)/(y^3-6*y^2+8*y))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  3    2
+                                 y  - y
+                                 -------
+                                  y - 2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Bentuk sederhananya (y\textasciicircum{}3 - y\textasciicircum{}2)/(y - 2) dengan syarat
+domain y != 0, y != 2, dan y != 4.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 13 — R.6: (6y^2 + 12y - 48)/(3y^2 - 9y + 6)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&ratsimp((6*y^2+12*y-48)/(3*y^2-9*y+6))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2 y + 8
+                                 -------
+                                  y - 1
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Bentuk sederhananya (2y + 8)/(y - 1) dengan syarat
+domain y != 1 dan y != 2.
+
+\begin{eulercomment}
+\eulerheading{E. FUNGSI, KOMPOSISI FUNGSI, DAN VISUALISASI GRAFIK}
+\begin{eulercomment}
+Fungsi dapat didefinisikan di EMT memakai format function nama(x) :=
+ekspresi. Operasi komposisi (f o g)(x) = f(g(x)) mengevaluasi fungsi
+bagian dalam terlebih dahulu sebelum disubstitusikan ke fungsi bagian
+luar.
+\end{eulercomment}
+\begin{eulerprompt}
+>flat(glat(2))
+\end{eulerprompt}
+\begin{euleroutput}
+  Function glat not found.
+  Try list ... to find functions!
+  Error in:
+  flat(glat(2)) ...
+              ^
+\end{euleroutput}
+\begin{eulerprompt}
+>&flat(glat(x))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              flat(glat(x))
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("flat(glat(x))", -5, 5)
+>insimg
+\end{eulerprompt}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{E.1 Evaluasi Komposisi Fungsi (Latihan 2.3)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 1 — 2.3: (f o g)(-1)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>flat(glat(-1))
+\end{eulerprompt}
+\begin{euleroutput}
+  -8
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: g(-1) = -3, selanjutnya f(-3) = -8.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 2 — 2.3: (g o f)(-2)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>glat(flat(-2))
+\end{eulerprompt}
+\begin{euleroutput}
+  29
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: f(-2) = -5, selanjutnya g(-5) = 29.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 3 — 2.3: (h o f)(1)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>hlat(flat(1))
+\end{eulerprompt}
+\begin{euleroutput}
+  64
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: f(1) = 4, selanjutnya h(4) = 64.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 4 — 2.3: (g o h)(1/2)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>glat(hlat(1/2))
+\end{eulerprompt}
+\begin{euleroutput}
+  -6.234375
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: h(1/2) = 1/8, selanjutnya g(1/8) = -6.234375 (atau
+-399/64).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 5 — 2.3: (g o f)(5)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>glat(flat(5))
+\end{eulerprompt}
+\begin{euleroutput}
+  218
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: f(5) = 16, selanjutnya g(16) = 218.
+
+\end{eulercomment}
+\eulersubheading{E.2 Plot Grafik Fungsi Linear, Kuadrat, dan Rasional}
+\begin{eulerprompt}
+>function flin(x) := 3*x-2 
+\end{eulerprompt}
+\begin{eulercomment}
+Grafik garis lurus memiliki kemiringan (gradien) 3 dan memotong sumbu-y di titik (0,-2).
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("x^2-2*x-3",-2,4,c=-5,d=8,grid=6,title="Grafik Parabola y = x^2 - 2x - 3"):
+\end{eulerprompt}
+\begin{eulercomment}
+Parabola terbuka ke atas dengan titik puncak (1,-4) serta memotong sumbu-x di x = -1 dan x = 3.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("(x+2)/(x-2)",-5,1.9,c=-12,d=12,grid=6,title="Grafik Rasional (Interval Kiri x < 2)"):
+>plot2d("(x+2)/(x-2)",2.1,7,c=-12,d=12,grid=6,title="Grafik Rasional (Interval Kanan x > 2)"):
+\end{eulerprompt}
+\begin{eulercomment}
+Pemisahan rentang plot di kiri dan kanan x = 2 mencegah EMT menarik
+garis vertikal semu yang menembus asimtot tegak x = 2.
+
+\begin{eulercomment}
+\eulerheading{F. OPERASI BILANGAN KOMPLEKS}
+\begin{eulercomment}
+Bilangan kompleks berbentuk z = a + bi dengan satuan imajiner i\textasciicircum{}2 =
+-1. Pada sistem simbolik Maxima di EMT, satuan imajiner ditulis dengan
+huruf kapital I, dan fungsi rectform() dipakai untuk merapikan hasil
+ke bentuk standar bagian riil dan bagian imajiner.
+
+\end{eulercomment}
+\eulersubheading{F.1 Penjumlahan Bilangan Kompleks (Latihan 3.1)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 11 — 3.1: (-5 + 3i) + (7 + 8i)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&rectform((-5+3*I)+(7+8*I))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 11 I + 2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Hasilnya adalah 2 + 11i.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 12 — 3.1: (-6 - 5i) + (9 + 2i)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&rectform((-6-5*I)+(9+2*I))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 3 - 3 I
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Hasilnya adalah 3 - 3i.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 13 — 3.1: (4 - 9i) + (1 - 3i)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&rectform((4-9*I)+(1-3*I))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 5 - 12 I
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Hasilnya adalah 5 - 12i.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 14 — 3.1: (7 - 2i) + (4 - 5i)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&rectform((7-2*I)+(4-5*I))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 11 - 7 I
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Hasilnya adalah 11 - 7i.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 15 — 3.1: (12 + 3i) + (-8 + 5i)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&rectform((12+3*I)+(-8+5*I))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 8 I + 4
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Hasilnya adalah 8i + 4
+
+\end{eulercomment}
+\eulersubheading{F.2 Perkalian Konjugat dan Pembagian Bilangan Kompleks}
+\begin{eulerprompt}
+>&rectform((5+2*I)*(5-2*I))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    29
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&rectform((4-3*I)/(2+I))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 1 - 2 I
+  
+\end{euleroutput}
+\begin{eulercomment}
+Perkalian bilangan kompleks dengan sekawannya (konjugat) menghasilkan
+bilangan riil positif (29), sedangkan pembagian dilakukan dengan
+merasionalkan penyebutnya sehingga diperoleh 1 - 2i.
+
+\begin{eulercomment}
+\eulerheading{G. PERSAMAAN KUADRAT DAN ANALISIS TITIK POTONG KURVA}
+\begin{eulercomment}
+Akar-akar persamaan kuadrat ax\textasciicircum{}2 + bx + c = 0 berkaitan langsung
+dengan titik potong grafik parabola y = ax\textasciicircum{}2 + bx + c terhadap sumbu
+mendatar (sumbu-x).\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ latex: x = \(\backslash\)frac\{-b \(\backslash\)pm \(\backslash\)sqrt\{b^2 - 4ac\}\}\{2a\}, \(\backslash\)qquad \(\backslash\)Delta = b^2 -
+\end{eulerttcomment}
+\begin{eulercomment}
+4ac
+
+\end{eulercomment}
+\eulersubheading{G.1 Menentukan Pembuat Nol Fungsi Kuadrat (Latihan 3.2)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 63 — 3.2: f(x) = x^2 + 6x + 5
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&solve(x^2+6*x+5=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            [x = - 5, x = - 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Akar-akarnya adalah x = -5 dan x = -1.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 64 — 3.2: f(x) = x^2 - x - 2
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&solve(x^2-x-2=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = 2, x = - 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Akar-akarnya adalah x = -1 dan x = 2.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 65 — 3.2: f(x) = x^2 - 3x - 3
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&solve(x^2-3*x-3=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                        3 - sqrt(21)      sqrt(21) + 3
+                   [x = ------------, x = ------------]
+                             2                 2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Akar eksaknya adalah (3 - sqrt(21))/2 dan (3 +
+sqrt(21))/2, atau sekitar -0.791 dan 3.791.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 66 — 3.2: f(x) = 3x^2 + 8x + 2
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&solve(3*x^2+8*x+2=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       - sqrt(10) - 4      sqrt(10) - 4
+                  [x = --------------, x = ------------]
+                             3                  3
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Akar eksaknya adalah (-4 - sqrt(10))/3 dan (-4 +
+sqrt(10))/3, atau sekitar -2.387 dan -0.279.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 67 — 3.2: f(x) = x^2 - 5x + 1
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&solve(x^2-5*x+1=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                        5 - sqrt(21)      sqrt(21) + 5
+                   [x = ------------, x = ------------]
+                             2                 2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Akar eksaknya adalah (5 - sqrt(21))/2 dan (5 + sqrt(21))/2, atau sekitar 0.209 dan 4.791.
+
+\end{eulercomment}
+\eulersubheading{G.2 Konfirmasi Visual Titik Potong Sumbu-x}
+\begin{eulerprompt}
+>plot2d("x^2+6*x+5",-7,1,c=-5,d=10,grid=6,title="Kurva f(x) = x^2 + 6x + 5 (Soal 63)"):
+\end{eulerprompt}
+\begin{eulercomment}
+Grafik memotong sumbu-x tepat pada koordinat (-5,0) dan (-1,0).
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("x^2-3*x-3",-2,5,c=-6,d=12,grid=6,title="Kurva f(x) = x^2 - 3x - 3 (Soal 65)"):
+\end{eulerprompt}
+\begin{eulercomment}
+Grafik memotong sumbu-x di dekat x = -0.791 dan x = 3.791 dengan sumbu simetri di x = 1.5.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("3*x^2+8*x+2",-5,2,c=-6,d=15,grid=6,title="Kurva f(x) = 3x^2 + 8x + 2 (Soal 66)"):
+\end{eulerprompt}
+\begin{eulercomment}
+Kurva menghadap ke atas dengan titik balik minimum berada pada absis x = -4/3.
+
+\begin{eulercomment}
+\eulerheading{H. PERTIDAKSAMAAN DAN NILAI MUTLAK}
+\begin{eulercomment}
+Untuk menyelesaikan pertidaksamaan linear pada Maxima, digunakan paket
+tambahan fourier\_elim yang dipanggil terlebih dahulu.\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ latex: |x| < k \(\backslash\)iff -k < x < k, \(\backslash\)qquad |x| \(\backslash\)ge k \(\backslash\)iff (x \(\backslash\)le -k) \(\backslash\)lor (x \(\backslash\)ge k)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&load(fourier_elim)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+          C:/Program Files/Euler x64/maxima/share/maxima/5.35.1/share/f\(\backslash\)
+  ourier_elim/fourier_elim.lisp
+  
+\end{euleroutput}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{H.1 Pertidaksamaan Nilai Mutlak (Latihan 3.5)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 33 — 3.5: |x| < 7
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&fourier_elim([-7<x,x<7],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [- 7 < x, x < 7]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Himpunan penyelesaian dalam notasi interval terbuka
+adalah (-7, 7).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 34 — 3.5: |x| <= 9/2
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&fourier_elim([-9/2<=x,x<=9/2],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                      9            9        9          9
+                 [x = -] or [x = - -] or [- - < x, x < -]
+                      2            2        2          2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Himpunan penyelesaian dalam notasi interval tertutup
+adalah [-9/2, 9/2].
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 35 — 3.5: |x| <= 2
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&fourier_elim([-2<=x,x<=2],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                 [x = 2] or [x = - 2] or [- 2 < x, x < 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Himpunan penyelesaian dalam notasi interval tertutup
+adalah [-2, 2].
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 36 — 3.5: |x| < 3
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&fourier_elim([-3<x,x<3],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [- 3 < x, x < 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Himpunan penyelesaian dalam notasi interval terbuka
+adalah (-3, 3).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 37 — 3.5: |x| >= 9/2
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&fourier_elim([x<=-9/2],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 9            9
+                          [x = - -] or [x < - -]
+                                 2            2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&fourier_elim([x>=9/2],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 9      9
+                            [x = -] or [- < x]
+                                 2      2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Gabungan dua interval penyelesaiannya adalah (-tak hingga, -9/2] U [9/2, tak hingga).
+
+\end{eulercomment}
+\eulersubheading{H.2 Daerah Penyelesaian Sistem Pertidaksamaan & Grafik Mutlak}
+\begin{eulerformula}
+\[
+x + y \le 6, \quad x - y \ge 2, \quad x \ge 0, \quad y \ge 0
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>&fourier_elim([x+y<=6,x-y>=2,x>=0,y>=0],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+          [x = 2, y = 0] or [x = 6, y = 0] or [y = 0, 2 < x, x < 6]
+   or [x = 4, y = 2] or [x = y + 2, 0 < y, y < 2]
+   or [x = 6 - y, 0 < y, y < 2] or [y + 2 < x, x < 6 - y, 0 < y, y < 2]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(["6-x","x-2"],0,6,c=-1,d=6,grid=6,title="Garis Pembatas Sistem Pertidaksamaan"):
+\end{eulerprompt}
+\begin{eulercomment}
+Daerah himpunan penyelesaian berbentuk segitiga dengan titik-titik sudut pada (2,0), (6,0), dan (4,2).
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(["abs(x)","7"],-8,8,c=0,d=9,grid=6,title="Perpotongan Kurva y = |x| dan Garis y = 7"):
+\end{eulerprompt}
+\begin{eulercomment}
+Grafik y = \textbar{}x\textbar{} berada di bawah garis y = 7 pada selang -7 \textless{} x \textless{} 7, sesuai dengan hasil Soal 33.
+
+\begin{eulercomment}
+\eulerheading{I. SISTEM PERSAMAAN LINEAR, VEKTOR, DAN MATRIKS}
+\begin{eulercomment}
+Sistem persamaan linear AX = b dapat diselesaikan secara efisien di EMT
+menggunakan operator backslash (A\textbackslash{}b) tanpa perlu menghitung invers
+matriks secara manual.
+\end{eulercomment}
+\begin{eulerprompt}
+>MatA:=[2,1;5,3]; vekB:=[4;11]; MatA.vekB, MatA\(\backslash\)vekB, det(MatA), inv(MatA)
+\end{eulerprompt}
+\begin{euleroutput}
+             19 
+             53 
+              1 
+              2 
+  1
+              3            -1 
+             -5             2 
+\end{euleroutput}
+\begin{eulercomment}
+MatA.vekB adalah hasil perkalian matriks, MatA\textbackslash{}vekB menghasilkan solusi sistem [1; 2], determinan bernilai 1, dan inv(MatA) menampilkan inversnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>MatA.MatA, MatA^2, power(MatA,2)
+\end{eulerprompt}
+\begin{euleroutput}
+              9             5 
+             25            14 
+              4             1 
+             25             9 
+              9             5 
+             25            14 
+\end{euleroutput}
+\begin{eulercomment}
+Operator \textasciicircum{}2 mengkuadratkan tiap elemen matriks, sedangkan power(MatA,2) setara dengan perkalian matriks MatA.MatA.
+\end{eulercomment}
+\begin{eulerprompt}
+>u1:=[2,3,4]; u2:=[5,1,2]; sum(u1*u2)
+\end{eulerprompt}
+\begin{euleroutput}
+  21
+\end{euleroutput}
+\begin{eulercomment}
+Hasil kali titik (dot product) kedua vektor adalah 2(5) + 3(1) + 4(2)
+= 21.
+
+\end{eulercomment}
+\eulersubheading{I.1 Sistem Persamaan Linear Tiga Variabel (Latihan 9.2)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 1 — 9.2
+\end{eulerttcomment}
+\begin{eulerprompt}
+>A1:=[1,1,1;6,-4,5;5,2,2]; b1:=[2;31;13]; A1\(\backslash\)b1
+\end{eulerprompt}
+\begin{euleroutput}
+              3 
+             -2 
+              1 
+\end{euleroutput}
+\begin{eulerprompt}
+>&solve([x+y+z=2,6*x-4*y+5*z=31,5*x+2*y+2*z=13],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                        [[x = 3, y = - 2, z = 1]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Diperoleh solusi tunggal x = 3, y = -2, dan z = 1.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 2 — 9.2
+\end{eulerttcomment}
+\begin{eulerprompt}
+>A2:=[1,6,3;2,1,2;3,-2,1]; b2:=[4;3;0]; A2\(\backslash\)b2
+\end{eulerprompt}
+\begin{euleroutput}
+             -2 
+             -1 
+              4 
+\end{euleroutput}
+\begin{eulerprompt}
+>&solve([x+6*y+3*z=4,2*x+y+2*z=3,3*x-2*y+z=0],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       [[x = - 2, y = - 1, z = 4]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Diperoleh solusi tunggal x = -2, y = -1, dan z = 4.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 3 — 9.2
+\end{eulerttcomment}
+\begin{eulerprompt}
+>A3:=[1,-1,2;1,2,3;2,1,1]; b3:=[-3;4;-3]; A3\(\backslash\)b3
+\end{eulerprompt}
+\begin{euleroutput}
+             -3 
+              2 
+              1 
+\end{euleroutput}
+\begin{eulerprompt}
+>&solve([x-y+2*z=-3,x+2*y+3*z=4,2*x+y+z=-3],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                        [[x = - 3, y = 2, z = 1]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Diperoleh solusi tunggal x = -3, y = 2, dan z = 1.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 4 — 9.2
+\end{eulerttcomment}
+\begin{eulerprompt}
+>A4:=[1,1,1;2,-1,-1;1,-2,3]; b4:=[6;-3;6]; A4\(\backslash\)b4
+\end{eulerprompt}
+\begin{euleroutput}
+              1 
+              2 
+              3 
+\end{euleroutput}
+\begin{eulerprompt}
+>&solve([x+y+z=6,2*x-y-z=-3,x-2*y+3*z=6],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         [[x = 1, y = 2, z = 3]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Diperoleh solusi tunggal x = 1, y = 2, dan z = 3.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 5 — 9.2
+\end{eulerttcomment}
+\begin{eulerprompt}
+>A5:=[1,2,-1;2,-4,1;3,2,2]; b5:=[5;0;3]; A5\(\backslash\)b5
+\end{eulerprompt}
+\begin{euleroutput}
+              2 
+            0.5 
+             -2 
+\end{euleroutput}
+\begin{eulerprompt}
+>&solve([x+2*y-z=5,2*x-4*y+z=0,3*x+2*y+2*z=3],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     1
+                        [[x = 2, y = -, z = - 2]]
+                                     2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Diperoleh solusi tunggal x = 2, y = 0.5 (1/2), dan z =
+-2.
+
+\end{eulercomment}
+\eulersubheading{I.2 Determinan Matriks Ordo 2x2 (Latihan 9.6)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 1 — 9.6
+\end{eulerttcomment}
+\begin{eulerprompt}
+>det([5,3;-2,-4])
+\end{eulerprompt}
+\begin{euleroutput}
+  -14
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Determinan = -14 (matriks non-singular).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 2 — 9.6
+\end{eulerttcomment}
+\begin{eulerprompt}
+>det([-8,6;-1,2])
+\end{eulerprompt}
+\begin{euleroutput}
+  -10
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Determinan = -10 (matriks non-singular).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 3 — 9.6
+\end{eulerttcomment}
+\begin{eulerprompt}
+>det([4,-7;-2,3])
+\end{eulerprompt}
+\begin{euleroutput}
+  -2
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Determinan = -2 (matriks non-singular).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 4 — 9.6
+\end{eulerttcomment}
+\begin{eulerprompt}
+>det([-9,-6;5,4])
+\end{eulerprompt}
+\begin{euleroutput}
+  -6
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Determinan = -6 (matriks non-singular).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 5 — 9.6
+\end{eulerttcomment}
+\begin{eulerprompt}
+>det([-2,-25;-25,3])
+\end{eulerprompt}
+\begin{euleroutput}
+  -631
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Determinan = -631 (matriks non-singular).
+
+\end{eulercomment}
+\eulersubheading{I.3 Matriks Simetris & Determinan Simbolik}
+\begin{eulerprompt}
+>Msim:=[4,2;2,4]; Msim', det(Msim), inv(Msim), Msim.inv(Msim)
+\end{eulerprompt}
+\begin{euleroutput}
+              4             2 
+              2             4 
+  12
+       0.333333     -0.166667 
+      -0.166667      0.333333 
+              1             0 
+              0             1 
+\end{euleroutput}
+\begin{eulercomment}
+Matriks Msim bersifat simetris (Msim' = Msim) dengan determinan 12, dan perkalian dengan inversnya menghasilkan matriks identitas.
+\end{eulercomment}
+\begin{eulerprompt}
+>Msym &= [k,2;2,k]; &det(Msym), &factor(det(Msym))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2
+                                  k  - 4
+  
+  
+                             (k - 2) (k + 2)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Secara simbolik, determinannya adalah k\textasciicircum{}2 - 4, sehingga matriks tidak
+memiliki invers apabila k = 2 atau k = -2.
+
+\begin{eulercomment}
+\eulerheading{J. PENERAPAN ALJABAR DAN MATEMATIKA KEUANGAN}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{J.1 Soal Cerita Perbandingan Satuan & Notasi Ilmiah (Latihan R.2)}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 79 — R.2 (Rata-rata sampah per mil jalan)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>51.2*10^9/(76*10^6)
+\end{eulerprompt}
+\begin{euleroutput}
+  673.684210526
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Terdapat sekitar 673.68 potong sampah per mil jalan.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 80 — R.2 (Konversi panjang gelombang 360 nm ke meter)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>360*10^(-9)
+\end{eulerprompt}
+\begin{euleroutput}
+  3.6e-07
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Karena 1 nm = 10\textasciicircum{}(-9) m, panjang gelombangnya adalah 3.6
+x 10\textasciicircum{}(-7) meter.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 81 — R.2 (Estimasi kepadatan penduduk)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>38000/0.75
+\end{eulerprompt}
+\begin{euleroutput}
+  50666.6666667
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Kepadatan penduduk mencapai sekitar 50,666.67 jiwa per
+mil persegi.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 82 — R.2 (Biaya konstruksi per mil)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>210*10^6/17.6
+\end{eulerprompt}
+\begin{euleroutput}
+  11931818.1818
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Rata-rata biaya konstruksi adalah sekitar \textdollar{}11,931,818.18
+per mil.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 83 — R.2 (Konversi jarak bintang 4,22 tahun cahaya ke mil)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>4.22*5.88*10^12
+\end{eulerprompt}
+\begin{euleroutput}
+  2.48136e+13
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Jarak bintang tersebut setara dengan 2.48136 x 10\textasciicircum{}13
+mil.
+
+\end{eulercomment}
+\eulersubheading{J.2 Perhitungan Bunga Majemuk & Rencana Tabungan (Latihan R.2)}
+\begin{eulercomment}
+Rumus saldo akhir bunga majemuk: A = P(1 + r/n)\textasciicircum{}(n*t)
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 93 — R.2 (P = $3225, r = 3.1%, n = 2, t = 4 tahun)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>3225*(1+0.031/2)^(2*4)
+\end{eulerprompt}
+\begin{euleroutput}
+  3647.28029996
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Saldo akhir setelah 4 tahun adalah \textdollar{}3,647.28.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 94 — R.2 (P = $7550, r = 2.8%, n = 2, t = 5 tahun)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>7550*(1+0.028/2)^(2*5)
+\end{eulerprompt}
+\begin{euleroutput}
+  8676.13900787
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Saldo akhir setelah 5 tahun adalah \textdollar{}8,676.14.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 95 — R.2 (P = $4100, r = 2.3%, n = 4, t = 6 tahun)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>4100*(1+0.023/4)^(4*6)
+\end{eulerprompt}
+\begin{euleroutput}
+  4704.83986814
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Saldo akhir setelah 6 tahun adalah \textdollar{}4,704.84.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 96 — R.2 (P = $4875, r = 1.8%, n = 4, t = 9 tahun)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>4875*(1+0.018/4)^(4*9)
+\end{eulerprompt}
+\begin{euleroutput}
+  5730.23587197
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Saldo akhir setelah 9 tahun adalah \textdollar{}5,730.24.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 97 — R.2 (Tabungan rutin $250/bulan, r = 5%, t = 27 tahun)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>250*((1+0.05/12)^(12*27)-1)/(0.05/12)
+\end{eulerprompt}
+\begin{euleroutput}
+  170797.303292
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Total tabungan terkumpul sekitar \textdollar{}170,797.30 (dari total pokok setoran sebesar \textdollar{}81,000).
+
+\end{eulercomment}
+\eulersubheading{J.3 Visualisasi Pertumbuhan Saldo Bunga Majemuk}
+\begin{eulerprompt}
+>plot2d("3225*(1+0.031/2)^(2*x)",0,4,c=3200,d=3700,grid=6,title="Pertumbuhan Saldo Soal 93 (t = 0 s.d. 4 Tahun)"):
+\end{eulerprompt}
+\begin{eulercomment}
+Kurva menunjukkan pertumbuhan eksponensial yang melengkung ke atas dari modal awal \textdollar{}3,225 hingga \textdollar{}3,647.28 pada tahun ke-4.
+
+\begin{eulercomment}
+\eulerheading{K. EKSPLORASI FITUR TAMBAHAN EMT DAN BENTUK AKAR}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{K.1 Kalkulus Simbolik, Kombinatorika, & Vektorisasi}
+\begin{eulerprompt}
+>&sqrt(3), &float(sqrt(3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 sqrt(3)
+  
+  
+                            1.732050807568877
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&binomial(8,3), 8!/(3!*5!)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    56
+  
+  56
+\end{euleroutput}
+\begin{eulerprompt}
+>&diff(x^4-4*x^2+5,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   3
+                                4 x  - 8 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&integrate(3*x^2+2*x,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  3    2
+                                 x  + x
+  
+\end{euleroutput}
+\begin{eulercomment}
+Perintah diff menghitung turunan pertama (4x\textasciicircum{}3 - 8x), sedangkan integrate mencari antiturunan/integral tak tentu (x\textasciicircum{}3 + x\textasciicircum{}2).
+\end{eulercomment}
+\begin{eulerprompt}
+>function volume__tabung(r,t) := pi*r^2*t
+>volume__tabung(4,10)
+\end{eulerprompt}
+\begin{euleroutput}
+  502.654824574
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi buatan volume\_\_tabung(4,10) menghasilkan 502.654824574.
+\end{eulercomment}
+\begin{eulerprompt}
+>vecx:=-3:1:3; vecy:=vecx^2+2; vecx, vecy
+\end{eulerprompt}
+\begin{euleroutput}
+  [-3,  -2,  -1,  0,  1,  2,  3]
+  [11,  6,  3,  2,  3,  6,  11]
+\end{euleroutput}
+\begin{eulercomment}
+EMT menerapkan operasi kuadrat dan penjumlahan secara otomatis pada seluruh elemen vektor vec\_x.
+\end{eulercomment}
+\begin{eulerprompt}
+>(1:8)>4, nonzeros((1:8)>4)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0,  0,  0,  1,  1,  1,  1]
+  [5,  6,  7,  8]
+\end{euleroutput}
+\begin{eulercomment}
+Operator logika menghasilkan vektor Boolean (0 dan 1), dan fungsi nonzeros mengambil indeks elemen yang bernilai benar (5, 6, 7, 8).
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(["sin(x)","cos(x)"],-2*pi,2*pi,c=-1.2,d=1.2,grid=6,title="Perbandingan Kurva Sinus dan Cosinus"):
+\end{eulerprompt}
+\begin{eulercomment}
+Kedua kurva berosilasi secara periodik dengan periode 2*pi pada rentang nilai [-1, 1].
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(["exp(x)","log(x)"],0.1,3,c=-3,d=20,grid=6,title="Kurva Fungsi Eksponensial dan Logaritma Natural"):
+\end{eulerprompt}
+\begin{eulercomment}
+Fungsi log(x) hanya terdefinisi untuk x \textgreater{} 0 dan memotong sumbu-x di
+titik (1,0).
+
+\end{eulercomment}
+\eulersubheading{K.2 Penyederhanaan Bentuk Akar (Latihan R.7)}
+\begin{eulercomment}
+Perintah \&radcan(...) di Maxima menyederhanakan bentuk akar dengan
+mengeluarkan faktor pangkat sempurna.
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 13 — R.7: sqrt(180)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&radcan(sqrt(180))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                6 sqrt(5)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Karena 180 = 36 x 5, bentuk sederhananya adalah
+6*sqrt(5).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 14 — R.7: sqrt(48)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&radcan(sqrt(48))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                4 sqrt(3)
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Karena 48 = 16 x 3, bentuk sederhananya adalah
+4*sqrt(3).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 15 — R.7: sqrt(72)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&radcan(sqrt(72))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     3/2
+                                  3 2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Karena 72 = 36 x 2, bentuk sederhananya adalah
+6*sqrt(2).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 16 — R.7: sqrt(250)
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&radcan(sqrt(250))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        3/2
+                               sqrt(2) 5
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Karena 250 = 25 x 10, bentuk sederhananya adalah
+5*sqrt(10).
+
+\end{eulercomment}
+\begin{eulerttcomment}
+ Soal 17 — R.7: akar pangkat tiga dari 54
+\end{eulerttcomment}
+\begin{eulerprompt}
+>&radcan(54^(1/3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     1/3
+                                  3 2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: Karena 54 = 27 x 2, bentuk sederhananya adalah 3 * 2\textasciicircum{}(1/3).
+
+\begin{eulercomment}
+\eulerheading{L. KESIMPULAN DAN DAFTAR PUSTAKA}
+\begin{eulercomment}
+Kesimpulan:\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ 1. Euler Math Toolbox (EMT) sangat efektif menggabungkan komputasi
+   numerik, aljabar simbolik (Maxima), serta pembuatan grafik 2D dalam
+   satu lembar kerja terpadu.
+ 2. Penggunaan perintah &solve, &expand, &factor, dan &ratsimp
+   mempercepat manipulasi bentuk aljabar tanpa kehilangan bentuk eksaknya.
+ 3. Penyelesaian sistem persamaan linear menggunakan operasi matriks A\(\backslash\)b
+   memberikan hasil yang cepat dan akurat.
+ 4. Pemahaman mengenai syarat domain (seperti penyebut tidak nol dan
+   domain logaritma) tetap wajib diperhatikan saat menginterpretasikan
+   hasil keluaran program.
+\end{eulerttcomment}
+\begin{eulercomment}
+
+Daftar Pustaka:\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ [1] EMT4aljabar.en, File Notebook Contoh Perkuliahan Aplikasi Komputer.
+ [2] Modul Praktikum EMT untuk Perhitungan Aljabar.
+ [3] AlgebraExercises.pdf (Kumpulan Latihan R.2 - R.7, 2.3, 3.1, 3.2, 3.5, 9.2, 9.6).
+ [4] Panduan Penggunaan & Dokumentasi Bawaan Euler Math Toolbox (Menu Help).
+\end{eulerttcomment}
+\end{eulernotebook}
+\end{document}

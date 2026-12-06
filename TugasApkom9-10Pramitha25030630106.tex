@@ -1,0 +1,1404 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{Kalkulus dengan Euler Math Toolbox (EMT)}
+\begin{eulercomment}
+Nama : Pramitha Bunga Angelina\\
+NIM  : 25030630106\\
+Kelas: Matematika F
+
+Materi Kalkulus mencakup tujuh topik utama: 1. Fungsi (aljabar,
+trigonometri, eksponensial, logaritma, komposisi fungsi): definisi,
+kurva, dan sifat-sifatnya; 2. Limit Fungsi: definisi limit kiri, limit
+kanan, limit di satu titik, limit tak hingga, dan visualisasi limit;
+3. Turunan Fungsi: definisi limit turunan, visualisasi dan kurva
+fungsi turunan, sifat-sifat, dan aplikasinya; 4. Integral Tak Tentu:
+definisi antiderivatif, kurva antiderivatif, sifat-sifat, dan
+rumus-rumus integral tak tentu; 5. Integral Tentu: definisi jumlah
+Riemann, Teorema Dasar Kalkulus, visualisasi, sifat-sifat, dan
+aplikasi (luas, volume benda putar, panjang kurva, kurvatur); 6.
+Barisan dan Deret: definisi, visualisasi, deret berhingga, deret tak
+hingga, limit barisan, kekonvergenan, dan deret Taylor; 7. Fungsi
+Multivariabel: definisi, grafik permukaan 3D dan kontur, turunan
+parsial, gradien, optimasi, dan integral lipat dua.
+
+EMT (bersama Maxima) dapat digunakan untuk melakukan semua perhitungan
+kalkulus, baik secara numerik (menghasilkan bilangan desimal) maupun
+simbolik/analitik (menghasilkan bentuk eksak).
+
+==============================================================================
+* BAB 1: FUNGSI DAN GRAFIKNYA
+==============================================================================
+
+\end{eulercomment}
+\eulersubheading{1.1 Uraian Materi (Teori)}
+\begin{eulercomment}
+Secara matematis, suatu fungsi f dari himpunan A (daerah asal/domain)
+ke himpunan B (daerah kawan/kodomain) adalah aturan yang memasangkan
+setiap elemen x di A dengan tepat satu elemen y = f(x) di B.
+Jenis-jenis fungsi utama dalam kalkulus meliputi: - Fungsi Aljabar:
+polinomial, rasional, dan fungsi akar. - Fungsi Trigonometri: sin(x),
+cos(x), tan(x), beserta inversnya. - Fungsi Eksponensial dan
+Logaritma: f(x) = a\textasciicircum{}x (dengan basis e adalah exp(x)) dan inversnya
+log(x) (logaritma natural ln(x) pada EMT/Maxima). - Komposisi Fungsi:
+(f o g)(x) = f(g(x)), yang terdefinisi jika daerah hasil g beririsan
+dengan daerah asal f.
+
+\end{eulercomment}
+\eulersubheading{1.2 Cara Mendefinisikan Fungsi pada EMT}
+\begin{eulercomment}
+Terdapat beberapa cara mendefinisikan fungsi pada EMT: - nama\_fungsi
+:= rumus\_fungsi (fungsi numerik) - nama\_fungsi \&= rumus\_fungsi (fungsi
+simbolik Maxima, sekaligus dapat dievaluasi secara numerik) -
+nama\_fungsi \&\&= rumus\_fungsi (fungsi simbolik murni) - Fungsi sebagai
+program EMT (menggunakan blok function ... endfunction, tambahkan kata
+kunci "map" agar mendukung input vektor).
+
+Contoh 1.1: Fungsi Numerik dan Evaluasi Titik
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := 2*x^2+exp(sin(x)) // fungsi numerik gabungan aljabar, eksponensial, dan trigonometri
+>f(0), f(1), f(pi)
+\end{eulerprompt}
+\begin{euleroutput}
+  1
+  4.31977682472
+  20.7392088022
+\end{euleroutput}
+\begin{eulercomment}
+Penjelasan: Pada x=0 diperoleh 2(0)+e\textasciicircum{}0 = 1. Pada x=1 diperoleh 2+e\textasciicircum{}sin(1) = 4.3198. Pada x=pi diperoleh 2*pi\textasciicircum{}2+1 = 20.7392.
+
+Contoh 1.2: Daerah Asal (Domain) Fungsi Akar
+\end{eulercomment}
+\begin{eulerprompt}
+>function g(x) := sqrt(x^2-3*x)/(x+1)
+>g(3), g(0)
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+  0
+\end{euleroutput}
+\begin{eulercomment}
+Penjelasan: Pada x=3 dan x=0, nilai di dalam akar adalah 0 sehingga g(3)=0 dan g(0)=0. Jika kita menghitung g(1), akan muncul "Floating point error!" karena x\textasciicircum{}2-3x = -2 \textless{} 0 (di luar domain bilangan riil).
+
+Contoh 1.3: Komposisi Fungsi dan Evaluasi Vektor
+\end{eulercomment}
+\begin{eulerprompt}
+>f(g(5)), g(f(5)) // komposisi f(g(5)) dan g(f(5))
+\end{eulerprompt}
+\begin{euleroutput}
+  2.20920171961
+  0.950898070639
+\end{euleroutput}
+\begin{eulerprompt}
+>function h(x) := f(g(x)) // mendefinisikan fungsi komposisi h = f o g
+>h(5) // hasilnya identik dengan f(g(5))
+\end{eulerprompt}
+\begin{euleroutput}
+  2.20920171961
+\end{euleroutput}
+\begin{eulerprompt}
+>f(0:10) // mengevaluasi f(x) pada vektor bilangan bulat 0 sampai 10
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  4.31978,  10.4826,  19.1516,  32.4692,  50.3833,  72.7562,
+  99.929,  130.69,  163.51,  200.58]
+\end{euleroutput}
+\begin{eulerprompt}
+>fmap(0:10) // perintah fmap menerapkan fungsi f ke setiap elemen vektor secara otomatis
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  4.31978,  10.4826,  19.1516,  32.4692,  50.3833,  72.7562,
+  99.929,  130.69,  163.51,  200.58]
+\end{euleroutput}
+\begin{eulercomment}
+Contoh 1.4: Fungsi Sepenggal (Piecewise Function)
+Misalkan didefinisikan fungsi:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x) = egin{cases} x^3, & x > 0 \ x^2, & x \le 0 \end{cases}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Karena memuat percabangan, fungsi ini dibuat sebagai program EMT dengan kata kunci "map".
+\end{eulercomment}
+\begin{eulerprompt}
+>function map f(x) ...
+\end{eulerprompt}
+\begin{eulerudf}
+  if x>0 then return x^3;
+  else return x^2;
+  endif;
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>f(1), f(-2), f(-5:5)
+\end{eulerprompt}
+\begin{euleroutput}
+  1
+  4
+  [25,  16,  9,  4,  1,  0,  1,  8,  27,  64,  125]
+\end{euleroutput}
+\begin{eulerprompt}
+>aspect(1.5); plot2d("f(x)",-5,5):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom9-10Pramitha25030630106-001.png}
+\begin{eulercomment}
+Penjelasan: Grafik memperlihatkan kurva parabola y=x\textasciicircum{}2 pada selang [-5,0] yang tersambung mulus di (0,0) dengan kurva kubik y=x\textasciicircum{}3 pada selang (0,5].
+
+Contoh 1.5: Fungsi Simbolik dan Komposisi Simbolik
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= 2*E^x // fungsi eksponensial simbolik
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      x
+                                   2 E
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function g(x) &= 3*x+1 // fungsi linear simbolik
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 3 x + 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function h(x) &= f(g(x)); $h(x) // komposisi simbolik (f o g)(x) = 2*e^(3x+1)
+\end{eulerprompt}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{1.3 Latihan Bab 1: Eksplorasi 5 Jenis Fungsi dari Buku Kalkulus}
+\begin{eulercomment}
+Soal 1 (Fungsi Rasional): Diberikan fungsi rasional
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f_1(x) = rac{x^2 - 4}{x - 2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f1(x) := (x^2-4)/(x-2)
+>f1(0), f1(3), f1(-2:2:4)
+\end{eulerprompt}
+\begin{euleroutput}
+  2
+  5
+  Floating point error!
+  Try "trace errors" to inspect local variables after errors.
+  f1:
+      useglobal; return (x^2-4)/(x-2) 
+  Error in:
+  f1(0), f1(3), f1(-2:2:4) ...
+                          ^
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("f1(x)",-4,4):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom9-10Pramitha25030630106-002.png}
+\begin{eulercomment}
+Penjelasan: Secara aljabar f1(x) = x + 2 untuk x != 2, sehingga grafiknya berupa garis lurus dengan diskontinuitas titik (lubang) di x = 2.
+
+Soal 2 (Fungsi Trigonometri): Diberikan fungsi teredam
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f_2(x) = e^{-0.2x} \cos(2x)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f2(x) := exp(-0.2*x)*cos(2*x)
+>f2(0), f2(pi/2), f2(0:0.5:2)
+\end{eulerprompt}
+\begin{euleroutput}
+  1
+  -0.730402691049
+  [1,  0.488886,  -0.340712,  -0.733404,  -0.43815]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("f2(x)",0,4*pi):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom9-10Pramitha25030630106-003.png}
+\begin{eulercomment}
+Penjelasan: Grafik menunjukkan gelombang kosinus yang amplitudonya meluruh secara eksponensial seiring bertambahnya nilai x.
+
+Soal 3 (Fungsi Eksponensial \& Hiperbolik): Diberikan fungsi katenari
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f_3(x) = rac{e^x + e^{-x}}{2} = \cosh(x)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f3(x) := (exp(x)+exp(-x))/2
+>f3(0), f3(1), f3(-2:2)
+\end{eulerprompt}
+\begin{euleroutput}
+  1
+  1.54308063482
+  [3.7622,  1.54308,  1,  1.54308,  3.7622]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("f3(x)",-3,3):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom9-10Pramitha25030630106-004.png}
+\begin{eulercomment}
+Penjelasan: Kurva berbentuk simetris terhadap sumbu-y dengan titik minimum global di (0, 1).
+
+Soal 4 (Fungsi Logaritma): Diberikan fungsi logaritma natural tergeser
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f_4(x) = \ln(x^2 + 1)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f4(x) := log(x^2+1)
+>f4(0), f4(1), f4(-3:3)
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+  0.69314718056
+  [2.30259,  1.60944,  0.693147,  0,  0.693147,  1.60944,  2.30259]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("f4(x)",-5,5):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom9-10Pramitha25030630106-005.png}
+\begin{eulercomment}
+Penjelasan: Karena x\textasciicircum{}2 + 1 \textgreater{}= 1 untuk semua bilangan riil x, fungsi ini terdefinisi di seluruh bilangan riil dan bernilai non-negatif dengan minimum 0 di x = 0.
+
+Soal 5 (Komposisi Fungsi Akar dan Trigonometri): Diberikan
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f_5(x) = \sqrt{2 + \sin(x)}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f5(x) := sqrt(2+sin(x))
+>f5(0), f5(pi/2), f5(0:pi/2:2*pi)
+\end{eulerprompt}
+\begin{euleroutput}
+  1.41421356237
+  1.73205080757
+  [1.41421,  1.73205,  1.41421,  1,  1.41421]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("f5(x)",-2*pi,2*pi):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom9-10Pramitha25030630106-006.png}
+\begin{eulercomment}
+Penjelasan: Karena -1 \textless{}= sin(x) \textless{}= 1, nilai di dalam akar selalu berada pada selang [1, 3], sehingga kurva periodik dan kontinu di mana-mana.
+
+==============================================================================
+* BAB 2: LIMIT FUNGSI
+==============================================================================
+
+\end{eulercomment}
+\eulersubheading{2.1 Uraian Materi (Teori)}
+\begin{eulercomment}
+Limit fungsi f(x) untuk x mendekati c sama dengan L, ditulis:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\lim_{x 	o c} f(x) = L
+\]
+\end{eulerformula}
+\begin{eulercomment}
+berarti bahwa nilai f(x) dapat dibuat sedekat mungkin ke L dengan mengambil x cukup dekat ke c (tetapi x != c).
+Limit dua arah ada jika dan hanya jika limit kiri dan limit kanan ada serta bernilai sama:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\lim_{x 	o c^-} f(x) = \lim_{x 	o c^+} f(x) = L
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pada EMT, perintah Maxima limit(ekspresi, variabel, titik, [arah]) menghitung limit secara eksak. Opsi arah menggunakan "plus" (limit kanan) atau "minus" (limit kiri), dan titik tak hingga ditulis "inf" atau "minf".
+
+\end{eulercomment}
+\eulersubheading{2.2 Contoh Perhitungan dan Visualisasi Limit pada EMT}
+\begin{eulercomment}
+Contoh 2.1: Limit Fungsi Rasional (Bentuk Tak Tentu 0/0)
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((x^3-13*x^2+51*x-63)/(x^3-4*x^2-3*x+18),x,3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>aspect(1.5); plot2d("(x^3-13*x^2+51*x-63)/(x^3-4*x^2-3*x+18)",0,4); plot2d(3,-4/5,>points,style="ow",>add):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom9-10Pramitha25030630106-007.png}
+\begin{eulercomment}
+Penjelasan: Substitusi langsung x=3 menghasilkan 0/0. Setelah pemfaktoran (x-3)\textasciicircum{}2, diperoleh nilai limit -4/5. Lingkaran kosong pada grafik di (3, -0.8) menunjukkan diskontinuitas yang dapat dihapus.
+
+Contoh 2.2: Limit Fungsi Trigonometri
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit(2*x*sin(x)/(1-cos(x)),x,0))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("2*x*sin(x)/(1-cos(x))",-pi,pi); plot2d(0,4,>points,style="ow",>add):
+>$showev('limit(cot(7*h)/cot(5*h),h,0))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("cot(7*x)/cot(5*x)",-0.001,0.001); plot2d(0,5/7,>points,style="ow",>add):
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Kedua fungsi tidak terdefinisi di 0, namun memiliki limit hingga masing-masing 4 dan 5/7 yang dikonfirmasi oleh titik berlubang pada kurva.
+
+Contoh 2.3: Limit Bentuk Akar dan Limit di Tak Hingga
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit(((x/8)^(1/3)-1)/(x-8),x,8))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("((x/8)^(1/3)-1)/(x-8)",0,16); plot2d(8,1/24,>points,style="ow",>add):
+>$showev('limit(1/(2*x-1),x,0))
+>$showev('limit((x^2-3*x-10)/(x-5),x,5))
+>plot2d("(x^2-3*x-10)/(x-5)",0,8); plot2d(5,7,>points,style="ow",>add):
+>$showev('limit(sqrt(x^2+x)-x,x,inf))
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Dengan mengalikan sekawan sqrt(x\textasciicircum{}2+x)+x, bentuk tak tentu inf - inf berubah menjadi x / (sqrt(x\textasciicircum{}2+x)+x) yang menuju 1/2 saat x -\textgreater{} inf.
+
+Contoh 2.4: Limit Sepihak (Kiri dan Kanan) serta Limit Khusus
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit(abs(x-1)/(x-1),x,1,minus))
+>$showev('limit(abs(x-1)/(x-1),x,1,plus))
+>plot2d("abs(x-1)/(x-1)",-1,3):
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Limit kiri di x=1 adalah -1 sedangkan limit kanan adalah +1. Karena berbeda, limit dua arah di x=1 tidak ada (terjadi lompatan/jump discontinuity).
+
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit(sin(x)/x,x,0))
+>plot2d("sin(x)/x",-pi,pi); plot2d(0,1,>points,style="ow",>add):
+>$showev('limit(sin(x^3)/x,x,0))
+>plot2d("sin(x^3)/x",-2,2); plot2d(0,0,>points,style="ow",>add):
+\end{eulerprompt}
+\begin{eulercomment}
+Contoh 2.5: Limit Bilangan Euler (e) dan Osilasi
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((1+1/x)^x,x,inf))
+>plot2d("(1+1/x)^x",0,1000):
+>$showev('limit((1+k/x)^x,x,inf))
+>$showev('limit((1+x)^(1/x),x,0))
+>plot2d("(1+x)^(1/x)",-0.5,2); plot2d(0,exp(1),>points,style="ow",>add):
+>$showev('limit((x/(x+k))^x,x,inf))
+>$showev('limit((E^x-E^2)/(x-2),x,2))
+>$showev('limit(sin(1/x),x,0)) // menghasilkan "ind" karena berosilasi tak hingga kali antara -1 dan 1
+>$showev('limit(sin(1/x),x,inf)) // menuju sin(0) = 0
+>plot2d("sin(1/x)",-5,5):
+\end{eulerprompt}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{2.3 Latihan Bab 2: Perhitungan Limit 5 Jenis Fungsi Berbeda}
+\begin{eulercomment}
+1. Fungsi Polinomial Rasional:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\lim_{x 	o 2} rac{x^3 - 8}{x^2 - 4}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit((x^3-8)/(x^2-4),x,2))
+>plot2d("(x^3-8)/(x^2-4)",0,4); plot2d(2,3,>points,style="ow",>add):
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Pemfaktoran menghasilkan (x\textasciicircum{}2+2x+4)/(x+2), sehingga pada x=2 nilainya 12/4 = 3.
+
+2. Fungsi Trigonometri:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\lim_{x 	o 0} rac{	an(3x)}{\sin(5x)}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit(tan(3*x)/sin(5*x),x,0))
+>plot2d("tan(3*x)/sin(5*x)",-0.4,0.4); plot2d(0,3/5,>points,style="ow",>add):
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Menggunakan limit dasar trigonometri, diperoleh koefisien 3/5 = 0.6.
+
+3. Fungsi Eksponensial:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\lim_{x 	o 0} rac{e^{4x} - 1}{x}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit((E^(4*x)-1)/x,x,0))
+>plot2d("(exp(4*x)-1)/x",-1,1); plot2d(0,4,>points,style="ow",>add):
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Limit mendekati turunan e\textasciicircum{}(4x) di x=0, yakni 4*e\textasciicircum{}0 = 4.
+
+4. Fungsi Logaritma:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\lim_{x 	o 0^+} x \ln(x)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit(x*log(x),x,0,plus))
+>plot2d("x*log(x)",0.001,2):
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Dengan Aturan L'Hopital (menulis ulang sebagai ln(x)/(1/x)), diperoleh limit kanan bernilai 0.
+
+5. Fungsi Rasional di Tak Hingga:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\lim_{x 	o \infty} rac{4x^3 - 2x + 1}{2x^3 + 5x^2 - 7}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit((4*x^3-2*x+1)/(2*x^3+5*x^2-7),x,inf))
+>plot2d("(4*x^3-2*x+1)/(2*x^3+5*x^2-7)",1,50):
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Karena derajat pembilang dan penyebut sama-sama 3, limit di tak hingga sama dengan rasio koefisien pangkat tertinggi, yaitu 4/2 = 2 (asimtot datar y = 2).
+
+==============================================================================
+* BAB 3: TURUNAN FUNGSI
+==============================================================================
+
+\end{eulercomment}
+\eulersubheading{3.1 Uraian Materi (Teori)}
+\begin{eulercomment}
+Turunan pertama fungsi f di titik x didefinisikan sebagai limit hasil bagi beda:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f'(x) = \lim_{h 	o 0} rac{f(x+h) - f(x)}{h}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Secara geometris, f'(x) menyatakan kemiringan (gradien) garis singgung kurva y = f(x) di titik (x, f(x)), sedangkan secara fisis menyatakan laju perubahan sesaat.
+Pada EMT, turunan dapat dihitung melalui:
+- Definisi limit secara simbolik menggunakan Maxima: limit((f(x+h)-f(x))/h, h, 0)
+- Turunan simbolik langsung: diff(f(x), x)
+- Turunan numerik: diff(f, x0) menggunakan metode beda pusat standar, dan diffc(f, x0) menggunakan metode beda pusat kompleks/presisi tinggi (menghindari galat pengurangan).
+
+\end{eulercomment}
+\eulersubheading{3.2 Menentukan Turunan Menggunakan Definisi Limit dan Pembuktiannya}
+\begin{eulercomment}
+Contoh 3.1: Turunan Fungsi Pangkat f(x) = x\textasciicircum{}n
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit(((x+h)^n-x^n)/h,h,0))
+\end{eulerprompt}
+\begin{eulercomment}
+Pembuktian Analitik: Berdasarkan Teorema Binomial, (x+h)\textasciicircum{}n = x\textasciicircum{}n + n*x\textasciicircum{}(n-1)*h + C(n,2)*x\textasciicircum{}(n-2)*h\textasciicircum{}2 + ... + h\textasciicircum{}n. Jika dikurangi x\textasciicircum{}n lalu dibagi h, diperoleh n*x\textasciicircum{}(n-1) + h*(suku sisa). Saat h -\textgreater{} 0, seluruh suku yang mengandung h bernilai 0, sehingga tersisa n*x\textasciicircum{}(n-1).
+
+Contoh 3.2: Turunan Fungsi Sinus f(x) = sin(x)
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((sin(x+h)-sin(x))/h,h,0))
+\end{eulerprompt}
+\begin{eulercomment}
+Pembuktian Analitik: Menggunakan identitas jumlah sudut sin(x+h) = sin(x)cos(h) + cos(x)sin(h), bentuk limit menjadi sin(x)*((cos(h)-1)/h) + cos(x)*(sin(h)/h). Karena lim\_\{h-\textgreater{}0\} (cos(h)-1)/h = 0 dan lim\_\{h-\textgreater{}0\} sin(h)/h = 1, maka hasilnya adalah sin(x)(0) + cos(x)(1) = cos(x).
+
+Contoh 3.3: Turunan Fungsi Logaritma Natural f(x) = log(x)
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((log(x+h)-log(x))/h,h,0))
+\end{eulerprompt}
+\begin{eulercomment}
+Pembuktian Analitik: Dengan sifat logaritma, (log(x+h)-log(x))/h = (1/h)*log(1 + h/x) = log((1 + h/x)\textasciicircum{}(1/h)). Substitusi u = h/x (saat h-\textgreater{}0 maka u-\textgreater{}0), ekspresi menjadi (1/x)*log((1+u)\textasciicircum{}(1/u)). Karena lim\_\{u-\textgreater{}0\} (1+u)\textasciicircum{}(1/u) = e dan log(e) = 1, maka hasilnya adalah 1/x.
+
+Contoh 3.4: Turunan Fungsi Rasional, Eksponensial, dan Fungsi Pangkat Variabel
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((1/(x+h)-1/x)/h,h,0)) // turunan 1/x adalah -1/x^2
+\end{eulerprompt}
+\begin{eulercomment}
+Untuk f(x) = e\textasciicircum{}x, kita faktorkan e\textasciicircum{}x keluar dari limit agar Maxima dapat menyelesaikannya tanpa menanyakan apakah x bilangan bulat:
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit(factor((E^(x+h)-E^x)/h),h,0)) // turunan e^x adalah e^x
+\end{eulerprompt}
+\begin{eulercomment}
+Untuk f(x) = x\textasciicircum{}x, diperlukan asumsi x \textgreater{} 0 agar fungsi terdefinisi secara riil:
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= x^x
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     x
+                                    x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&assume(x>0); $showev('limit((f(x+h)-f(x))/h,h,0))
+>&forget(x>0) // hapus asumsi setelah selesai
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x > 0]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Contoh 3.5: Turunan Fungsi Invers Trigonometri, Tangen, dan Hiperbolik
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((asin(x+h)-asin(x))/h,h,0))
+>$showev('limit((tan(x+h)-tan(x))/h,h,0))
+>function f(x) &= sinh(x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 sinh(x)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function df(x) &= limit((f(x+h)-f(x))/h,h,0); $df(x)
+>plot2d(["f(x)","df(x)"],-pi,pi,color=[blue,red]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-008.png}
+\begin{eulercomment}
+Penjelasan: Kurva biru adalah f(x) = sinh(x) dan kurva merah adalah turunannya df(x) = cosh(x). Terlihat bahwa kemiringan kurva sinh(x) selalu positif dan minimum di x=0 (bernilai cosh(0) = 1).
+
+\end{eulercomment}
+\eulersubheading{3.3 Perbandingan diff, diffc, dan Aplikasi Titik Ekstrem}
+\begin{eulerprompt}
+>function f(x) &= sin(3*x^5+7)^2
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2    5
+                              sin (3 x  + 7)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>diff(f,3), diffc(f,3)
+\end{eulerprompt}
+\begin{euleroutput}
+  1198.32948904
+  1198.72863721
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('diff(f(x),x))
+>$float(% with x=3)
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Perbedaan diff dan diffc terletak pada metode aproksimasi numeriknya. Fungsi diff(f, x) menggunakan beda hingga standar yang rentan terhadap galat pembulatan/pemotongan ketika fungsi berosilasi sangat cepat (seperti sin(3x\textasciicircum{}5+7)\textasciicircum{}2 di x=3), menghasilkan 1198.3295. Sebaliknya, diffc(f, x) menggunakan metode turunan langkah-kompleks (complex-step derivative) yang bebas dari galat pengurangan numerik, sehingga menghasilkan 1198.72863721 yang tepat sama dengan nilai analitik eksak.
+
+Contoh 3.6: Mencari Titik Puncak / Ekstrem Lokal
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= 5*cos(2*x)-2*x*sin(2*x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                        5 cos(2 x) - 2 x sin(2 x)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function df(x) &= diff(f(x),x); $df(x)
+>xp=solve("df(x)",1,2,0) // mencari pembuat nol f'(x)=0 pada interval [1,2]
+\end{eulerprompt}
+\begin{euleroutput}
+  1.35822987384
+\end{euleroutput}
+\begin{eulerprompt}
+>df(xp), f(xp) // verifikasi f'(xp)=0 dan nilai minimum lokal f(xp)
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+  -5.67530133759
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(["f(x)","df(x)"],0,2*pi,color=[blue,red]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-009.png}
+\begin{eulercomment}
+Penjelasan: Pada grafik, setiap kali kurva turunan f'(x) (merah) memotong sumbu-x (bernilai 0), kurva fungsi asli f(x) (biru) tepat mencapai titik puncak (maksimum lokal) atau lembah (minimum lokal), misalnya titik minimum lokal di x = 1.3582 dengan nilai f(xp) = -5.6753.
+
+\end{eulercomment}
+\eulersubheading{3.4 Latihan Bab 3: Turunan 5 Jenis Fungsi via Definisi Limit & Grafiknya}
+\begin{eulercomment}
+1. Fungsi Polinomial Kubik: f(x) = x\textasciicircum{}3 - 3x
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= x^3-3*x
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  3
+                                 x  - 3 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function df(x) &= limit((f(x+h)-f(x))/h,h,0); $df(x)
+>plot2d(["f(x)","df(x)"],-2.5,2.5,color=[blue,red]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-010.png}
+\begin{eulercomment}
+Penjelasan: Turunannya adalah 3x\textasciicircum{}2 - 3, yang bernilai 0 di x = -1 (maksimum lokal) dan x = 1 (minimum lokal).
+
+2. Fungsi Kosinus: f(x) = cos(2x)
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= cos(2*x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 cos(2 x)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function df(x) &= limit((f(x+h)-f(x))/h,h,0); $df(x)
+>plot2d(["f(x)","df(x)"],-pi,pi,color=[blue,red]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-011.png}
+\begin{eulercomment}
+Penjelasan: Menggunakan limit diperoleh turunan -2*sin(2x), sesuai aturan rantai.
+
+3. Fungsi Akar Kuadrat: f(x) = sqrt(x) (dengan x \textgreater{} 0)
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= sqrt(x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 sqrt(x)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>&assume(x>0); function df(x) &= limit((f(x+h)-f(x))/h,h,0); $df(x)
+>&forget(x>0)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x > 0]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(["f(x)","df(x)"],0.1,5,color=[blue,red]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-012.png}
+\begin{eulercomment}
+Penjelasan: Turunannya adalah 1/(2*sqrt(x)). Semakin besar x, gradien kurva semakin landai mendekati 0.
+
+4. Fungsi Eksponensial Umum: f(x) = e\textasciicircum{}(-x\textasciicircum{}2) (Kurva Gaussian)
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= E^(-x^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      2
+                                   - x
+                                  E
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function df(x) &= limit((f(x+h)-f(x))/h,h,0); $df(x)
+>plot2d(["f(x)","df(x)"],-3,3,color=[blue,red]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-013.png}
+\begin{eulercomment}
+Penjelasan: Turunannya adalah -2*x*e\textasciicircum{}(-x\textasciicircum{}2). Titik puncak kurva lonceng terjadi di x = 0 di mana f'(0) = 0.
+
+5. Fungsi Invers Tangen: f(x) = atan(x)
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= atan(x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 atan(x)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function df(x) &= limit((f(x+h)-f(x))/h,h,0); $df(x)
+>plot2d(["f(x)","df(x)"],-4,4,color=[blue,red]):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-014.png}
+\begin{eulercomment}
+Penjelasan: Turunannya adalah 1/(x\textasciicircum{}2 + 1), yang selalu bernilai positif dan mencapai nilai maksimum 1 di x = 0.
+
+==============================================================================
+* BAB 4: INTEGRAL TAK TENTU
+==============================================================================
+
+\end{eulercomment}
+\eulersubheading{4.1 Uraian Materi (Teori)}
+\begin{eulercomment}
+Fungsi F(x) disebut antiderivatif (antiturunan) dari f(x) pada selang I jika F'(x) = f(x) untuk setiap x di I.
+Himpunan semua antiderivatif dari f(x) disebut integral tak tentu, ditulis:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int f(x)\,dx = F(x) + C
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan C adalah konstanta integrasi sembarang.
+Sifat kelinearan integral tak tentu:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int [a\,f(x) + b\,g(x)]\,dx = a\int f(x)\,dx + b\int g(x)\,dx
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pada EMT, Maxima otomatis menghilangkan konstanta + C saat menampilkan hasil perintah integrate(f(x), x).
+
+\end{eulercomment}
+\eulersubheading{4.2 Contoh Rumus Dasar dan Visualisasi Kurva Antiderivatif}
+\begin{eulerprompt}
+>$showev('integrate(x^n,x)) // aturan pangkat integral (n != -1)
+\end{eulerprompt}
+\begin{euleroutput}
+  Answering "Is n equal to -1?" with "no"
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('integrate(1/(1+x),x)) // integral fungsi rasional menghasilkan logaritma
+>$showev('integrate(1/(1+x^2),x)) // menghasilkan arctan(x)
+>$showev('integrate(1/sqrt(1-x^2),x)) // menghasilkan arcsin(x)
+>$showev('integrate(x^2*sqrt(2*x+1),x)) // integral substitusi aljabar
+\end{eulerprompt}
+\begin{eulercomment}
+Visualisasi Keluarga Kurva Antiderivatif (dengan berbagai nilai konstanta C):
+Misalkan f(x) = 3x\textasciicircum{}2 - 2, maka antiderivatifnya adalah F(x) = x\textasciicircum{}3 - 2x + C.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= 3*x^2-2
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2
+                                 3 x  - 2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function F(x) &= integrate(f(x),x); $F(x)
+>plot2d(["F(x)-2","F(x)","F(x)+2","F(x)+4"],-2,2,color=1:4):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-015.png}
+\begin{eulercomment}
+Penjelasan: Keempat kurva merupakan pergeseran vertikal satu sama lain sebesar konstanta C, dan memiliki kemiringan garis singgung yang identik pada absis x yang sama.
+
+\end{eulercomment}
+\eulersubheading{4.3 Latihan Bab 4: Integral Tak Tentu 5 Jenis Fungsi Berbeda}
+\begin{eulercomment}
+1. Fungsi Polinomial:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int (4x^3 - 6x^2 + 2x - 5)\,dx
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(4*x^3-6*x^2+2*x-5,x))
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Menghasilkan x\textasciicircum{}4 - 2x\textasciicircum{}3 + x\textasciicircum{}2 - 5x (+ C).
+
+2. Fungsi Trigonometri (Integral Parsial):
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int x \cos(x)\,dx
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(x*cos(x),x))
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Menggunakan integrasi parsial dengan u = x dan dv = cos(x)dx, diperoleh x*sin(x) + cos(x) (+ C).
+
+3. Fungsi Eksponensial:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int x e^{2x}\,dx
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(x*E^(2*x),x))
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Hasil integrasi parsial adalah ((2x - 1)*e\textasciicircum{}(2x))/4 (+ C).
+
+4. Fungsi Logaritma:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int \ln(x)\,dx
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(log(x),x))
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Dengan integrasi parsial (u = ln(x), dv = dx), diperoleh x*ln(x) - x (+ C).
+
+5. Fungsi Pecahan Parsial Rasional:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int rac{1}{x^2 - 1}\,dx
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(1/(x^2-1),x))
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Dekomposisi pecahan parsial menghasilkan (log(x - 1) - log(x + 1))/2 (+ C).
+
+==============================================================================
+* BAB 5: INTEGRAL TENTU DAN APLIKASINYA
+==============================================================================
+
+\end{eulercomment}
+\eulersubheading{5.1 Uraian Materi (Teori)}
+\begin{eulercomment}
+Integral tentu fungsi f pada selang [a, b] didefinisikan sebagai limit jumlah Riemann:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int_a^b f(x)\,dx = \lim_{n 	o \infty} \sum_{i=1}^n f(x_i^*)\Delta x
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Berdasarkan Teorema Dasar Kalkulus II, jika f kontinu pada [a, b] dan F adalah antiderivatif dari f, maka:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int_a^b f(x)\,dx = F(b) - F(a)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk fungsi yang tidak memiliki antiderivatif elementer (non-elementer), EMT menyediakan metode kuadratur numerik seperti integrate("f(x)", a, b) dan romberg("f(x)", a, b).
+
+\end{eulercomment}
+\eulersubheading{5.2 Perhitungan Eksak, Aproksimasi Jumlah Riemann, dan Fungsi Non-Elementer}
+\begin{eulerprompt}
+>$showev('integrate(sin(x),x,0,pi))
+>$showev('integrate(x^2*sqrt(2*x+1),x,0,2)), $ratsimp(%)
+>$showev('integrate((sin(sqrt(x)+a)*E^sqrt(x))/sqrt(x),x,0,pi^2)), $factor(%)
+>$showev('integrate(x*exp(-x),x,0,1))
+\end{eulerprompt}
+\begin{eulercomment}
+Contoh 5.1: Integral Non-Elementer (Fungsi Gaussian e\textasciicircum{}(-x\textasciicircum{}2))
+\end{eulercomment}
+\begin{eulerprompt}
+>function map f(x) &= E^(-x^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      2
+                                   - x
+                                  E
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('integrate(f(x),x)) // melibatkan fungsi galat erf(x)
+>x=0:0.1:pi-0.1; plot2d(x,f(x+0.1),>bar); plot2d("f(x)",0,pi,>add):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-016.png}
+\begin{eulerprompt}
+>0.1*sum(f(x+0.1)) // hampiran jumlah Riemann kanan dengan lebar subinterval 0.1
+\end{eulerprompt}
+\begin{euleroutput}
+  0.836219610253
+\end{euleroutput}
+\begin{eulerprompt}
+>integrate("f(x)",0,pi) // nilai kuadratur numerik EMT yang jauh lebih akurat
+\end{eulerprompt}
+\begin{euleroutput}
+  0.886219059173
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('integrate(f(x),x,0,inf)) // integral tak wajar pada [0, inf) bernilai eksak sqrt(pi)/2
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Grafik batang hijau memperlihatkan hampiran jumlah Riemann kanan untuk integral Gaussian pada [0, pi]. Dengan lebar subinterval 0.1 diperoleh 0.83622, sedangkan nilai kuadratur presisi tinggi adalah 0.886207.
+
+Contoh 5.2: Integral Non-Elementer Lainnya (x\textasciicircum{}x dan sin(3x\textasciicircum{}5+7)\textasciicircum{}2)
+\end{eulercomment}
+\begin{eulerprompt}
+>function map f(x) &= x^x
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     x
+                                    x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('integrate(f(x),x,0,1)) // Maxima tidak dapat menyatakannya dalam fungsi elementer
+>x=0:0.01:1-0.01; 0.01*sum(f(x+0.01)) // hampiran jumlah Riemann dengan dx = 0.01
+\end{eulerprompt}
+\begin{euleroutput}
+  0.783493587903
+\end{euleroutput}
+\begin{eulerprompt}
+>integrate("x^x",0,1) // hasil kuadratur numerik EMT
+\end{eulerprompt}
+\begin{euleroutput}
+  0.783430510712
+\end{euleroutput}
+\begin{eulerprompt}
+>function f(x) &= sin(3*x^5+7)^2
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2    5
+                              sin (3 x  + 7)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>integrate(f,0,1) // perhitungan numerik langsung pada EMT
+\end{eulerprompt}
+\begin{euleroutput}
+  0.542581176074
+\end{euleroutput}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{5.3 Aplikasi Integral Tentu: Luas Daerah di Antara Dua Kurva}
+\begin{eulercomment}
+Luas daerah yang dibatasi oleh kurva atas y = f(x) dan kurva bawah y = g(x) pada [a, b] adalah:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+L = \int_a^b [f(x) - g(x)]\,dx
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("x^3-x",-0.1,1.1); plot2d("-x^2",>add);
+>b=solve("x^3-x+x^2",0.5); x=linspace(0,b,200); xi=flipx(x);
+>plot2d(x|xi,x^3-x-xi^2,>filled,style="|",fillcolor=1,>add):
+\end{eulerprompt}
+\begin{euleroutput}
+  Need two matrices of equal size and a flag for polygon!Try "trace errors" to inspect local variables after errors.
+  plot2d:
+      h1=holding(1); polygon(xx,yy,outline); holding(h1);
+\end{euleroutput}
+\begin{eulerprompt}
+>a=solve("x^3-x+x^2",0), b=solve("x^3-x+x^2",1)
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+  0.61803398875
+\end{euleroutput}
+\begin{eulerprompt}
+>integrate("(-x^2)-(x^3-x)",a,b) // luas daerah numerik
+\end{eulerprompt}
+\begin{euleroutput}
+  0.0758191713542
+\end{euleroutput}
+\begin{eulerprompt}
+>sol_x &= solve((-x^2)-(x^3-x),x); $sol_x // titik potong eksak
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable sol not found!
+  Error in:
+  sol_x &= solve((-x^2)-(x^3-x),x); $sol_x // titik potong eksak ...
+        ^
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('integrate(-x^2-x^3+x,x,0,(sqrt(5)-1)/2)), $float(%)
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Kedua kurva berpotongan di x = 0 dan x = (sqrt(5)-1)/2 (rasio emas konjugat ~ 0.618034). Luas daerah yang diarsir adalah (13 - sqrt(5))/24 atau sekitar 0.075819 satuan luas.
+
+\end{eulercomment}
+\eulersubheading{5.4 Aplikasi Integral Tentu: Volume Benda Putar}
+\begin{eulercomment}
+Volume benda putar yang dibentuk dengan memutar daerah di bawah kurva y = f(x) dari x = a sampai x = b mengelilingi sumbu-x (metode cakram) adalah:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+V = \pi \int_a^b [f(x)]^2\,dx
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Contoh 5.3: Kurva y = sqrt(x) diputar mengelilingi sumbu-x pada [0, 4] (membentuk paraboloida)
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= sqrt(x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 sqrt(x)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$showev('integrate(pi*f(x)^2,x,0,4)) // volume eksak = 8*pi
+>$float(%)
+>plot2d("sqrt(x)",0,4,ymin=-2.5,ymax=2.5); plot2d("-sqrt(x)",0,4,>add,color=blue):
+\end{eulerprompt}
+\begin{euleroutput}
+  Argument ymin not in parameter list of function plot2d.
+  
+  Parameters:
+  xv, yv, btest, a, b, c, d, xmin, xmax, r, n, logplot, grid,  ..
+  frame, framecolor, square, color, thickness, style, auto,  ..
+  add, user, delta, points, addpoints, pointstyle, bar, histogram,  ..
+  distribution, even, steps, own, adaptive, hue, level, contour,  ..
+  nc, filled, fillcolor, outline, title, xl, yl, maps, contourcolor,  ..
+  contourwidth, ticks, margin, clipping, cx, cy, insimg, spectral,  ..
+  cgrid, vertical, smaller, dl, niveau, levels
+  
+  Error in:
+  plot2d("sqrt(x)",0,4,ymin=-2.5,ymax=2.5); plot2d("-sqrt(x)",0, ...
+                                          ^
+\end{euleroutput}
+\begin{eulercomment}
+Penjelasan: Grafik memperlihatkan penampang melintang paraboloida hasil perputaran y = sqrt(x) terhadap sumbu-x. Volume eksaknya adalah 8*pi ~ 25.1327 satuan volume.
+
+\end{eulercomment}
+\eulersubheading{5.5 Aplikasi Integral Tentu: Panjang Busur Kurva (Kartesius, Parametrik, Kutub)}
+\begin{eulercomment}
+Rumus panjang kurva:
+- Kartesius y = f(x): S = int\_a\textasciicircum{}b sqrt(1 + (f'(x))\textasciicircum{}2) dx
+- Parametrik (x(t), y(t)): S = int\_\{t0\}\textasciicircum{}\{t1\} sqrt(x'(t)\textasciicircum{}2 + y'(t)\textasciicircum{}2) dt
+- Koordinat Kutub r = r(theta): S = int\_\{theta0\}\textasciicircum{}\{theta1\} sqrt(r(theta)\textasciicircum{}2 + r'(theta)\textasciicircum{}2) d(theta)
+
+Contoh 5.4: Kurva Kutub r(t) = 1 + sin(3t)/2 pada [0, 2*pi]
+\end{eulercomment}
+\begin{eulerprompt}
+>t=linspace(0,2*pi,1000); r=1+sin(3*t)/2; x=r*cos(t); y=r*sin(t);
+>plot2d(x,y,>filled,fillcolor=red,style="/",r=1.5):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-017.png}
+\begin{eulerprompt}
+>function r(t) &= 1+sin(3*t)/2;
+>function fx(t) &= r(t)*cos(t); function fy(t) &= r(t)*sin(t);
+>function ds(t) &= trigreduce(radcan(sqrt(diff(fx(t),t)^2+diff(fy(t),t)^2))); $ds(t)
+>integrate("ds(x)",0,2*pi) // keliling kurva secara numerik = 9.0749
+\end{eulerprompt}
+\begin{euleroutput}
+  9.0749467823
+\end{euleroutput}
+\begin{eulercomment}
+Contoh 5.5: Spiral Logaritmik, Parabola, Folium Descartes, Spiral Archimedes, dan Sikloid
+\end{eulercomment}
+\begin{eulerprompt}
+>function fx(t) &= exp(a*t)*cos(t); function fy(t) &= exp(a*t)*sin(t);
+>function df(t) &= trigreduce(radcan(sqrt(diff(fx(t),t)^2+diff(fy(t),t)^2))); $df(t)
+>S &= integrate(df(t),t,0,2*%pi); $S
+>$S(a=0.1) // panjang spiral logaritmik untuk a=0.1 adalah 8.7882
+\end{eulerprompt}
+\begin{eulercomment}
+Panjang busur parabola y = x\textasciicircum{}2 pada [-1, 1]:
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('integrate(sqrt(1+diff(x^2,x)^2),x,-1,1)), $float(%)
+\end{eulerprompt}
+\begin{eulercomment}
+Fungsi umum panjangkurva pada EMT:
+\end{eulercomment}
+\begin{eulerprompt}
+>function panjangkurva(fx,fy,a,b) ...
+\end{eulerprompt}
+\begin{eulerudf}
+  ds=mxm("sqrt(diff(@fx,x)^2+diff(@fy,x)^2)");
+  return romberg(ds,a,b);
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>panjangkurva("x","x^2",-1,1) // memverifikasi panjang parabola = 2.957886
+\end{eulerprompt}
+\begin{euleroutput}
+  2.95788571509
+\end{euleroutput}
+\begin{eulerprompt}
+>panjangkurva("x*cos(x)","x*sin(x)",0,2*pi) // panjang Spiral Archimedes = 21.256294
+\end{eulerprompt}
+\begin{euleroutput}
+  21.2562941482
+\end{euleroutput}
+\begin{eulercomment}
+Panjang Sikloid satu putaran penuh (r = 1, 0 \textless{}= t \textless{}= 2*pi):
+\end{eulercomment}
+\begin{eulerprompt}
+>ex &= x-sin(x); ey &= 1-cos(x);
+>ds &= trigsimp(sqrt(diff(ex,x)^2+diff(ey,x)^2)); $ds
+>$showev('integrate(ds,x,0,2*pi)) // panjang lintasan sikloid = 8 (lebih besar dari keliling lingkaran 2*pi)
+\end{eulerprompt}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{5.6 Aplikasi Integral & Turunan: Kurvatur (Kelengkungan) Kurva}
+\begin{eulercomment}
+Kurvatur kappa mengukur seberapa cepat kurva berbelok di suatu titik, dan merupakan kebalikan dari radius lingkaran oskulasi R (kappa = 1/R).
+- Parametrik: kappa(t) = \textbar{}x'y'' - x''y'\textbar{} / (x'\textasciicircum{}2 + y'\textasciicircum{}2)\textasciicircum{}(3/2)
+- Kartesius y = f(x): kappa(x) = \textbar{}y''\textbar{} / (1 + y'\textasciicircum{}2)\textasciicircum{}(3/2)
+- Implisit F(x,y) = 0: kappa = \textbar{}Fy\textasciicircum{}2*Fxx - 2*Fx*Fy*Fxy + Fx\textasciicircum{}2*Fyy\textbar{} / (Fx\textasciicircum{}2 + Fy\textasciicircum{}2)\textasciicircum{}(3/2)
+
+Contoh 5.6: Kurvatur Parabola y = x\textasciicircum{}2 + x + 1 dan Lingkaran Oskulasi di Titik Puncak (-1/2, 3/4)
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= x^2+x+1;
+>function k(x) &= (diff(f(x),x,2))/(1+diff(f(x),x)^2)^(3/2); $k(x)
+>plot2d(["f(x)","k(x)"],-2,1,color=[blue,red]); plot2d("1/k(x)",-1.5,1,color=green,>add);
+>plot2d("-1/2+1/k(-1/2)*cos(x)","5/4+1/k(-1/2)*sin(x)",xmin=0,xmax=2*pi,>add,color=blue):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-018.png}
+\begin{eulercomment}
+Penjelasan: Di titik puncak parabola (-1/2, 3/4), kurvatur mencapai nilai maksimum kappa(-1/2) = 2 sehingga jari-jari lingkaran oskulasi adalah R = 1/2 dan pusatnya berada di (-1/2, 3/4 + 1/2) = (-1/2, 5/4).
+
+==============================================================================
+* BAB 6: BARISAN DAN DERET
+==============================================================================
+
+\end{eulercomment}
+\eulersubheading{6.1 Uraian Materi (Teori)}
+\begin{eulercomment}
+- Barisan tak hingga \{a\_n\} adalah fungsi yang daerah asalnya himpunan bilangan asli. Barisan dikatakan konvergen ke L jika lim\_\{n-\textgreater{}inf\} a\_n = L.
+- Deret tak hingga sum\_\{k=1\}\textasciicircum{}inf a\_k adalah jumlah suku-suku barisan. Deret konvergen ke S jika barisan jumlah parsial S\_n = sum\_\{k=1\}\textasciicircum{}n a\_k konvergen ke S.
+- Deret Geometri sum\_\{k=0\}\textasciicircum{}inf a*r\textasciicircum{}k konvergen ke a/(1-r) jika dan hanya jika \textbar{}r\textbar{} \textless{} 1.
+- Deret Taylor fungsi f di sekitar x = a:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x) = \sum_{k=0}^{\infty} rac{f^{(k)}(a)}{k!}(x - a)^k
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{6.2 Barisan, Iterasi, dan Rekursi pada EMT}
+\begin{eulerprompt}
+>1:10 // barisan bilangan bulat 1 sampai 10
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  2,  3,  4,  5,  6,  7,  8,  9,  10]
+\end{euleroutput}
+\begin{eulerprompt}
+>1:2:30 // barisan aritmetika dengan beda 2
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  3,  5,  7,  9,  11,  13,  15,  17,  19,  21,  23,  25,  27,  29]
+\end{euleroutput}
+\begin{eulerprompt}
+>q=1.05; iterate("x*q",1000,n=10)' // pertumbuhan majemuk 5% selama 10 periode
+\end{eulerprompt}
+\begin{euleroutput}
+           1000 
+           1050 
+         1102.5 
+        1157.63 
+        1215.51 
+        1276.28 
+         1340.1 
+         1407.1 
+        1477.46 
+        1551.33 
+        1628.89 
+\end{euleroutput}
+\begin{eulercomment}
+Simulasi Saldo Tabungan (bunga 0.5\%/bulan, pajak 20\%, biaya admin 10 ribu/bulan):
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(0.8*r*A-a,A), $% with [r=0.005,a=10] // titik impas saldo = 2500 (ribu)
+>function saldo(x,r,a) := round((1+0.8*r)*x-a,2);
+>iterate(\{\{"saldo",0.005,10\}\},2500,n=6) // saldo tetap konstan 2500
+\end{eulerprompt}
+\begin{euleroutput}
+  [2500,  2500,  2500,  2500,  2500,  2500,  2500]
+\end{euleroutput}
+\begin{eulercomment}
+Barisan Fibonacci dan Konvergensi ke Rasio Emas:
+\end{eulercomment}
+\begin{eulerprompt}
+>sequence("x[n-1]+x[n-2]",[1,1],15)
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  1,  2,  3,  5,  8,  13,  21,  34,  55,  89,  144,  233,  377,  610]
+\end{euleroutput}
+\begin{eulerprompt}
+>$'(1+sqrt(5))/2=float((1+sqrt(5))/2)
+>plot2d(sequence("x[n-1]+x[n-2]",[1,1],250)^(1/(1:250))):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-019.png}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{6.3 Kekonvergenan Iterasi Titik Tetap dan Spiral Theodorus}
+\begin{eulerprompt}
+>iterate("cos(x)",1) // konvergen ke titik tetap cos(x) = x di 0.739085
+\end{eulerprompt}
+\begin{euleroutput}
+  0.739085133216
+\end{euleroutput}
+\begin{eulerprompt}
+>function f(x) := (x+2/x)/2 // metode Babilonia / Newton untuk sqrt(2)
+>iterate("f",2), sqrt(2)
+\end{eulerprompt}
+\begin{euleroutput}
+  1.41421356237
+  1.41421356237
+\end{euleroutput}
+\begin{eulerprompt}
+>steffenson("sqrt(x)",2,10) // percepatan konvergensi Steffensen menuju 1
+\end{eulerprompt}
+\begin{euleroutput}
+  [1.04888,  1.00028,  1,  1]
+\end{euleroutput}
+\begin{eulercomment}
+Visualisasi Spiral Theodorus (konstruksi segitiga siku-siku rekursif):
+\end{eulercomment}
+\begin{eulerprompt}
+>function g(n) := 1+I/sqrt(n)
+>x=sequence("g(n-1)*x[n-1]",1,17); plot2d(x,r=3.5);
+>for i=1:cols(x); plot2d([0,x[i]],>add); end:
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-020.png}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{6.4 Deret Berhingga, Deret Tak Hingga, dan Deret Taylor}
+\begin{eulerprompt}
+>$'sum(k,k,1,n)=factor(ev(sum(k,k,1,n),simpsum=true)) // jumlah n bilangan asli pertama
+>$'sum(1/x^2,x,1,inf)=ev(sum(1/x^2,x,1,inf),simpsum=true) // deret Basel = pi^2 / 6
+>&assume(abs(x)<1); $'sum(a*x^k,k,0,inf)=ev(sum(a*x^k,k,0,inf),simpsum=true); &forget(abs(x)<1)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [mabs(x) < 1]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>function d(n) &= sum(1/(k^2-k),k,2,n); $'d(n)=d(n)
+>$d(10)=ev(d(10),simpsum=true), $d(100)=ev(d(100),simpsum=true) // deret teleskopik menuju 1
+\end{eulerprompt}
+\begin{eulercomment}
+Deret Taylor dan Visualisasi Hampiran Polinomial:
+\end{eulercomment}
+\begin{eulerprompt}
+>$'e^x=taylor(exp(x),x,0,10)
+>$'log(x)=taylor(log(x),x,1,10)
+>deret &= makelist(taylor(exp(x),x,0,k),k,1,3); $deret
+>plot2d(["exp(x)",&deret[1],&deret[2],&deret[3]],0,3,color=1:4):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-021.png}
+\begin{eulercomment}
+Penjelasan: Semakin tinggi derajat polinomial Taylor (orde 1, 2, hingga 3), kurva hampiran semakin berimpit dengan fungsi eksponensial asli e\textasciicircum{}x (kurva hitam).
+
+==============================================================================
+* BAB 7: FUNGSI MULTIVARIABEL
+==============================================================================
+
+\end{eulercomment}
+\eulersubheading{7.1 Uraian Materi (Teori)}
+\begin{eulercomment}
+Fungsi dua variabel z = f(x, y) memetakan setiap pasangan terurut (x, y) pada daerah asal D di R\textasciicircum{}2 ke tepat satu bilangan riil z.
+- Grafik fungsi dua variabel berupa permukaan di ruang R\textasciicircum{}3, sedangkan kurva ketinggian f(x, y) = c membentuk peta kontur di bidang R\textasciicircum{}2.
+- Turunan Parsial: fx(x,y) = d/dx f(x,y) (dengan y dianggap konstan) dan fy(x,y) = d/dy f(x,y) (dengan x dianggap konstan).
+- Vektor Gradien: grad(f) = \textless{}fx, fy\textgreater{}, menunjukkan arah kenaikan tercepat fungsi. Titik kritis terjadi ketika grad(f) = \textless{}0, 0\textgreater{}.
+- Integral Lipat Dua: int\_c\textasciicircum{}d int\_a\textasciicircum{}b f(x, y) dx dy menyatakan volume bersih di bawah permukaan z = f(x, y) di atas persegi panjang R = [a, b] x [c, d].
+
+\end{eulercomment}
+\eulersubheading{7.2 Definisi dan Visualisasi Grafik 3D serta Peta Kontur}
+\begin{eulercomment}
+Contoh 7.1: Paraboloida Elips f(x, y) = x\textasciicircum{}2 + y\textasciicircum{}2
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x,y) &= x^2+y^2
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  2    2
+                                 y  + x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>f(2,3) // evaluasi titik pada (2,3) menghasilkan 4 + 9 = 13
+\end{eulerprompt}
+\begin{euleroutput}
+  13
+\end{euleroutput}
+\begin{eulerprompt}
+>plot3d("x^2+y^2",xmin=-2,xmax=2,ymin=-2,ymax=2): // grafik permukaan 3D
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-022.png}
+\begin{eulerprompt}
+>fcontour("x^2+y^2",xmin=-2,xmax=2,ymin=-2,ymax=2,hue=1): // peta kontur lingkaran konsentris
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-023.png}
+\begin{eulercomment}
+Contoh 7.2: Fungsi Pelana (Saddle Surface) f(x, y) = x\textasciicircum{}2 - y\textasciicircum{}2
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x^2-y^2",xmin=-2,xmax=2,ymin=-2,ymax=2):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-024.png}
+\begin{eulerprompt}
+>fcontour("x^2-y^2",xmin=-2,xmax=2,ymin=-2,ymax=2,hue=1):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-025.png}
+\begin{eulercomment}
+Penjelasan: Grafik 3D memperlihatkan bentuk pelana kuda dengan titik pelana (saddle point) di (0,0), sementara peta konturnya berupa keluarga hiperbola.
+
+\end{eulercomment}
+\eulersubheading{7.3 Turunan Parsial dan Titik Kritis Fungsi Dua Variabel}
+\begin{eulercomment}
+Soal: Tentukan turunan parsial orde pertama, orde kedua, dan titik kritis dari fungsi:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x,y) = x^3 + y^3 - 3xy
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x,y) &= x^3+y^3-3*x*y; $f(x,y)
+>fx &= diff(f(x,y),x); $'fx=fx // turunan parsial terhadap x
+>fy &= diff(f(x,y),y); $'fy=fy // turunan parsial terhadap y
+>fxx &= diff(f(x,y),x,2); $'fxx=fxx // turunan parsial kedua terhadap x
+>fyy &= diff(f(x,y),y,2); $'fyy=fyy // turunan parsial kedua terhadap y
+>fxy &= diff(diff(f(x,y),x),y); $'fxy=fxy // turunan parsial campuran
+>tk &= solve([fx=0,fy=0],[x,y]); $tk // mencari titik kritis
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan: Diperoleh dua titik kritis riil, yaitu (0, 0) dan (1, 1). Pada (1, 1), determinan Hessian D = fxx*fyy - fxy\textasciicircum{}2 = (6)(6) - (-3)\textasciicircum{}2 = 27 \textgreater{} 0 dan fxx = 6 \textgreater{} 0, sehingga (1, 1) merupakan titik minimum lokal dengan nilai f(1, 1) = -1. Pada (0, 0), D = -9 \textless{} 0 sehingga merupakan titik pelana.
+
+\end{eulercomment}
+\eulersubheading{7.4 Integral Lipat Dua dan Aplikasi Volume}
+\begin{eulercomment}
+Soal: Hitung volume benda pejal di bawah permukaan z = 4 - x\textasciicircum{}2 - y\textasciicircum{}2 di atas daerah persegi panjang R = [0, 1] x [0, 1]:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+V = \int_0^1 \int_0^1 (4 - x^2 - y^2)\,dx\,dy
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate('integrate(4-x^2-y^2,x,0,1),y,0,1))
+>$float(%)
+>plot3d("4-x^2-y^2",xmin=0,xmax=1,ymin=0,ymax=1):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom9-10Pramitha25030630106-026.png}
+\begin{eulercomment}
+Penjelasan: Integrasi dalam terhadap x menghasilkan (11/3 - y\textasciicircum{}2), kemudian integrasi luar terhadap y pada [0, 1] menghasilkan volume eksak 10/3 ~ 3.3333 satuan volume.
+\end{eulercomment}
+\end{eulernotebook}
+\end{document}

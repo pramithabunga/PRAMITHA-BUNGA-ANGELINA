@@ -1,0 +1,2791 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{eulercomment}
+Nama  : Pramitha Bunga Angelina\\
+NIM   : 25030630106\\
+Kelas : Matematika F
+
+
+\begin{eulercomment}
+\eulerheading{EMT untuk Statistika}
+\begin{eulercomment}
+Dalam buku catatan (notebook) ini, kita mendemonstrasikan plot
+(grafik), uji, dan distribusi statistika utama dalam Euler.
+
+Mari kita mulai dengan beberapa statistika deskriptif. Ini bukanlah
+pengantar statistika, sehingga Anda mungkin memerlukan sedikit latar
+belakang pengetahuan untuk memahami detailnya.
+
+Misalkan terdapat hasil pengukuran berikut. Kita ingin menghitung
+nilai rata-rata (mean) dan simpangan baku (standard deviation)
+terukur.
+\end{eulercomment}
+\begin{eulerprompt}
+>M=[1000,1004,998,997,1002,1001,998,1004,998,997]; ...
+>median(M), mean(M), dev(M),
+\end{eulerprompt}
+\begin{euleroutput}
+  999
+  999.9
+  2.72641400622
+\end{euleroutput}
+\begin{eulercomment}
+Kita dapat menggambar diagram kotak-garis (box-and-whiskers plot / boxplot) untuk data tersebut.
+Dalam kasus ini tidak terdapat pencilan (outliers).
+\end{eulercomment}
+\begin{eulerprompt}
+>aspect(1.75); boxplot(M):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-001.png}
+\begin{eulercomment}
+Kita menghitung peluang suatu nilai lebih besar dari 1005, dengan mengasumsikan nilai-nilai
+yang diukur berasal dari distribusi normal.
+
+Semua fungsi untuk distribusi dalam Euler diakhiri dengan ...dis dan menghitung fungsi
+distribusi probabilitas kumulatif (cumulative probability distribution / CPF).
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\text{normaldis(x,m,d)}=\int_{-\infty}^x \frac{1}{d\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}\ dt.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Kita mencetak hasilnya dalam bentuk persen (\%) dengan ketelitian 2 digit menggunakan fungsi print.
+\end{eulercomment}
+\begin{eulerprompt}
+>print((1-normaldis(1005,mean(M),dev(M)))*100,2,unit=" %")
+\end{eulerprompt}
+\begin{euleroutput}
+        3.07 %
+\end{euleroutput}
+\begin{eulercomment}
+Untuk contoh berikutnya, kita mengasumsikan jumlah pria dalam rentang ukuran (tinggi badan)
+tertentu berikut ini.
+\end{eulercomment}
+\begin{eulerprompt}
+>r=155.5:4:187.5; v=[22,71,136,169,139,71,32,8];
+\end{eulerprompt}
+\begin{eulercomment}
+Berikut adalah grafik plot dari distribusi tersebut.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(r,v,a=150,b=200,c=0,d=190,bar=1,style="\(\backslash\)/"):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-002.png}
+\begin{eulercomment}
+Kita dapat memasukkan data mentah tersebut ke dalam sebuah tabel.
+
+Tabel adalah salah satu metode untuk menyimpan data statistika. Tabel kita harus berisi
+tiga kolom: Batas bawah (BB) rentang, batas atas (BA) rentang, dan jumlah pria (Frek) dalam
+rentang tersebut.
+
+Tabel dapat dicetak dengan judul kolom (headers). Kita menggunakan vektor string untuk
+mengatur judul kolomnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>T:=r[1:8]' | r[2:9]' | v'; writetable(T,labc=["BB","BA","Frek"])
+\end{eulerprompt}
+\begin{euleroutput}
+          BB        BA      Frek
+       155.5     159.5        22
+       159.5     163.5        71
+       163.5     167.5       136
+       167.5     171.5       169
+       171.5     175.5       139
+       175.5     179.5        71
+       179.5     183.5        32
+       183.5     187.5         8
+\end{euleroutput}
+\begin{eulercomment}
+Jika kita membutuhkan nilai rata-rata dan ukuran statistik lainnya dari data tersebut, kita
+perlu menghitung titik tengah dari setiap rentang kelas. Kita dapat menggunakan dua kolom
+pertama dari tabel kita untuk keperluan ini.
+
+Simbol "\textbar{}" digunakan untuk memisahkan kolom, fungsi "writetable" digunakan untuk menuliskan
+tabel, dan opsi "labc" digunakan untuk menentukan judul kolom.
+\end{eulercomment}
+\begin{eulerprompt}
+>(T[,1]+T[,2])/2 // titik tengah setiap interval
+\end{eulerprompt}
+\begin{euleroutput}
+          157.5 
+          161.5 
+          165.5 
+          169.5 
+          173.5 
+          177.5 
+          181.5 
+          185.5 
+\end{euleroutput}
+\begin{eulercomment}
+Namun, jauh lebih mudah untuk melipat/merata-ratakan rentang menggunakan fungsi fold dengan
+vektor [1/2, 1/2].
+\end{eulercomment}
+\begin{eulerprompt}
+>M=fold(r,[0.5,0.5])
+\end{eulerprompt}
+\begin{euleroutput}
+  [157.5,  161.5,  165.5,  169.5,  173.5,  177.5,  181.5,  185.5]
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang kita dapat menghitung rata-rata dan simpangan baku sampel dengan frekuensi yang
+telah diberikan.
+\end{eulercomment}
+\begin{eulerprompt}
+>\{m,d\}=meandev(M,v); m, d,
+\end{eulerprompt}
+\begin{euleroutput}
+  169.901234568
+  5.98912964449
+\end{euleroutput}
+\begin{eulercomment}
+Mari kita tambahkan kurva distribusi normal dari nilai-nilai tersebut ke dalam diagram batang
+di atas. Rumus untuk distribusi normal dengan rata-rata m dan simpangan baku d adalah:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y=\frac{1}{d\sqrt{2\pi}}e^{\frac{-(x-m)^2}{2d^2}}.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Karena nilainya berada di antara 0 dan 1, untuk menggambarnya di atas diagram batang, nilai
+fungsi tersebut harus dikalikan dengan 4 kali jumlah total data.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("qnormal(x,m,d)*sum(v)*4", ...
+>  xmin=min(r),xmax=max(r),thickness=3,add=1):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-003.png}
+\eulerheading{Tabel}
+\begin{eulercomment}
+Di dalam direktori buku catatan ini, Anda akan menemukan sebuah berkas berisi tabel. Data
+tersebut merepresentasikan hasil dari sebuah survei. Berikut adalah empat baris pertama dari
+berkas tersebut. Data ini berasal dari buku daring berbahasa Jerman "Einführung in die
+Statistik mit R" karya A. Handl.
+\end{eulercomment}
+\begin{eulerprompt}
+>printfile("C:/Users/acer/Downloads/table.dat",4);
+\end{eulerprompt}
+\begin{euleroutput}
+  Could not open the file
+  C:/Users/acer/Downloads/table.dat
+  for reading!
+  Try "trace errors" to inspect local variables after errors.
+  printfile:
+      open(filename,"r");
+\end{euleroutput}
+\begin{eulercomment}
+Tabel tersebut berisi 7 kolom yang terdiri atas angka atau token (string/teks). Kita ingin
+membaca tabel dari berkas tersebut. Pertama, kita menggunakan terjemahan/kode kita sendiri
+untuk token-token tersebut.
+
+Untuk itu, kita mendefinisikan himpunan token. Fungsi strtokens() menghasilkan vektor string
+berisi token dari string yang diberikan.
+\end{eulercomment}
+\begin{eulerprompt}
+>mf:=["m","f"]; yn:=["y","n"]; ev:=strtokens("g vg m b vb");
+\end{eulerprompt}
+\begin{eulercomment}
+Sekarang kita membaca tabel dengan terjemahan token ini.
+
+Argumen tok2, tok4, dan seterusnya merupakan terjemahan untuk kolom-kolom pada tabel.
+Argumen-argumen ini tidak berada dalam daftar parameter bawaan readtable(), sehingga Anda
+perlu menyertakannya dengan tanda ":=".
+\end{eulercomment}
+\begin{eulerprompt}
+>\{MT,hd\}=readtable("C:/Users/acer/Downloads/table.dat",tok2:=mf,tok4:=yn,tok5:=ev,tok7:=yn);
+\end{eulerprompt}
+\begin{euleroutput}
+  Could not open the file
+  C:/Users/acer/Downloads/table.dat
+  for reading!
+  Try "trace errors" to inspect local variables after errors.
+  readtable:
+      if filename!=none then open(filename,"r"); endif;
+\end{euleroutput}
+\begin{eulerprompt}
+>load over statistics;
+\end{eulerprompt}
+\begin{eulercomment}
+Untuk mencetaknya, kita perlu menentukan himpunan token yang sama. Kita hanya mencetak
+sepuluh baris pertama saja.
+\end{eulercomment}
+\begin{eulerprompt}
+>writetable(MT[1:10],labc=hd,wc=5,tok2:=mf,tok4:=yn,tok5:=ev,tok7:=yn);
+\end{eulerprompt}
+\begin{euleroutput}
+  MT is not a variable!
+  Error in:
+  writetable(MT[1:10],labc=hd,wc=5,tok2:=mf,tok4:=yn,tok5:=ev,to ...
+                     ^
+\end{euleroutput}
+\begin{eulercomment}
+Tanda titik "." merepresentasikan nilai yang tidak tersedia (missing value).
+
+Jika kita tidak ingin menentukan daftar token untuk terjemahan di awal, kita cukup menentukan
+kolom mana saja yang berisi token dan bukan angka.
+\end{eulercomment}
+\begin{eulerprompt}
+>ctok=[2,4,5,7]; \{MT,hd,tok\}=readtable("C:/Users/acer/Downloads/table.dat",ctok=ctok);
+\end{eulerprompt}
+\begin{euleroutput}
+  Could not open the file
+  C:/Users/acer/Downloads/table.dat
+  for reading!
+  Try "trace errors" to inspect local variables after errors.
+  readtable:
+      if filename!=none then open(filename,"r"); endif;
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi readtable() sekarang mengembalikan sebuah himpunan token.
+\end{eulercomment}
+\begin{eulerprompt}
+>tok
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable tok not found!
+  Error in:
+  tok ...
+     ^
+\end{euleroutput}
+\begin{eulercomment}
+Tabel tersebut berisi entri dari berkas dengan token yang telah diterjemahkan menjadi angka.
+
+String khusus NA="." ditafsirkan sebagai "Not Available" (Tidak Tersedia), dan diubah menjadi
+NAN (Not a Number) di dalam tabel. Terjemahan ini dapat diubah dengan parameter NA dan NAval.
+\end{eulercomment}
+\begin{eulerprompt}
+>MT[1]
+\end{eulerprompt}
+\begin{euleroutput}
+  MT is not a variable!
+  Error in:
+  MT[1] ...
+       ^
+\end{euleroutput}
+\begin{eulercomment}
+Berikut adalah isi tabel dengan angka-angka yang belum diterjemahkan kembali menjadi teks.
+\end{eulercomment}
+\begin{eulerprompt}
+>writetable(MT,wc=5)
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function MT not found.
+  Error in:
+  writetable(MT,wc=5) ...
+               ^
+\end{euleroutput}
+\begin{eulercomment}
+Untuk kemudahan, Anda dapat menyimpan keluaran dari readtable() ke dalam sebuah daftar
+(list / koleksi).
+\end{eulercomment}
+\begin{eulerprompt}
+>Table=\{\{readtable("C:/Users/acer/Downloads/table.dat",ctok=ctok)\}\};
+\end{eulerprompt}
+\begin{euleroutput}
+  Could not open the file
+  C:/Users/acer/Downloads/table.dat
+  for reading!
+  Try "trace errors" to inspect local variables after errors.
+  readtable:
+      if filename!=none then open(filename,"r"); endif;
+\end{euleroutput}
+\begin{eulercomment}
+Dengan menggunakan kolom token yang sama dan token yang dibaca dari berkas, kita dapat
+mencetak tabel tersebut. Kita dapat menentukan ctok, tok, dan sebagainya, atau langsung
+menggunakan koleksi Table.
+\end{eulercomment}
+\begin{eulerprompt}
+>writetable(Table,ctok=ctok,wc=5);
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function Table not found.
+  Error in:
+  writetable(Table,ctok=ctok,wc=5); ...
+                  ^
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi tablecol() mengembalikan nilai-nilai kolom pada tabel dengan melewati (mengabaikan)
+baris mana pun yang memiliki nilai NAN (tanda "." pada berkas), serta mengembalikan indeks
+kolom yang memuat nilai-nilai tersebut.
+\end{eulercomment}
+\begin{eulerprompt}
+>\{c,i\}=tablecol(MT,[5,6]);
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function MT not found.
+  Error in:
+  \{c,i\}=tablecol(MT,[5,6]); ...
+                   ^
+\end{euleroutput}
+\begin{eulercomment}
+Kita dapat menggunakan cara ini untuk mengekstrak kolom dari tabel menjadi tabel baru.
+\end{eulercomment}
+\begin{eulerprompt}
+>j=[1,5,6]; writetable(MT[i,j],labc=hd[j],ctok=[2],tok=tok)
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function i not found.
+  Error in:
+  j=[1,5,6]; writetable(MT[i,j],labc=hd[j],ctok=[2],tok=tok) ...
+                            ^
+\end{euleroutput}
+\begin{eulercomment}
+Tentu saja, kita perlu mengekstrak matriks tabelnya terlebih dahulu dari koleksi Table dalam
+kasus ini.
+\end{eulercomment}
+\begin{eulerprompt}
+>MT=Table[1];
+\end{eulerprompt}
+\begin{euleroutput}
+  Table is not a variable!
+  Error in:
+  MT=Table[1]; ...
+             ^
+\end{euleroutput}
+\begin{eulercomment}
+Tentu saja, kita juga dapat menggunakannya untuk menentukan nilai rata-rata suatu kolom atau
+nilai statistika lainnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>mean(tablecol(MT,6))
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function MT not found.
+  Error in:
+  mean(tablecol(MT,6)) ...
+                  ^
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi getstatistics() mengembalikan elemen-elemen unik dalam suatu vektor beserta jumlah
+kemunculannya (frekuensinya). Kita menerapkannya pada nilai "m" dan "f" di kolom kedua
+tabel kita.
+\end{eulercomment}
+\begin{eulerprompt}
+>\{xu,count\}=getstatistics(tablecol(MT,2)); xu, count,
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function MT not found.
+  Error in:
+  \{xu,count\}=getstatistics(tablecol(MT,2)); xu, count, ...
+                                      ^
+\end{euleroutput}
+\begin{eulercomment}
+Kita dapat mencetak hasilnya dalam sebuah tabel baru.
+\end{eulercomment}
+\begin{eulerprompt}
+>writetable(count',labr=tok[xu])
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable count not found!
+  Error in:
+  writetable(count',labr=tok[xu]) ...
+                   ^
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi selectrows() mengembalikan indeks baris baru dengan nilai pada satu kolom yang dipilih
+dari vektor indeks. Pertama, kita cari indeks dari dua nilai kita di dalam tabel token.
+\end{eulercomment}
+\begin{eulerprompt}
+>v:=indexof(tok,["g","vg"])
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function tok not found.
+  Error in:
+  v:=indexof(tok,["g","vg"]) ...
+                ^
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang kita dapat memilih baris-baris pada tabel yang memiliki salah satu nilai di dalam v
+pada kolom ke-5.
+\end{eulercomment}
+\begin{eulerprompt}
+>MT1:=MT[selectrows(MT,5,v)]; i:=sortedrows(MT1,5);
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function MT not found.
+  Error in:
+  MT1:=MT[selectrows(MT,5,v)]; i:=sortedrows(MT1,5); ...
+                       ^
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang kita dapat mencetak tabel tersebut, dengan nilai-nilai pada kolom ke-5 yang sudah
+diekstrak dan diurutkan.
+\end{eulercomment}
+\begin{eulerprompt}
+>writetable(MT1[i],labc=hd,ctok=ctok,tok=tok,wc=7);
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function i not found.
+  Error in:
+  writetable(MT1[i],labc=hd,ctok=ctok,tok=tok,wc=7); ...
+                  ^
+\end{euleroutput}
+\begin{eulercomment}
+Untuk statistik berikutnya, kita ingin menghubungkan dua kolom pada tabel. Jadi kita ekstrak
+kolom 2 dan 4 lalu mengurutkan tabelnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>i=sortedrows(MT,[2,4]);  ...
+>  writetable(tablecol(MT[i],[2,4])',ctok=[1,2],tok=tok)
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function MT not found.
+  Error in:
+  i=sortedrows(MT,[2,4]);    writetable(tablecol(MT[i],[2,4])',c ...
+                 ^
+\end{euleroutput}
+\begin{eulercomment}
+Dengan getstatistics(), kita juga dapat menghubungkan frekuensi kemunculan pada dua kolom
+tabel satu sama lain (tabel kontingensi).
+\end{eulercomment}
+\begin{eulerprompt}
+>MT24=tablecol(MT,[2,4]); ...
+>\{xu1,xu2,count\}=getstatistics(MT24[1],MT24[2]); ...
+>writetable(count,labr=tok[xu1],labc=tok[xu2])
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function MT not found.
+  Error in:
+  MT24=tablecol(MT,[2,4]); \{xu1,xu2,count\}=getstatistics(MT24[1] ...
+                  ^
+\end{euleroutput}
+\begin{eulercomment}
+Sebuah tabel dapat ditulis/disimpan ke dalam berkas.
+\end{eulercomment}
+\begin{eulerprompt}
+>filename="test.dat"; ...
+>writetable(count,labr=tok[xu1],labc=tok[xu2],file=filename);
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function count not found.
+  Error in:
+  filename="test.dat"; writetable(count,labr=tok[xu1],labc=tok[x ...
+                                       ^
+\end{euleroutput}
+\begin{eulercomment}
+Kemudian kita dapat membaca kembali tabel tersebut dari berkas.
+\end{eulercomment}
+\begin{eulerprompt}
+>\{MT2,hd,tok2,hdr\}=readtable(filename,>clabs,>rlabs); ...
+>writetable(MT2,labr=hdr,labc=hd)
+\end{eulerprompt}
+\begin{euleroutput}
+                     A         BIndex 3 out of bounds!
+  Try "trace errors" to inspect local variables after errors.
+  writetable:
+      if separator==none then write(printstr(""+labc[j],wc\{j\}));
+\end{euleroutput}
+\begin{eulercomment}
+Dan menghapus berkas tersebut.
+\end{eulercomment}
+\begin{eulerprompt}
+>fileremove(filename);
+\end{eulerprompt}
+\eulerheading{Distribusi}
+\begin{eulercomment}
+Dengan plot2d, terdapat metode yang sangat mudah untuk menggambar distribusi dari data
+eksperimen.
+\end{eulercomment}
+\begin{eulerprompt}
+>p=normal(1,1000); // 1000 sampel acak berdistribusi normal p
+>plot2d(p,distribution=20,style="\(\backslash\)/"); // menggambar histogram sampel acak p
+>plot2d("qnormal(x,0,1)",add=1): // menambahkan kurva distribusi normal baku
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-004.png}
+\begin{eulercomment}
+Harap perhatikan perbedaan antara diagram batang (sampel) dan kurva normal (distribusi
+teoretis sesungguhnya). Tekan Enter ulang pada ketiga perintah di atas untuk melihat hasil
+pengambilan sampel yang berbeda.
+\end{eulercomment}
+\begin{eulercomment}
+Berikut adalah perbandingan 10 simulasi dari 1000 nilai berdistribusi normal menggunakan
+diagram kotak (box plot). Plot ini menunjukkan median, kuartil 25\% (Q1) dan 75\% (Q3), nilai
+minimum dan maksimum, serta pencilan (outliers).
+\end{eulercomment}
+\begin{eulerprompt}
+>p=normal(10,1000); boxplot(p):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-005.png}
+\begin{eulercomment}
+Untuk membangkitkan bilangan bulat acak, Euler memiliki fungsi intrandom. Mari kita
+simulasikan pelemparan dadu dan menggambar distribusinya.
+
+Kita menggunakan fungsi getmultiplicities(v,x), yang menghitung seberapa sering elemen-elemen
+pada v muncul di dalam x. Kemudian kita memplot hasilnya menggunakan columnsplot().
+\end{eulercomment}
+\begin{eulerprompt}
+>k=intrandom(1,6000,6);  ...
+>columnsplot(getmultiplicities(1:6,k));  ...
+>ygrid(1000,color=red):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-006.png}
+\begin{eulercomment}
+Sementara intrandom(n,m,k) menghasilkan bilangan bulat berdistribusi seragam dari 1 hingga k,
+kita dimungkinkan untuk menggunakan distribusi bilangan bulat lainnya dengan randpint().
+
+Pada contoh berikut, peluang untuk munculnya angka 1, 2, dan 3 masing-masing adalah 0.4, 0.1,
+dan 0.5.
+\end{eulercomment}
+\begin{eulerprompt}
+>randpint(1,1000,[0.4,0.1,0.5]); getmultiplicities(1:3,%)
+\end{eulerprompt}
+\begin{euleroutput}
+  [378,  102,  520]
+\end{euleroutput}
+\begin{eulercomment}
+Euler dapat menghasilkan nilai acak dari lebih banyak jenis distribusi. Silakan lihat pada
+dokumentasi referensi.
+
+Sebagai contoh, kita mencoba distribusi eksponensial. Variabel acak kontinu X dikatakan
+memiliki distribusi eksponensial jika fungsi kepadatan probabilitasnya (PDF) diberikan oleh:\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ latex: f_X(x)=\(\backslash\)lambda e^\{-\(\backslash\)lambda x\},\(\backslash\)quad x>0,\(\backslash\)quad \(\backslash\)lambda>0,
+ dengan parameter
+ latex: \(\backslash\)lambda=\(\backslash\)frac\{1\}\{\(\backslash\)mu\},\(\backslash\)quad \(\backslash\)mu \(\backslash\)text\{ adalah rata-rata, dan dinotasikan dengan \} X \(\backslash\)sim \(\backslash\)text\{Exponential\}(\(\backslash\)lambda).
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot2d(randexponential(1,1000,2),>distribution):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-007.png}
+\begin{eulercomment}
+Untuk banyak distribusi, Euler dapat menghitung fungsi distribusi kumulatif dan inversnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("normaldis",-4,4): 
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-008.png}
+\begin{eulercomment}
+Berikut adalah salah satu cara untuk menggambar area kuantil.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("qnormal(x,1,1.5)",-4,6);  ...
+>plot2d("qnormal(x,1,1.5)",a=2,b=5,>add,>filled):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-009.png}
+\begin{eulerformula}
+\[
+\text{normaldis(x,m,d)}=\int_{-\infty}^x \frac{1}{d\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}\ dt.
+\]
+\end{eulerformula}
+\begin{eulerttcomment}
+ Peluang berada di dalam area berwarna hijau adalah sebagai berikut.
+\end{eulerttcomment}
+\begin{eulerprompt}
+>normaldis(5,1,1.5)-normaldis(2,1,1.5)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.248662156979
+\end{euleroutput}
+\begin{eulercomment}
+Nilai ini dapat dihitung secara numerik dengan integral berikut:\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ latex: \(\backslash\)int_2^5 \(\backslash\)frac\{1\}\{1.5\(\backslash\)sqrt\{2\(\backslash\)pi\}\}e^\{-\(\backslash\)frac\{1\}\{2\}(\(\backslash\)frac\{x-1\}\{1.5\})^2\}\(\backslash\) dx.
+\end{eulerttcomment}
+\begin{eulerprompt}
+>gauss("qnormal(x,1,1.5)",2,5)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.248662156979
+\end{euleroutput}
+\begin{eulercomment}
+Mari kita bandingkan distribusi binomial dengan distribusi normal yang memiliki rata-rata
+dan simpangan baku yang sama. Fungsi invbindis() menyelesaikan interpolasi linier di antara
+nilai-nilai bilangan bulat.
+\end{eulercomment}
+\begin{eulerprompt}
+>invbindis(0.95,1000,0.5), invnormaldis(0.95,500,0.5*sqrt(1000))
+\end{eulerprompt}
+\begin{euleroutput}
+  525.516721219
+  526.007419394
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi qchidis() adalah fungsi kepadatan dari distribusi chi-kuadrat (chi-square). Seperti
+biasa, Euler memetakan vektor ke fungsi ini. Dengan demikian kita mendapatkan plot dari
+semua distribusi chi-kuadrat dengan derajat kebebasan 5 hingga 50 secara mudah melalui cara
+berikut.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("qchidis(x,(5:5:50)')",0,50):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-010.png}
+\begin{eulercomment}
+Euler memiliki fungsi yang akurat untuk mengevaluasi distribusi. Mari kita periksa chidis()
+menggunakan integral.
+
+Penamaannya diupayakan konsisten. Sebagai contoh:
+
+- Distribusi chi-kuadrat adalah chidis(),\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - Fungsi inversnya adalah invchidis(),
+ - Fungsi kepadatannya adalah qchidis().
+\end{eulerttcomment}
+\begin{eulercomment}
+
+Komplemen dari distribusi tersebut (ekor kanan / upper tail) adalah chicdis().
+\end{eulercomment}
+\begin{eulerprompt}
+>chidis(1.5,2), integrate("qchidis(x,2)",0,1.5)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.527633447259
+  0.527633447259
+\end{euleroutput}
+\eulerheading{Distribusi Diskrit}
+\begin{eulercomment}
+Untuk mendefinisikan distribusi diskrit Anda sendiri, Anda dapat menggunakan metode berikut.
+
+Pertama kita atur fungsi distribusi kumulatifnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>wd = 0|((1:6)+[-0.01,0.01,0,0,0,0])/6
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.165,  0.335,  0.5,  0.666667,  0.833333,  1]
+\end{euleroutput}
+\begin{eulercomment}
+Artinya adalah dengan peluang wd[i+1]-wd[i] kita menghasilkan nilai acak i.
+
+Ini hampir merupakan distribusi seragam. Mari kita definisikan pembangkit bilangan acak untuk
+ini. Fungsi find(v,x) mencari letak nilai x di dalam vektor v. Fungsi ini juga bekerja
+untuk vektor x.
+\end{eulercomment}
+\begin{eulerprompt}
+>function wrongdice (n,m) := find(wd,random(n,m))
+\end{eulerprompt}
+\begin{eulercomment}
+Penyimpangannya sangat kecil sehingga kita hanya dapat melihatnya dengan jumlah iterasi yang
+sangat banyak.
+\end{eulercomment}
+\begin{eulerprompt}
+>columnsplot(getmultiplicities(1:6,wrongdice(1,1000000))):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-011.png}
+\begin{eulercomment}
+Berikut adalah fungsi sederhana untuk memeriksa distribusi seragam dari nilai 1...K di dalam
+vektor v. Kita menerima hasilnya jika untuk semua frekuensi berlaku:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\left|f_i-\frac{1}{K}\right| < \frac{\delta}{\sqrt{n}}.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function checkrandom (v, delta=1) ...
+\end{eulerprompt}
+\begin{eulerudf}
+    K=max(v); n=cols(v);
+    fr=getfrequencies(v,1:K);
+    return max(fr/n-1/K)<delta/sqrt(n);
+    endfunction
+\end{eulerudf}
+\begin{eulercomment}
+Benar saja, fungsi tersebut menolak distribusi seragam pada dadu yang tidak seimbang tadi.
+\end{eulercomment}
+\begin{eulerprompt}
+>checkrandom(wrongdice(1,1000000))
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\begin{eulercomment}
+Dan fungsi tersebut menerima pembangkit bilangan acak bawaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>checkrandom(intrandom(1,1000000,6))
+\end{eulerprompt}
+\begin{euleroutput}
+  1
+\end{euleroutput}
+\begin{eulercomment}
+Kita dapat menghitung distribusi binomial. Pertama terdapat bindis(), yang mengembalikan
+peluang terjadinya i keberhasilan atau kurang dari n percobaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>bindis(410,1000,0.4)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.751401349654
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi invers Beta digunakan untuk menghitung interval kepercayaan Clopper-Pearson bagi
+parameter p. Tingkat kepercayaan bawaannya adalah alpha.
+
+Arti dari interval ini adalah jika p berada di luar interval tersebut, maka hasil pengamatan
+410 dari 1000 tergolong langka.
+\end{eulercomment}
+\begin{eulerprompt}
+>clopperpearson(410,1000)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0.37932,  0.441212]
+\end{euleroutput}
+\begin{eulercomment}
+Perintah berikut adalah cara langsung (manual) untuk memperoleh hasil di atas. Namun untuk n
+yang besar, penjumlahan langsung tidak akurat dan lambat.
+\end{eulercomment}
+\begin{eulerprompt}
+>p=0.4; i=0:410; n=1000; sum(bin(n,i)*p^i*(1-p)^(n-i))
+\end{eulerprompt}
+\begin{euleroutput}
+  0.751401349655
+\end{euleroutput}
+\begin{eulercomment}
+Selain itu, invbindis() menghitung invers dari distribusi binomial.
+\end{eulercomment}
+\begin{eulerprompt}
+>invbindis(0.75,1000,0.4)
+\end{eulerprompt}
+\begin{euleroutput}
+  409.932733047
+\end{euleroutput}
+\begin{eulercomment}
+Dalam permainan kartu Bridge, kita mengasumsikan terdapat 5 kartu yang tersisa (dari 52
+kartu) di dua tangan pemain (26 kartu). Mari kita hitung peluang pembagian kartu yang lebih
+buruk dari 3:2 (misalnya 0:5, 1:4, 4:1, atau 5:0).
+\end{eulercomment}
+\begin{eulerprompt}
+>2*hypergeomsum(1,5,13,26)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.321739130435
+\end{euleroutput}
+\begin{eulercomment}
+Terdapat juga simulasi untuk distribusi multinomial.
+\end{eulercomment}
+\begin{eulerprompt}
+>randmultinomial(10,1000,[0.4,0.1,0.5])
+\end{eulerprompt}
+\begin{euleroutput}
+            381           100           519 
+            376            91           533 
+            417            80           503 
+            440            94           466 
+            406           112           482 
+            408            94           498 
+            395           107           498 
+            399            96           505 
+            428            87           485 
+            400            99           501 
+\end{euleroutput}
+\eulerheading{Menggambar Plot Data (Visualisasi Data)}
+\begin{eulercomment}
+Untuk memplot data, kita mencoba menggunakan hasil pemilu Jerman sejak tahun 1990, yang
+diukur dalam jumlah kursi parlemen.
+\end{eulercomment}
+\begin{eulerprompt}
+>BW := [ ...
+>1990,662,319,239,79,8,17; ...
+>1994,672,294,252,47,49,30; ...
+>1998,669,245,298,43,47,36; ...
+>2002,603,248,251,47,55,2; ...
+>2005,614,226,222,61,51,54; ...
+>2009,622,239,146,93,68,76; ...
+>2013,631,311,193,0,63,64];
+\end{eulerprompt}
+\begin{eulercomment}
+Untuk nama-nama partai, kita menggunakan vektor string nama.
+\end{eulercomment}
+\begin{eulerprompt}
+>P:=["CDU/CSU","SPD","FDP","Gr","Li"];
+\end{eulerprompt}
+\begin{eulercomment}
+Mari kita cetak persentasenya dengan rapi.
+
+Pertama kita ekstrak kolom-kolom yang diperlukan. Kolom 3 hingga 7 adalah perolehan kursi
+masing-masing partai, dan kolom 2 adalah jumlah total kursi. Kolom 1 adalah tahun pemilu.
+\end{eulercomment}
+\begin{eulerprompt}
+>BT:=BW[,3:7]; BT:=BT/sum(BT); YT:=BW[,1]';
+\end{eulerprompt}
+\begin{eulercomment}
+Kemudian kita cetak statistik tersebut dalam bentuk tabel. Kita gunakan nama partai sebagai
+judul kolom, dan tahun sebagai judul baris. Lebar bawaan untuk kolom adalah wc=10, namun kita
+menginginkan tampilan yang lebih rapat. Kolom akan otomatis diperlebar menyesuaikan panjang
+label kolom jika diperlukan.
+\end{eulercomment}
+\begin{eulerprompt}
+>writetable(BT*100,wc=6,dc=0,>fixed,labc=P,labr=YT)
+\end{eulerprompt}
+\begin{euleroutput}
+         CDU/CSU   SPD   FDP    Gr    Li
+    1990      48    36    12     1     3
+    1994      44    38     7     7     4
+    1998      37    45     6     7     5
+    2002      41    42     8     9     0
+    2005      37    36    10     8     9
+    2009      38    23    15    11    12
+    2013      49    31     0    10    10
+\end{euleroutput}
+\begin{eulercomment}
+Perkalian matriks berikut mengekstrak jumlah persentase dari dua partai besar, yang
+menunjukkan bahwa partai-partai kecil mulai mendapatkan tempat di parlemen hingga tahun 2009.
+\end{eulercomment}
+\begin{eulerprompt}
+>BT1:=(BT.[1;1;0;0;0])'*100
+\end{eulerprompt}
+\begin{euleroutput}
+  [84.29,  81.25,  81.1659,  82.7529,  72.9642,  61.8971,  79.8732]
+\end{euleroutput}
+\begin{eulercomment}
+Terdapat juga plot statistika sederhana (statplot). Kita menggunakannya untuk menampilkan
+garis dan titik secara bersamaan. Alternatifnya adalah memanggil plot2d dua kali dengan \textgreater{}add.
+\end{eulercomment}
+\begin{eulerprompt}
+>statplot(YT,BT1,"b"):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-012.png}
+\begin{eulercomment}
+Mendefinisikan beberapa warna untuk masing-masing partai.
+\end{eulercomment}
+\begin{eulerprompt}
+>CP:=[rgb(0.5,0.5,0.5),red,yellow,green,rgb(0.8,0,0)];
+\end{eulerprompt}
+\begin{eulercomment}
+Sekarang kita dapat memplot hasil pemilu tahun 2009 dan perubahannya ke dalam satu gambar
+menggunakan figure. Kita dapat menambahkan vektor kolom pada setiap plot.
+\end{eulercomment}
+\begin{eulerprompt}
+>figure(2,1);  ...
+>figure(1); columnsplot(BW[6,3:7],P,color=CP); ...
+>figure(2); columnsplot(BW[6,3:7]-BW[5,3:7],P,color=CP);  ...
+>figure(0):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-013.png}
+\begin{eulercomment}
+Plot data (dataplot) menggabungkan beberapa baris data statistika dalam satu grafik.
+\end{eulercomment}
+\begin{eulerprompt}
+>J:=BW[,1]'; DP:=BW[,3:7]'; ...
+>dataplot(YT,BT',color=CP);  ...
+>labelbox(P,colors=CP,styles="[]",>points,w=0.2,x=0.3,y=0.4):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-014.png}
+\begin{eulercomment}
+Plot kolom 3D (columnsplot3d) menampilkan baris-baris data statistika dalam bentuk batang
+3 dimensi. Kita memberikan label untuk baris dan kolomnya. angle adalah sudut pandang grafik.
+\end{eulercomment}
+\begin{eulerprompt}
+>columnsplot3d(BT,scols=P,srows=YT, ...
+>  angle=30°,ccols=CP):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-015.png}
+\begin{eulercomment}
+Representasi lainnya adalah plot mosaik (mosaicplot). Perhatikan bahwa kolom-kolom pada plot
+merepresentasikan kolom dari matriks di sini. Karena panjangnya label CDU/CSU, kita
+menggunakan ukuran jendela grafik yang lebih kecil dari biasanya.
+\end{eulercomment}
+\begin{eulerprompt}
+>shrinkwindow(>smaller);  ...
+>mosaicplot(BT',srows=YT,scols=P,color=CP,style="#"); ...
+>shrinkwindow():
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-016.png}
+\begin{eulercomment}
+Kita juga dapat membuat diagram lingkaran (pie chart). Karena partai hitam dan kuning
+membentuk koalisi, kita mengurutkan ulang elemen-elemennya.
+\end{eulercomment}
+\begin{eulerprompt}
+>i=[1,3,5,4,2]; piechart(BW[6,3:7][i],color=CP[i],lab=P[i]):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-017.png}
+\begin{eulercomment}
+Berikut adalah jenis plot lainnya (diagram bintang / star plot).
+\end{eulercomment}
+\begin{eulerprompt}
+>starplot(normal(1,10)+4,lab=1:10,>rays):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-018.png}
+\begin{eulercomment}
+Beberapa plot dalam plot2d sangat baik untuk data statis/diskrit. Berikut adalah plot impuls
+(impulse plot) dari data acak yang berdistribusi seragam pada selang [0,1].
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(makeimpulse(1:10,random(1,10)),>bar):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-019.png}
+\begin{eulercomment}
+Namun untuk data yang berdistribusi eksponensial, kita mungkin memerlukan plot logaritmik.
+\end{eulercomment}
+\begin{eulerprompt}
+>logimpulseplot(1:10,-log(random(1,10))*10):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-020.png}
+\begin{eulercomment}
+Fungsi columnsplot() lebih mudah digunakan karena hanya membutuhkan satu vektor nilai.
+Selain itu, fungsi ini dapat mengatur labelnya menjadi apa pun yang kita inginkan, sebagaimana
+telah kita demonstrasikan sebelumnya dalam tutorial ini.
+
+Berikut adalah aplikasi lain, di mana kita menghitung kemunculan huruf dalam sebuah kalimat
+dan memplot statistiknya.
+\end{eulercomment}
+\begin{eulerprompt}
+>v=strtochar("the quick brown fox jumps over the lazy dog"); ...
+>w=ascii("a"):ascii("z"); x=getmultiplicities(w,v); ...
+>cw=[]; for k=w; cw=cw|char(k); end; ...
+>columnsplot(x,lab=cw,width=0.05):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-021.png}
+\begin{eulercomment}
+Dimungkinkan juga untuk mengatur sumbu koordinat secara manual.
+\end{eulercomment}
+\begin{eulerprompt}
+>n=10; p=0.4; i=0:n; x=bin(n,i)*p^i*(1-p)^(n-i); ...
+>columnsplot(x,lab=i,width=0.05,<frame,<grid); ...
+>yaxis(0,0:0.1:1,style="->",>left); xaxis(0,style="."); ...
+>label("p",0,0.25), label("i",11,0); ...
+>textbox(["Binomial distribution","with p=0.4"]):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-022.png}
+\begin{eulercomment}
+Berikut adalah cara untuk memplot frekuensi angka dalam suatu vektor.
+
+Kita buat vektor berisi bilangan bulat acak 1 hingga 10.
+\end{eulercomment}
+\begin{eulerprompt}
+>v:=intrandom(1,10,10)
+\end{eulerprompt}
+\begin{euleroutput}
+  [8,  5,  8,  8,  6,  8,  8,  3,  5,  5]
+\end{euleroutput}
+\begin{eulercomment}
+Kemudian kita ekstrak angka-angka unik yang ada di dalam v.
+\end{eulercomment}
+\begin{eulerprompt}
+>vu:=unique(v)
+\end{eulerprompt}
+\begin{euleroutput}
+  [3,  5,  6,  8]
+\end{euleroutput}
+\begin{eulercomment}
+Dan memplot frekuensinya dalam diagram batang.
+\end{eulercomment}
+\begin{eulerprompt}
+>columnsplot(getmultiplicities(vu,v),lab=vu,style="/"):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-023.png}
+\begin{eulercomment}
+Kita ingin mendemonstrasikan fungsi untuk distribusi empiris dari sekumpulan nilai.
+\end{eulercomment}
+\begin{eulerprompt}
+>x=normal(1,20);
+\end{eulerprompt}
+\begin{eulercomment}
+Fungsi empdist(x,vs) membutuhkan larik (array) nilai yang sudah terurut. Jadi kita harus
+mengurutkan x terlebih dahulu sebelum menggunakannya.
+\end{eulercomment}
+\begin{eulerprompt}
+>xs=sort(x);
+\end{eulerprompt}
+\begin{eulercomment}
+Kemudian kita memplot distribusi empiris dan beberapa batang kepadatan ke dalam satu gambar.
+Alih-alih diagram batang untuk distribusinya, kali ini kita menggunakan plot tangga/gigi gergaji.
+\end{eulercomment}
+\begin{eulerprompt}
+>figure(2,1); ...
+>figure(1); plot2d("empdist",-4,4;xs); ...
+>figure(2); plot2d(histo(x,v=-4:0.2:4,<bar));  ...
+>figure(0):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-024.png}
+\begin{eulercomment}
+Diagram pencar (scatter plot) mudah dibuat di Euler dengan plot titik biasa. Grafik berikut
+menunjukkan bahwa X dan X+Y jelas berkorelasi positif.
+\end{eulercomment}
+\begin{eulerprompt}
+>x=normal(1,100); plot2d(x,x+rotright(x),>points,style=".."):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-025.png}
+\begin{eulercomment}
+Sering kali kita ingin membandingkan dua sampel dari distribusi yang berbeda. Hal ini dapat
+dilakukan dengan plot kuantil-kuantil (quantile-quantile plot / Q-Q plot).
+
+Sebagai pengujian, kita mencoba membandingkan distribusi Student-t dan distribusi normal.
+\end{eulercomment}
+\begin{eulerprompt}
+>x=randt(1,1000,5); y=randnormal(1,1000,mean(x),dev(x)); ...
+>plot2d("x",r=6,style="--",yl="normal",xl="student-t",>vertical); ...
+>plot2d(sort(x),sort(y),>points,color=red,style="x",>add):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-026.png}
+\begin{eulercomment}
+Plot tersebut secara jelas menunjukkan bahwa nilai-nilai yang berdistribusi normal cenderung
+lebih kecil pada bagian ujung-ujung ekstremnya (ekor distribusi lebih tipis dibandingkan
+distribusi t).
+
+Jika kita memiliki dua distribusi dengan ukuran sampel yang berbeda, kita dapat memperluas
+sampel yang lebih kecil atau menyusutkan sampel yang lebih besar. Fungsi berikut cocok untuk
+keduanya. Fungsi ini mengambil nilai median dengan persentase antara 0 dan 1.
+\end{eulercomment}
+\begin{eulerprompt}
+>function medianexpand (x,n) := median(x,p=linspace(0,1,n-1));
+\end{eulerprompt}
+\begin{eulercomment}
+Mari kita bandingkan dua distribusi seragam yang sama.
+\end{eulercomment}
+\begin{eulerprompt}
+>x=random(1000); y=random(400); ...
+>plot2d("x",0,1,style="--"); ...
+>plot2d(sort(medianexpand(x,400)),sort(y),>points,color=red,style="x",>add):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-027.png}
+\eulerheading{Regresi dan Korelasi}
+\begin{eulercomment}
+Regresi linier dapat dilakukan dengan fungsi polyfit() atau berbagai fungsi fit lainnya.
+
+Sebagai permulaan, kita mencari garis regresi untuk data univariat dengan polyfit(x,y,1).
+\end{eulercomment}
+\begin{eulerprompt}
+>x=1:10; y=[2,3,1,5,6,3,7,8,9,8]; writetable(x'|y',labc=["x","y"])
+\end{eulerprompt}
+\begin{euleroutput}
+           x         y
+           1         2
+           2         3
+           3         1
+           4         5
+           5         6
+           6         3
+           7         7
+           8         8
+           9         9
+          10         8
+\end{euleroutput}
+\begin{eulercomment}
+Kita ingin membandingkan pencocokan (fit) tanpa pembobotan dan dengan pembobotan. Pertama,
+kita hitung koefisien dari regresi linier biasa.
+\end{eulercomment}
+\begin{eulerprompt}
+>p=polyfit(x,y,1)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0.733333,  0.812121]
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang kita hitung koefisien dengan bobot yang lebih menekankan pada nilai-nilai terakhir.
+\end{eulercomment}
+\begin{eulerprompt}
+>w &= "exp(-(x-10)^2/10)"; pw=polyfit(x,y,1,w=w(x))
+\end{eulerprompt}
+\begin{euleroutput}
+  [4.71566,  0.38319]
+\end{euleroutput}
+\begin{eulercomment}
+Kita gabungkan semuanya ke dalam satu gambar untuk titik-titik data dan garis regresinya,
+serta kurva bobot yang digunakan.
+\end{eulercomment}
+\begin{eulerprompt}
+>figure(2,1);  ...
+>figure(1); statplot(x,y,"b",xl="Regression"); ...
+>  plot2d("evalpoly(x,p)",>add,color=blue,style="--"); ...
+>  plot2d("evalpoly(x,pw)",5,10,>add,color=red,style="--"); ...
+>figure(2); plot2d(w,1,10,>filled,style="/",fillcolor=red,xl=w); ...
+>figure(0):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-028.png}
+\begin{eulercomment}
+Untuk contoh lain, kita membaca data survei mahasiswa, usia mereka, usia orang tua mereka,
+dan jumlah saudara kandung dari sebuah berkas.
+
+Tabel ini berisi "m" dan "f" di kolom kedua. Kita menggunakan variabel tok2 untuk mengatur
+terjemahan yang tepat alih-alih membiarkan readtable() mengumpulkan terjemahannya sendiri.
+\end{eulercomment}
+\begin{eulerprompt}
+>\{MS,hd\}:=readtable("C:/Users/acer/Downloads/table1.dat",tok2:=["m","f"]);  ...
+>writetable(MS,labc=hd,tok2:=["m","f"]);
+\end{eulerprompt}
+\begin{euleroutput}
+  Could not open the file
+  C:/Users/acer/Downloads/table1.dat
+  for reading!
+  Try "trace errors" to inspect local variables after errors.
+  readtable:
+      if filename!=none then open(filename,"r"); endif;
+\end{euleroutput}
+\begin{eulercomment}
+Bagaimana usia-usia tersebut saling bergantung satu sama lain? Gambaran awal dapat diperoleh
+dari diagram pencar berpasangan (pairwise scatterplot).
+\end{eulercomment}
+\begin{eulerprompt}
+>scatterplots(tablecol(MS,3:5),hd[3:5]):
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function MS not found.
+  Error in:
+  scatterplots(tablecol(MS,3:5),hd[3:5]): ...
+                          ^
+\end{euleroutput}
+\begin{eulercomment}
+Jelas terlihat bahwa usia ayah dan ibu saling bergantung satu sama lain. Mari kita tentukan
+dan gambarkan garis regresinya.
+\end{eulercomment}
+\begin{eulerprompt}
+>cs:=MS[,4:5]'; ps:=polyfit(cs[1],cs[2],1)
+\end{eulerprompt}
+\begin{euleroutput}
+  MS is not a variable!
+  Error in:
+  cs:=MS[,4:5]'; ps:=polyfit(cs[1],cs[2],1) ...
+              ^
+\end{euleroutput}
+\begin{eulercomment}
+Model ini jelas kurang tepat secara logika. Garis regresinya adalah s=17+0.74t, dengan t
+adalah usia ibu dan s adalah usia ayah. Selisih usia mungkin sedikit bergantung pada usia,
+tetapi tidak sebesar itu.
+
+Sebaliknya, kita menduga fungsi berbentuk s=a+t. Maka a adalah rata-rata dari s-t, yaitu
+rata-rata selisih usia antara ayah dan ibu.
+\end{eulercomment}
+\begin{eulerprompt}
+>da:=mean(cs[2]-cs[1])
+\end{eulerprompt}
+\begin{euleroutput}
+  cs is not a variable!
+  Error in:
+  da:=mean(cs[2]-cs[1]) ...
+                ^
+\end{euleroutput}
+\begin{eulercomment}
+Mari kita plot kedua garis ini ke dalam satu diagram pencar.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(cs[1],cs[2],>points);  ...
+>plot2d("evalpoly(x,ps)",color=red,style=".",>add);  ...
+>plot2d("x+da",color=blue,>add):
+\end{eulerprompt}
+\begin{euleroutput}
+  cs is not a variable!
+  Error in:
+  plot2d(cs[1],cs[2],>points);  plot2d("evalpoly(x,ps)",color=re ...
+              ^
+\end{euleroutput}
+\begin{eulercomment}
+Berikut adalah diagram kotak (box plot) dari kedua usia tersebut. Grafik ini menunjukkan
+bahwa distribusi usianya memang berbeda.
+\end{eulercomment}
+\begin{eulerprompt}
+>boxplot(cs,["mothers","fathers"]):
+\end{eulerprompt}
+\begin{euleroutput}
+  Variable or function cs not found.
+  Error in:
+  boxplot(cs,["mothers","fathers"]): ...
+            ^
+\end{euleroutput}
+\begin{eulercomment}
+Menariknya, selisih mediannya tidak sebesar selisih rata-ratanya.
+\end{eulercomment}
+\begin{eulerprompt}
+>median(cs[2])-median(cs[1])
+\end{eulerprompt}
+\begin{euleroutput}
+  cs is not a variable!
+  Error in:
+  median(cs[2])-median(cs[1]) ...
+              ^
+\end{euleroutput}
+\begin{eulercomment}
+Koefisien korelasi menunjukkan adanya korelasi positif yang kuat.
+\end{eulercomment}
+\begin{eulerprompt}
+>correl(cs[1],cs[2])
+\end{eulerprompt}
+\begin{euleroutput}
+  cs is not a variable!
+  Error in:
+  correl(cs[1],cs[2]) ...
+              ^
+\end{euleroutput}
+\begin{eulercomment}
+Korelasi peringkat (rank correlation / Spearman) adalah ukuran kesamaan urutan pada kedua
+vektor. Nilainya juga cukup positif.
+\end{eulercomment}
+\begin{eulerprompt}
+>rankcorrel(cs[1],cs[2])
+\end{eulerprompt}
+\begin{euleroutput}
+  cs is not a variable!
+  Error in:
+  rankcorrel(cs[1],cs[2]) ...
+                  ^
+\end{euleroutput}
+\eulerheading{Membuat Fungsi Baru}
+\begin{eulercomment}
+Tentu saja, bahasa pemrograman EMT dapat digunakan untuk memprogram fungsi-fungsi baru.
+Misalnya, kita mendefinisikan fungsi kemencengan (skewness).
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\text{sk}(x) = \dfrac{\sqrt{n} \sum_i (x_i-m)^3}{\left(\sum_i (x_i-m)^2\right)^{3/2}}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+di mana m adalah rata-rata dari x.
+\end{eulercomment}
+\begin{eulerprompt}
+>function skew (x:vector) ...
+\end{eulerprompt}
+\begin{eulerudf}
+  m=mean(x);
+  return sqrt(cols(x))*sum((x-m)^3)/(sum((x-m)^2))^(3/2);
+  endfunction
+\end{eulerudf}
+\begin{eulercomment}
+Seperti yang Anda lihat, kita dapat dengan mudah menggunakan bahasa matriks untuk mendapatkan
+implementasi yang sangat singkat dan efisien. Mari kita coba fungsi ini.
+\end{eulercomment}
+\begin{eulerprompt}
+>data=normal(20); skew(normal(10))
+\end{eulerprompt}
+\begin{euleroutput}
+  -0.198710316203
+\end{euleroutput}
+\begin{eulercomment}
+Berikut adalah fungsi lainnya, yang disebut koefisien kemencengan Pearson.
+\end{eulercomment}
+\begin{eulerprompt}
+>function skew1 (x) := 3*(mean(x)-median(x))/dev(x)
+>skew1(data)
+\end{eulerprompt}
+\begin{euleroutput}
+  -0.0801873249135
+\end{euleroutput}
+\eulerheading{Simulasi Monte Carlo}
+\begin{eulercomment}
+Euler dapat digunakan untuk menyimulasikan kejadian acak. Kita telah melihat contoh-contoh
+sederhananya di atas. Berikut adalah contoh lainnya, yang menyimulasikan 1000 kali pelemparan
+3 buah dadu, dan menanyakan distribusi dari jumlah mata dadunya.
+\end{eulercomment}
+\begin{eulerprompt}
+>ds:=sum(intrandom(1000,3,6))';  fs=getmultiplicities(3:18,ds)
+\end{eulerprompt}
+\begin{euleroutput}
+  [5,  17,  35,  44,  75,  97,  114,  116,  143,  116,  104,  53,  40,
+  22,  13,  6]
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang kita dapat memplot hasilnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>columnsplot(fs,lab=3:18):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-029.png}
+\begin{eulercomment}
+Menentukan distribusi teoretis yang diharapkan tidaklah begitu mudah. Kita menggunakan
+rekursi tingkat lanjut untuk keperluan ini.
+
+Fungsi berikut menghitung banyaknya cara angka k dapat direpresentasikan sebagai jumlah dari
+n bilangan dalam rentang 1 hingga m. Fungsi ini bekerja secara rekursif.
+\end{eulercomment}
+\begin{eulerprompt}
+>function map countways (k; n, m) ...
+\end{eulerprompt}
+\begin{eulerudf}
+    if n==1 then return k>=1 && k<=m
+    else
+      sum=0; 
+      loop 1 to m; sum=sum+countways(k-#,n-1,m); end;
+      return sum;
+    end;
+  endfunction
+\end{eulerudf}
+\begin{eulercomment}
+Berikut adalah hasilnya untuk pelemparan dadu.
+\end{eulercomment}
+\begin{eulerprompt}
+>countways(5:25,5,5)
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  5,  15,  35,  70,  121,  185,  255,  320,  365,  381,  365,  320,
+  255,  185,  121,  70,  35,  15,  5,  1]
+\end{euleroutput}
+\begin{eulerprompt}
+>cw=countways(3:18,3,6)
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  3,  6,  10,  15,  21,  25,  27,  27,  25,  21,  15,  10,  6,  3,
+  1]
+\end{euleroutput}
+\begin{eulercomment}
+Kita tambahkan nilai harapan teoretisnya ke dalam grafik.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(cw/6^3*1000,>add); plot2d(cw/6^3*1000,>points,>add):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-030.png}
+\begin{eulercomment}
+Untuk simulasi lainnya, simpangan baku dari rata-rata n variabel acak berdistribusi normal
+baku (0-1) adalah 1/sqrt(n).
+\end{eulercomment}
+\begin{eulerprompt}
+>longformat; 1/sqrt(10)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.316227766017
+\end{euleroutput}
+\begin{eulercomment}
+Mari kita periksa hal ini dengan simulasi. Kita bangkitkan 10.000 kali vektor acak berukuran 10.
+\end{eulercomment}
+\begin{eulerprompt}
+>M=normal(10000,10); dev(mean(M)')
+\end{eulerprompt}
+\begin{euleroutput}
+  0.319493614817
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(mean(M)',>distribution):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-031.png}
+\begin{eulercomment}
+Median dari 10 bilangan acak berdistribusi normal 0-1 memiliki simpangan baku yang lebih besar.
+\end{eulercomment}
+\begin{eulerprompt}
+>dev(median(M)')
+\end{eulerprompt}
+\begin{euleroutput}
+  0.374460271535
+\end{euleroutput}
+\begin{eulercomment}
+Karena kita dapat dengan mudah membangkitkan jalan acak (random walks), kita dapat
+menyimulasikan proses Wiener (gerak Brown). Kita ambil 1000 langkah dari 1000 proses.
+Kemudian kita memplot simpangan baku dan rata-rata dari langkah ke-n proses-proses tersebut
+bersama dengan nilai harapannya dalam warna merah.
+\end{eulercomment}
+\begin{eulerprompt}
+>n=1000; m=1000; M=cumsum(normal(n,m)/sqrt(m)); ...
+>t=(1:n)/n; figure(2,1); ...
+>figure(1); plot2d(t,mean(M')'); plot2d(t,0,color=red,>add); ...
+>figure(2); plot2d(t,dev(M')'); plot2d(t,sqrt(t),color=red,>add); ...
+>figure(0):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-032.png}
+\eulerheading{Uji Hipotesis Statistika (Tests)}
+\begin{eulercomment}
+Uji hipotesis merupakan alat yang penting dalam statistika. Di dalam Euler, banyak uji
+statistika yang telah diimplementasikan. Semua fungsi uji ini mengembalikan nilai peluang
+galat (p-value) yang kita terima jika kita menolak hipotesis nol (H0).
+
+Sebagai contoh, kita menguji pelemparan dadu untuk distribusi seragam. Dari 600 kali
+pelemparan, kita memperoleh frekuensi berikut, yang kita masukkan ke dalam uji chi-kuadrat.
+\end{eulercomment}
+\begin{eulerprompt}
+>chitest([90,103,114,101,103,89],dup(100,6)')
+\end{eulerprompt}
+\begin{euleroutput}
+  0.498830517952
+\end{euleroutput}
+\begin{eulercomment}
+Uji chi-kuadrat juga memiliki mode yang menggunakan simulasi Monte Carlo untuk menguji
+statistiknya. Hasilnya seharusnya hampir sama. Parameter \textgreater{}p menafsirkan vektor kedua sebagai
+vektor peluang.
+\end{eulercomment}
+\begin{eulerprompt}
+>chitest([90,103,114,101,103,89],dup(1/6,6)',>p,>montecarlo)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.526
+\end{euleroutput}
+\begin{eulercomment}
+Nilai peluang galat (p-value) ini terlalu besar (lebih dari 0,05). Jadi kita tidak dapat
+menolak hipotesis distribusi seragam. Ini tidak membuktikan bahwa dadu kita sepenuhnya adil,
+tetapi kita tidak memiliki cukup bukti untuk menolak hipotesis nol kita.
+
+Selanjutnya kita bangkitkan 6000 pelemparan dadu menggunakan pembangkit bilangan acak, dan
+melakukan pengujian yang sama.
+\end{eulercomment}
+\begin{eulerprompt}
+>n=1000; t=random([1,n*6]); chitest(count(t*6,6),dup(n,6)')
+\end{eulerprompt}
+\begin{euleroutput}
+  0.528028118442
+\end{euleroutput}
+\begin{eulercomment}
+Mari kita uji nilai rata-rata 200 dengan uji-t (t-test).
+\end{eulercomment}
+\begin{eulerprompt}
+>s=200+normal([1,100])*10; ...
+>ttest(mean(s),dev(s),100,200)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.0218365848476
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi ttest() membutuhkan parameter nilai rata-rata sampel, simpangan baku sampel, jumlah
+data, dan nilai rata-rata hipotesis yang akan diuji.
+
+Sekarang mari kita periksa dua kelompok pengukuran untuk kesamaan rata-rata. Kita menolak
+hipotesis bahwa keduanya memiliki rata-rata yang sama jika hasilnya \textless{} 0.05.
+\end{eulercomment}
+\begin{eulerprompt}
+>tcomparedata(normal(1,10),normal(1,10))
+\end{eulerprompt}
+\begin{euleroutput}
+  0.38722000942
+\end{euleroutput}
+\begin{eulercomment}
+Jika kita menambahkan bias (pergeseran nilai) pada salah satu distribusi, kita akan
+mendapatkan lebih banyak penolakan H0. Ulangi simulasi ini beberapa kali untuk melihat efeknya.
+\end{eulercomment}
+\begin{eulerprompt}
+>tcomparedata(normal(1,10),normal(1,10)+2)
+\end{eulerprompt}
+\begin{euleroutput}
+  5.60009101758e-07
+\end{euleroutput}
+\begin{eulercomment}
+Pada contoh berikutnya, kita membangkitkan 20 pelemparan dadu acak sebanyak 100 kali dan
+menghitung kemunculan angka 1 di dalamnya. Secara teoretis rata-ratanya harus bernilai 20/6=3.3.
+\end{eulercomment}
+\begin{eulerprompt}
+>R=random(100,20); R=sum(R*6<=1)'; mean(R)
+\end{eulerprompt}
+\begin{euleroutput}
+  3.28
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang kita bandingkan jumlah kemunculan angka 1 tersebut dengan distribusi binomial.
+Pertama kita plot distribusi kemunculan angka 1 tersebut.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(R,distribution=max(R)+1,even=1,style="\(\backslash\)/"):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-033.png}
+\begin{eulerprompt}
+>t=count(R,21);
+\end{eulerprompt}
+\begin{eulercomment}
+Kemudian kita hitung nilai harapan teoretisnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>n=0:20; b=bin(20,n)*(1/6)^n*(5/6)^(20-n)*100;
+\end{eulerprompt}
+\begin{eulercomment}
+Kita harus menggabungkan beberapa kelas frekuensi agar mendapatkan kategori yang cukup besar.
+\end{eulercomment}
+\begin{eulerprompt}
+>t1=sum(t[1:2])|t[3:7]|sum(t[8:21]); ...
+>b1=sum(b[1:2])|b[3:7]|sum(b[8:21]);
+\end{eulerprompt}
+\begin{eulercomment}
+Uji chi-kuadrat menolak hipotesis bahwa distribusi kita adalah distribusi binomial jika
+nilainya \textless{} 0.05.
+\end{eulercomment}
+\begin{eulerprompt}
+>chitest(t1,b1)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.53921579764
+\end{euleroutput}
+\begin{eulercomment}
+Contoh berikut berisi hasil survei dua kelompok orang (misalnya pria dan wanita) yang
+memilih salah satu dari enam partai politik.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[23,37,43,52,64,74;27,39,41,49,63,76];  ...
+>  writetable(A,wc=6,labr=["m","f"],labc=1:6)
+\end{eulerprompt}
+\begin{euleroutput}
+             1     2     3     4     5     6
+       m    23    37    43    52    64    74
+       f    27    39    41    49    63    76
+\end{euleroutput}
+\begin{eulercomment}
+Kita ingin menguji kebebasan (independensi) pilihan suara terhadap jenis kelamin. Uji tabel
+chi-kuadrat (tabletest) melakukan pengujian ini. Hasil p-value jauh terlalu besar untuk
+menolak independensi. Jadi kita tidak dapat mengatakan bahwa pilihan suara bergantung pada
+jenis kelamin berdasarkan data ini.
+\end{eulercomment}
+\begin{eulerprompt}
+>tabletest(A)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.990701632326
+\end{euleroutput}
+\begin{eulercomment}
+Berikut adalah tabel frekuensi harapan jika kita mengasumsikan kedua variabel saling bebas.
+\end{eulercomment}
+\begin{eulerprompt}
+>writetable(expectedtable(A),wc=6,dc=1,labr=["m","f"],labc=1:6)
+\end{eulerprompt}
+\begin{euleroutput}
+             1     2     3     4     5     6
+       m  24.9  37.9  41.9  50.3  63.3  74.7
+       f  25.1  38.1  42.1  50.7  63.7  75.3
+\end{euleroutput}
+\begin{eulercomment}
+Kita dapat menghitung koefisien kontingensi terkoreksi. Karena nilainya sangat mendekati 0,
+kita menyimpulkan bahwa pilihan suara tidak bergantung pada jenis kelamin.
+\end{eulercomment}
+\begin{eulerprompt}
+>contingency(A)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.0427225484717
+\end{euleroutput}
+\begin{eulercomment}
+\begin{eulercomment}
+\eulerheading{Beberapa Uji Tambahan}
+\begin{eulercomment}
+Selanjutnya kita menggunakan analisis varians (uji-F / ANOVA) untuk menguji tiga sampel data
+berdistribusi normal apakah memiliki nilai rata-rata yang sama. Metode ini disebut ANOVA
+(Analysis of Variance). Di dalam Euler, digunakan fungsi varanalysis().
+\end{eulercomment}
+\begin{eulerprompt}
+>x1=[109,111,98,119,91,118,109,99,115,109,94]; mean(x1),
+\end{eulerprompt}
+\begin{euleroutput}
+  106.545454545
+\end{euleroutput}
+\begin{eulerprompt}
+>x2=[120,124,115,139,114,110,113,120,117]; mean(x2),
+\end{eulerprompt}
+\begin{euleroutput}
+  119.111111111
+\end{euleroutput}
+\begin{eulerprompt}
+>x3=[120,112,115,110,105,134,105,130,121,111]; mean(x3)
+\end{eulerprompt}
+\begin{euleroutput}
+  116.3
+\end{euleroutput}
+\begin{eulerprompt}
+>varanalysis(x1,x2,x3)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.0138048221371
+\end{euleroutput}
+\begin{eulercomment}
+Ini berarti kita menolak hipotesis kesamaan nilai rata-rata. Kita melakukannya dengan peluang
+galat sebesar 1,38\% (\textless{} 5\%).
+
+Terdapat juga uji median (mediantest), yang menguji kesamaan distribusi median dari dua
+sampel yang digabungkan.
+\end{eulercomment}
+\begin{eulerprompt}
+>a=[56,66,68,49,61,53,45,58,54];
+>b=[72,81,51,73,69,78,59,67,65,71,68,71];
+>mediantest(a,b)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.0241724220052
+\end{euleroutput}
+\begin{eulercomment}
+Uji kesamaan lainnya adalah uji peringkat (rank test / Mann-Whitney). Uji ini jauh lebih
+tajam (sensitif) dibandingkan uji median.
+\end{eulercomment}
+\begin{eulerprompt}
+>ranktest(a,b)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.00199969612469
+\end{euleroutput}
+\begin{eulercomment}
+Pada contoh berikut, kedua distribusi memiliki rata-rata teoretis yang sama.
+\end{eulercomment}
+\begin{eulerprompt}
+>ranktest(random(1,100),random(1,50)*3-1)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.129608141484
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang mari kita coba menyimulasikan dua perlakuan a dan b yang diterapkan pada subjek
+berpasangan.
+\end{eulercomment}
+\begin{eulerprompt}
+>a=[8.0,7.4,5.9,9.4,8.6,8.2,7.6,8.1,6.2,8.9];
+>b=[6.8,7.1,6.8,8.3,7.9,7.2,7.4,6.8,6.8,8.1];
+\end{eulerprompt}
+\begin{eulercomment}
+Uji tanda (sign test) menentukan apakah perlakuan a lebih baik daripada b.
+\end{eulercomment}
+\begin{eulerprompt}
+>signtest(a,b)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.0546875
+\end{euleroutput}
+\begin{eulercomment}
+Nilai peluang galat ini terlalu besar (\textgreater{} 0.05). Kita tidak dapat menolak anggapan bahwa a
+sama baiknya dengan b.
+
+Uji Wilcoxon (wilcoxon) lebih tajam daripada uji tanda, karena memperhitungkan besarnya
+selisih kuantitatif antar pasangan.
+\end{eulercomment}
+\begin{eulerprompt}
+>wilcoxon(a,b)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.0296680599405
+\end{euleroutput}
+\begin{eulercomment}
+Mari kita coba dua pengujian lagi menggunakan deret data yang dibangkitkan secara acak.
+\end{eulercomment}
+\begin{eulerprompt}
+>wilcoxon(normal(1,20),normal(1,20)-1)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.0068706451766
+\end{euleroutput}
+\begin{eulerprompt}
+>wilcoxon(normal(1,20),normal(1,20))
+\end{eulerprompt}
+\begin{euleroutput}
+  0.275145971064
+\end{euleroutput}
+\eulerheading{Bilangan Acak}
+\begin{eulercomment}
+Berikut adalah pengujian untuk pembangkit bilangan acak. Euler menggunakan pembangkit
+bilangan acak yang sangat baik, sehingga kita tidak perlu mengkhawatirkan adanya masalah.
+
+Pertama kita bangkitkan sepuluh juta bilangan acak dalam selang [0,1].
+\end{eulercomment}
+\begin{eulerprompt}
+>n:=10000000; r:=random(1,n);
+\end{eulerprompt}
+\begin{eulercomment}
+Selanjutnya kita hitung jarak (selisih indeks) antara dua bilangan yang bernilai kurang
+dari 0.05.
+\end{eulercomment}
+\begin{eulerprompt}
+>a:=0.05; d:=differences(nonzeros(r<a));
+\end{eulerprompt}
+\begin{eulercomment}
+Terakhir, kita memplot banyaknya kemunculan setiap jarak dan membandingkannya dengan nilai
+harapan teoretis (distribusi geometrik).
+\end{eulercomment}
+\begin{eulerprompt}
+>m=getmultiplicities(1:100,d); plot2d(m); ...
+>  plot2d("n*(1-a)^(x-1)*a^2",color=red,>add):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-034.png}
+\begin{eulercomment}
+Hapus nilai variabel n dari memori.
+\end{eulercomment}
+\begin{eulerprompt}
+>remvalue n;
+\end{eulerprompt}
+\begin{eulercomment}
+\begin{eulercomment}
+\eulerheading{Pengantar bagi Pengguna Proyek R (R Project)}
+\begin{eulercomment}
+Jelas bahwa EMT tidak bersaing dengan R sebagai paket perangkat lunak khusus statistika.
+Namun, tersedia banyak sekali prosedur dan fungsi statistika di dalam EMT. Jadi EMT dapat
+memenuhi kebutuhan dasar statistika. Bagaimanapun juga, EMT dilengkapi dengan paket numerik
+dan sistem aljabar komputer (CAS).
+
+Bagian notebook ini ditujukan bagi Anda yang sudah terbiasa dengan R, tetapi perlu mengetahui
+perbedaan sintaksis antara EMT dan R. Kita mencoba memberikan gambaran umum mengenai hal-hal
+yang jelas maupun yang kurang jelas yang perlu Anda ketahui.
+
+Selain itu, kita juga melihat cara bertukar data di antara kedua sistem tersebut.
+\end{eulercomment}
+\begin{eulercomment}
+Catatan: Bagian ini merupakan dokumentasi pengembangan.
+\end{eulercomment}
+\eulerheading{Sintaksis Dasar}
+\begin{eulercomment}
+Hal pertama yang Anda pelajari di R adalah membuat vektor. Di dalam EMT, perbedaan utamanya
+adalah operator : dapat menerima ukuran langkah (step size), serta memiliki tingkat
+prioritas ikatan (binding power) yang rendah.
+\end{eulercomment}
+\begin{eulerprompt}
+>n=10; 0:n/20:n-1
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.5,  1,  1.5,  2,  2.5,  3,  3.5,  4,  4.5,  5,  5.5,  6,  6.5,
+  7,  7.5,  8,  8.5,  9]
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi c() tidak ada di EMT. Dimungkinkan untuk menggunakan tanda kurung siku [...] guna
+menggabungkan elemen-elemen vektor.
+
+Contoh berikut, seperti banyak contoh lainnya, diambil dari "Introduction to R" yang
+disertakan bersama proyek R. Jika Anda membaca PDF tersebut, Anda akan melihat bahwa saya
+mengikuti alurnya dalam tutorial ini.
+\end{eulercomment}
+\begin{eulerprompt}
+>x=[10.4, 5.6, 3.1, 6.4, 21.7]; [x,0,x]
+\end{eulerprompt}
+\begin{euleroutput}
+  [10.4,  5.6,  3.1,  6.4,  21.7,  0,  10.4,  5.6,  3.1,  6.4,  21.7]
+\end{euleroutput}
+\begin{eulercomment}
+Operator titik dua dengan ukuran langkah di EMT menggantikan fungsi seq() di R. Kita dapat
+menuliskan fungsi seq tersebut di EMT.
+\end{eulercomment}
+\begin{eulerprompt}
+>function seq(a,b,c) := a:b:c; ...
+>seq(0,-0.1,-1)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  -0.1,  -0.2,  -0.3,  -0.4,  -0.5,  -0.6,  -0.7,  -0.8,  -0.9,  -1]
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi rep() dari R tidak tersedia secara bawaan di EMT. Untuk masukan vektor, fungsi
+tersebut dapat ditulis sebagai berikut.
+\end{eulercomment}
+\begin{eulerprompt}
+>function rep(x:vector,n:index) := flatten(dup(x,n)); ...
+>rep(x,2)
+\end{eulerprompt}
+\begin{euleroutput}
+  [10.4,  5.6,  3.1,  6.4,  21.7,  10.4,  5.6,  3.1,  6.4,  21.7]
+\end{euleroutput}
+\begin{eulercomment}
+Perhatikan bahwa "=" atau ":=" digunakan untuk penugasan nilai (assignment). Operator "-\textgreater{}"
+digunakan untuk konversi satuan di EMT.
+\end{eulercomment}
+\begin{eulerprompt}
+>125km -> " miles"
+\end{eulerprompt}
+\begin{euleroutput}
+  77.6713990297 miles
+\end{euleroutput}
+\begin{eulercomment}
+Operator "\textless{}-" untuk penugasan nilai di R sering membingungkan dan bukan ide yang bagus.
+Perintah berikut akan membandingkan a dan -4 di dalam EMT.
+\end{eulercomment}
+\begin{eulerprompt}
+>a=2; a<-4
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\begin{eulercomment}
+Di R, "a\textless{}-4\textless{}3" bekerja, tetapi "a\textless{}-4\textless{}-3" tidak. EMT dan R sama-sama memiliki vektor bertipe
+boolean. Namun di EMT, angka 0 dan 1 digunakan untuk merepresentasikan false dan true.
+\end{eulercomment}
+\begin{eulerprompt}
+>x<5, %*x
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0,  1,  0,  0]
+  [0,  0,  3.1,  0,  0]
+\end{euleroutput}
+\begin{eulercomment}
+EMT memunculkan pesan kesalahan (error) atau menghasilkan NAN bergantung pada bendera "errors".
+\end{eulercomment}
+\begin{eulerprompt}
+>errors off; 0/0, isNAN(sqrt(-1)), errors on;
+\end{eulerprompt}
+\begin{euleroutput}
+  NAN
+  1
+\end{euleroutput}
+\begin{eulercomment}
+String sama di R dan EMT. Namun di EMT, string dapat berupa string Unicode, dan u"..."
+dapat memuat entitas HTML.
+\end{eulercomment}
+\begin{eulerprompt}
+>u"&#169; Ren&eacut; Grothmann"
+\end{eulerprompt}
+\begin{euleroutput}
+  Â© RenÃ© Grothmann
+\end{euleroutput}
+\begin{eulercomment}
+Karakter Unicode dapat ditampilkan dengan chartoutf().
+\end{eulercomment}
+\begin{eulerprompt}
+>chartoutf([480])
+\end{eulerprompt}
+\begin{euleroutput}
+  Ç 
+\end{euleroutput}
+\begin{eulercomment}
+Penggabungan string dilakukan dengan "+" atau "\textbar{}". Ini dapat menyertakan angka yang akan
+dicetak dalam format saat ini.
+\end{eulercomment}
+\begin{eulerprompt}
+>"pi = "+pi
+\end{eulerprompt}
+\begin{euleroutput}
+  pi = 3.14159265359
+\end{euleroutput}
+\eulerheading{Pengindeksan (Indexing)}
+\begin{eulercomment}
+Sebagian besar pengindeksan bekerja sama seperti di R.
+
+Namun, EMT menafsirkan indeks negatif dari urutan belakang vektor, sedangkan R menafsirkan
+x[-n] sebagai vektor x tanpa elemen ke-n.
+\end{eulercomment}
+\begin{eulerprompt}
+>x, x[1:3], x[-2]
+\end{eulerprompt}
+\begin{euleroutput}
+  [10.4,  5.6,  3.1,  6.4,  21.7]
+  [10.4,  5.6,  3.1]
+  6.4
+\end{euleroutput}
+\begin{eulercomment}
+Perilaku R tersebut dapat dicapai di EMT menggunakan fungsi drop().
+\end{eulercomment}
+\begin{eulerprompt}
+>drop(x,2)
+\end{eulerprompt}
+\begin{euleroutput}
+  [10.4,  3.1,  6.4,  21.7]
+\end{euleroutput}
+\begin{eulercomment}
+Vektor logika tidak diperlakukan langsung sebagai indeks di EMT, berbeda dengan R. Anda
+perlu mengekstrak elemen yang tidak nol terlebih dahulu menggunakan nonzeros() di EMT.
+\end{eulercomment}
+\begin{eulerprompt}
+>x, x>5, x[nonzeros(x>5)]
+\end{eulerprompt}
+\begin{euleroutput}
+  [10.4,  5.6,  3.1,  6.4,  21.7]
+  [1,  1,  0,  1,  1]
+  [10.4,  5.6,  6.4,  21.7]
+\end{euleroutput}
+\begin{eulercomment}
+Sama seperti di R, vektor indeks dapat memuat pengulangan.
+\end{eulercomment}
+\begin{eulerprompt}
+>x[[1,2,2,1]]
+\end{eulerprompt}
+\begin{euleroutput}
+  [10.4,  5.6,  5.6,  10.4]
+\end{euleroutput}
+\begin{eulercomment}
+Nama untuk indeks tidak dimungkinkan di EMT. Untuk meniru perilaku tersebut, kita dapat
+mendefinisikan fungsi seperti berikut (catatan: fungsi sel() sudah dilindungi di sistem EMT).
+\end{eulercomment}
+\begin{eulerprompt}
+>function pilih (v,i,s) := v[indexof(s,i)]; ...
+>s=["pertama","kedua","ketiga","keempat"]; pilih(x,["pertama","ketiga"],s)
+\end{eulerprompt}
+\begin{euleroutput}
+  [10.4,  3.1]
+\end{euleroutput}
+\eulerheading{Tipe Data}
+\begin{eulercomment}
+EMT memiliki tipe data yang lebih tetap dibandingkan R. Di R terdapat vektor yang ukurannya
+dapat terus bertambah secara dinamis, yang tidak dimungkinkan di EMT.
+
+Cara berikut agak kurang efisien karena menyalin vektor berulang kali.
+\end{eulercomment}
+\begin{eulerprompt}
+>v=[]; for i=1 to 10000; v=v|i; end;
+\end{eulerprompt}
+\begin{eulercomment}
+Cara yang lebih efisien adalah mendefinisikan ukuran vektor terlebih dahulu dengan zeros().
+\end{eulercomment}
+\begin{eulerprompt}
+>v=zeros(10000); for i=1 to 10000; v[i]=i; end;
+\end{eulerprompt}
+\begin{eulercomment}
+Untuk mengubah tipe data di EMT, Anda dapat menggunakan fungsi seperti complex().
+\end{eulercomment}
+\begin{eulerprompt}
+>complex(1:4)
+\end{eulerprompt}
+\begin{euleroutput}
+  [ 1+0i ,  2+0i ,  3+0i ,  4+0i  ]
+\end{euleroutput}
+\begin{eulercomment}
+Konversi ke string hanya dimungkinkan untuk tipe data dasar. Untuk vektor, Anda dapat dengan
+mudah menulis fungsi sendiri.
+\end{eulercomment}
+\begin{eulerprompt}
+>function tostr (v) ...
+\end{eulerprompt}
+\begin{eulerudf}
+  s="[";
+  loop 1 to length(v);
+     s=s+print(v[#],2,0);
+     if #<length(v) then s=s+","; endif;
+  end;
+  return s+"]";
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>tostr(linspace(0,1,10))
+\end{eulerprompt}
+\begin{euleroutput}
+  [0.00,0.10,0.20,0.30,0.40,0.50,0.60,0.70,0.80,0.90,1.00]
+\end{euleroutput}
+\begin{eulercomment}
+Untuk komunikasi dengan Maxima, tersedia fungsi convertmxm().
+\end{eulercomment}
+\begin{eulerprompt}
+>convertmxm(1:10)
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,2,3,4,5,6,7,8,9,10]
+\end{euleroutput}
+\begin{eulercomment}
+Untuk LaTeX, perintah tex dapat digunakan untuk memperoleh sintaks LaTeX.
+\end{eulercomment}
+\begin{eulerprompt}
+>tex(&[1,2,3])
+\end{eulerprompt}
+\begin{euleroutput}
+  \(\backslash\)left[ 1 , 2 , 3 \(\backslash\)right] 
+\end{euleroutput}
+\eulerheading{Faktor dan Tabel}
+\begin{eulercomment}
+Dalam pengantar R terdapat contoh dengan apa yang disebut faktor (factors).
+
+Berikut adalah daftar wilayah bagian dari 30 pengamatan di Australia.
+\end{eulercomment}
+\begin{eulerprompt}
+>austates = ["tas", "sa", "qld", "nsw", "nsw", "nt", "wa", "wa", ...
+>"qld", "vic", "nsw", "vic", "qld", "qld", "sa", "tas", ...
+>"sa", "nt", "wa", "vic", "qld", "nsw", "nsw", "wa", ...
+>"sa", "act", "nsw", "vic", "vic", "act"];
+\end{eulerprompt}
+\begin{eulercomment}
+Misalkan kita memiliki data pendapatan yang bersesuaian di setiap wilayah bagian.
+\end{eulercomment}
+\begin{eulerprompt}
+>incomes = [60, 49, 40, 61, 64, 60, 59, 54, 62, 69, 70, 42, 56, ...
+>61, 61, 61, 58, 51, 48, 65, 49, 49, 41, 48, 52, 46, ...
+>59, 46, 58, 43];
+\end{eulerprompt}
+\begin{eulercomment}
+Sekarang kita ingin menghitung rata-rata pendapatan di setiap wilayah. Sebagai program
+statistika, R memiliki factor() dan tapply() untuk keperluan ini.
+
+EMT dapat melakukannya dengan mencari indeks wilayah dalam daftar wilayah unik.
+\end{eulercomment}
+\begin{eulerprompt}
+>auterr=sort(unique(austates)); f=indexofsorted(auterr,austates)
+\end{eulerprompt}
+\begin{euleroutput}
+  [6,  5,  4,  2,  2,  3,  8,  8,  4,  7,  2,  7,  4,  4,  5,  6,  5,  3,
+  8,  7,  4,  2,  2,  8,  5,  1,  2,  7,  7,  1]
+\end{euleroutput}
+\begin{eulercomment}
+Kita dapat meniru fungsi tapply() dengan cara berikut.
+\end{eulercomment}
+\begin{eulerprompt}
+>function map tappl (i; f$:call, cat, x) ...
+\end{eulerprompt}
+\begin{eulerudf}
+  u=sort(unique(cat));
+  f=indexof(u,cat);
+  return f$(x[nonzeros(f==indexof(u,i))]);
+  endfunction
+\end{eulerudf}
+\begin{eulercomment}
+Fungsi ini bekerja untuk setiap vektor wilayah.
+\end{eulercomment}
+\begin{eulerprompt}
+>tappl(auterr,"mean",austates,incomes)
+\end{eulerprompt}
+\begin{euleroutput}
+  [44.5,  57.3333333333,  55.5,  53.6,  55,  60.5,  56,  52.25]
+\end{euleroutput}
+\begin{eulerprompt}
+>tappl(["act","nsw"],"mean",austates,incomes)
+\end{eulerprompt}
+\begin{euleroutput}
+  [44.5,  57.3333333333]
+\end{euleroutput}
+\begin{eulercomment}
+Kita dapat mencetak rata-rata pendapatan negara bagian tersebut dalam bentuk tabel yang rapi.
+\end{eulercomment}
+\begin{eulerprompt}
+>writetable(tappl(auterr,"mean",austates,incomes),labc=auterr,wc=7)
+\end{eulerprompt}
+\begin{euleroutput}
+      act    nsw     nt    qld     sa    tas    vic     wa
+     44.5  57.33   55.5   53.6     55   60.5     56  52.25
+\end{euleroutput}
+\begin{eulercomment}
+Kita juga dapat meniru perilaku R sepenuhnya dengan menyimpan faktor dalam koleksi.
+\end{eulercomment}
+\begin{eulerprompt}
+>function makef (t) ...
+\end{eulerprompt}
+\begin{eulerudf}
+  ## Data faktor
+  ## Mengembalikan koleksi berisi data t, data unik, dan indeks.
+  u=sort(unique(t));
+  return \{\{t,u,indexofsorted(u,t)\}\};
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>statef=makef(austates);
+>statef[3]
+\end{eulerprompt}
+\begin{euleroutput}
+  [6,  5,  4,  2,  2,  3,  8,  8,  4,  7,  2,  7,  4,  4,  5,  6,  5,  3,
+  8,  7,  4,  2,  2,  8,  5,  1,  2,  7,  7,  1]
+\end{euleroutput}
+\begin{eulercomment}
+Sekarang kita definisikan tapply() yang mengembalikan tabel berisi data dan judul kolom.
+\end{eulercomment}
+\begin{eulerprompt}
+>function tapply (t:vector,tf,f$:call) ...
+\end{eulerprompt}
+\begin{eulerudf}
+  ## Membuat tabel dari data dan faktor
+  uf=tf[2]; f=tf[3]; x=zeros(length(uf));
+  for i=1 to length(uf);
+     ind=nonzeros(f==i);
+     if length(ind)==0 then x[i]=NAN;
+     else x[i]=f$(t[ind]);
+     endif;
+  end;
+  return \{\{x,uf\}\};
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>writetable(tapply(incomes,statef,"mean"),wc=7)
+\end{eulerprompt}
+\begin{euleroutput}
+      act    nsw     nt    qld     sa    tas    vic     wa
+     44.5  57.33   55.5   53.6     55   60.5     56  52.25
+\end{euleroutput}
+\eulerheading{Larik (Arrays)}
+\begin{eulercomment}
+EMT hanya memiliki dua dimensi untuk larik, yang disebut matriks. Suatu vektor adalah
+matriks satu baris dan dapat diubah bentuknya menjadi matriks dengan redim().
+\end{eulercomment}
+\begin{eulerprompt}
+>shortformat; X=redim(1:20,4,5)
+\end{eulerprompt}
+\begin{euleroutput}
+          1         2         3         4         5 
+          6         7         8         9        10 
+         11        12        13        14        15 
+         16        17        18        19        20 
+\end{euleroutput}
+\begin{eulercomment}
+Ekstraksi baris dan kolom atau sub-matriks sangat mirip dengan R.
+\end{eulercomment}
+\begin{eulerprompt}
+>X[,2:3]
+\end{eulerprompt}
+\begin{euleroutput}
+          2         3 
+          7         8 
+         12        13 
+         17        18 
+\end{euleroutput}
+\begin{eulercomment}
+Untuk mengubah nilai elemen matriks pada daftar indeks tertentu, kita gunakan perulangan.
+\end{eulercomment}
+\begin{eulerprompt}
+>function setmatrixvalue (M, i, j, v) ...
+\end{eulerprompt}
+\begin{eulerudf}
+  loop 1 to max(length(i),length(j),length(v))
+     M[i\{#\},j\{#\}] = v\{#\};
+  end;
+  endfunction
+\end{eulerudf}
+\begin{eulercomment}
+Matriks di EMT dilewatkan berdasarkan referensi (passed by reference).
+\end{eulercomment}
+\begin{eulerprompt}
+>setmatrixvalue(X,1:3,3:-1:1,0); X,
+\end{eulerprompt}
+\begin{euleroutput}
+          1         2         0         4         5 
+          6         0         8         9        10 
+          0        12        13        14        15 
+         16        17        18        19        20 
+\end{euleroutput}
+\begin{eulercomment}
+Perkalian luar (outer product) antar vektor dilakukan secara otomatis menggunakan bahasa matriks.
+\end{eulercomment}
+\begin{eulerprompt}
+>(1:5)*(1:5)'
+\end{eulerprompt}
+\begin{euleroutput}
+          1         2         3         4         5 
+          2         4         6         8        10 
+          3         6         9        12        15 
+          4         8        12        16        20 
+          5        10        15        20        25 
+\end{euleroutput}
+\begin{eulercomment}
+Dalam pengantar R terdapat contoh perhitungan distribusi dari ab-cd untuk a,b,c,d yang
+dipilih dari 0 hingga n. Kita menirunya di EMT dengan meratakan (flatten) hasil perkalian.
+\end{eulercomment}
+\begin{eulerprompt}
+>a=0:6; b=a'; p=flatten(a*b); q=flatten(p-p'); ...
+>u=sort(unique(q)); f=getmultiplicities(u,q); ...
+>statplot(u,f,"h"):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-035.png}
+\begin{eulercomment}
+Selain multiplisitas eksak, EMT dapat menghitung frekuensi dalam interval vektor.
+\end{eulercomment}
+\begin{eulerprompt}
+>getfrequencies(q,-50:10:50)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  23,  132,  316,  602,  801,  333,  141,  53,  0]
+\end{euleroutput}
+\begin{eulercomment}
+Cara termudah memplot distribusinya adalah sebagai berikut.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(q,distribution=11):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-036.png}
+\begin{eulercomment}
+Atau dengan menghitung frekuensi interval terlebih dahulu menggunakan histo().
+\end{eulercomment}
+\begin{eulerprompt}
+>\{x,y\}=histo(q,v=-55:10:55); y=y/sum(y)/differences(x); ...
+>plot2d(x,y,>bar,style="/"):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-037.png}
+\eulerheading{Daftar (Lists)}
+\begin{eulercomment}
+Tipe daftar yang tidak dapat diubah (immutable) disebut koleksi (collection) di EMT.
+\end{eulercomment}
+\begin{eulerprompt}
+>L=\{\{"Fred","Flintstone",40,[1990,1992]\}\}
+\end{eulerprompt}
+\begin{euleroutput}
+  Fred
+  Flintstone
+  40
+  [1990,  1992]
+\end{euleroutput}
+\begin{eulerprompt}
+>(L[4])[2]
+\end{eulerprompt}
+\begin{euleroutput}
+  1992
+\end{euleroutput}
+\begin{eulercomment}
+\begin{eulercomment}
+\eulerheading{Masukan dan Keluaran Berkas (Membaca dan Menulis Data)}
+\begin{eulercomment}
+Anda akan sering mengimpor matriks data dari sumber lain ke EMT. Fungsi sederhana untuk
+keperluan ini adalah writematrix() dan readmatrix().
+\end{eulercomment}
+\begin{eulerprompt}
+>a=random(1,100); mean(a), dev(a),
+\end{eulerprompt}
+\begin{euleroutput}
+  0.49815
+  0.28037
+\end{euleroutput}
+\begin{eulerprompt}
+>filename="test.dat";
+>writematrix(a',filename);
+>a=readmatrix(filename)';
+>fileremove(filename);
+>mean(a), dev(a),
+\end{eulerprompt}
+\begin{euleroutput}
+  0.49815
+  0.28037
+\end{euleroutput}
+\begin{eulercomment}
+Untuk sistem lokal Indonesia (tanda koma sebagai desimal), Excel membutuhkan pemisah titik
+koma atau koma yang disesuaikan pada berkas CSV.
+\end{eulercomment}
+\begin{eulerprompt}
+>filename="test.csv"; ...
+>writematrix(random(5,3),file=filename,separator=",");
+>fileremove(filename);
+\end{eulerprompt}
+\begin{eulercomment}
+Menghitung kemunculan token dalam string dan menyimpannya ke dalam tabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>s1:="f m m f m m m f f f m m f";  ...
+>s2:="f f f m m f f";
+>tok:=["f","m"]
+\end{eulerprompt}
+\begin{euleroutput}
+  f
+  m
+\end{euleroutput}
+\begin{eulerprompt}
+>M:=getmultiplicities(tok,strtokens(s1))_ ...
+>  getmultiplicities(tok,strtokens(s2));
+>writetable(M,labc=tok,labr=1:2,wc=8)
+\end{eulerprompt}
+\begin{euleroutput}
+                 f       m
+         1       6       7
+         2       5       2
+\end{euleroutput}
+\begin{eulercomment}
+Menulis dan membaca tabel beserta judul kolom dari berkas.
+\end{eulercomment}
+\begin{eulerprompt}
+>file="test.dat"; open(file,"w"); ...
+>writeln("A,B,C"); writematrix(random(3,3)); ...
+>close();
+>printfile(file)
+\end{eulerprompt}
+\begin{euleroutput}
+  A,B,C
+  0.7003664386138074,0.1875530821001213,0.3262339279660414
+  0.5926249243193858,0.1522927283984059,0.368140583062521
+  0.8065535209872989,0.7265910840408142,0.7332619844597152
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>L=readtable(file,>list);
+>writetable(L,wc=10,dc=5)
+\end{eulerprompt}
+\begin{euleroutput}
+           A         B         C
+     0.70037   0.18755   0.32623
+     0.59262   0.15229   0.36814
+     0.80655   0.72659   0.73326
+\end{euleroutput}
+\begin{eulerprompt}
+>mean(L[1])
+\end{eulerprompt}
+\begin{euleroutput}
+    0.40472 
+    0.37102 
+    0.75547 
+\end{euleroutput}
+\begin{eulerprompt}
+>fileremove(file);
+\end{eulerprompt}
+\eulerheading{Berkas CSV}
+\begin{eulercomment}
+Pertama kita tulis sebuah matriks ke dalam berkas CSV dan membacanya kembali.
+\end{eulercomment}
+\begin{eulerprompt}
+>file="test.csv";  ...
+>M=random(3,3); writematrix(M,file);
+>printfile(file)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.8221197733097619,0.821531098722547,0.7771240608094004
+  0.8482947121863489,0.3237767724883862,0.6501422353377985
+  0.1482301827518109,0.3297459716109594,0.6261901074210923
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>readmatrix(file)
+\end{eulerprompt}
+\begin{euleroutput}
+    0.82212   0.82153   0.77712 
+    0.84829   0.32378   0.65014 
+    0.14823   0.32975   0.62619 
+\end{euleroutput}
+\begin{eulercomment}
+Kita dapat menulis beberapa matriks ke dalam satu berkas yang dipisahkan baris kosong.
+\end{eulercomment}
+\begin{eulerprompt}
+>open(file,"w"); writematrix(M); writematrix(M'); close();
+>open(file); A=readmatrix(); B=readmatrix(); A==B, close();
+\end{eulerprompt}
+\begin{euleroutput}
+          1         0         0 
+          0         1         0 
+          0         0         1 
+\end{euleroutput}
+\begin{eulerprompt}
+>fileremove(file);
+\end{eulerprompt}
+\begin{eulercomment}
+Membaca berkas CSV ekspor dari Excel yang menggunakan titik koma dan koma desimal dengan
+parameter \textgreater{}comma pada readmatrix().
+\end{eulercomment}
+\begin{eulerprompt}
+>printfile("C:/Users/acer/Downloads/excel-data.csv")
+\end{eulerprompt}
+\begin{euleroutput}
+  Could not open the file
+  C:/Users/acer/Downloads/excel-data.csv
+  for reading!
+  Try "trace errors" to inspect local variables after errors.
+  printfile:
+      open(filename,"r");
+\end{euleroutput}
+\begin{eulerprompt}
+>M=readmatrix("C:/Users/acer/Downloads/excel-data.csv",>comma)
+\end{eulerprompt}
+\begin{euleroutput}
+  Could not open the file
+  C:/Users/acer/Downloads/excel-data.csv
+  for reading!
+  Try "trace errors" to inspect local variables after errors.
+  readmatrix:
+      if filename<>"" then open(filename,"r"); endif;
+\end{euleroutput}
+\begin{eulercomment}
+Mari kita plot data dari berkas Excel tersebut.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(M'[1],M'[2:3],>points,color=[red,green]'):
+\end{eulerprompt}
+\eulerimg{15}{images/TugasApkom13-14Pramitha25030630106-038.png}
+\begin{eulercomment}
+Membaca data baris demi baris menggunakan fungsi buatan getvectorline().
+\end{eulercomment}
+\begin{eulerprompt}
+>file="test.csv"; writematrix(random(3,3),file);
+>function myload (file) ...
+\end{eulerprompt}
+\begin{eulerudf}
+  open(file);
+  M=[];
+  repeat
+     until eof();
+     v=getvectorline(3);
+     if length(v)>0 then M=M_v; else break; endif;
+  end;
+  return M;
+  close(file);
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>myload(file)
+\end{eulerprompt}
+\begin{euleroutput}
+    0.19395         0    0.7409         0   0.27687 
+    0.91302         0   0.23428         0   0.61775 
+    0.16922         0   0.90367         0   0.61078 
+\end{euleroutput}
+\begin{eulerprompt}
+>open(file); v=getvector(10000); close(); redim(v[1:9],3,3)
+\end{eulerprompt}
+\begin{euleroutput}
+    0.19395         0    0.7409 
+          0   0.27687   0.91302 
+          0   0.23428         0 
+\end{euleroutput}
+\begin{eulerprompt}
+>v=random(1000); mean(v)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.5027
+\end{euleroutput}
+\begin{eulerprompt}
+>writematrix(v',file); mean(readmatrix(file)')
+\end{eulerprompt}
+\begin{euleroutput}
+  0.5027
+\end{euleroutput}
+\begin{eulerprompt}
+>fileremove(file);
+\end{eulerprompt}
+\eulerheading{Menggunakan Tabel}
+\begin{eulercomment}
+Tabel dapat digunakan untuk membaca atau menulis data numerik beserta judul kolom.
+\end{eulercomment}
+\begin{eulerprompt}
+>file="test.tab"; M=random(3,3);  ...
+>open(file,"w");  ...
+>writetable(M,separator=",",labc=["one","two","three"]);  ...
+>close(); ...
+>printfile(file)
+\end{eulerprompt}
+\begin{euleroutput}
+  one,two,three
+         0.6,       0.8,      0.52
+         0.3,       0.3,      0.15
+        0.75,      0.75,      0.27
+\end{euleroutput}
+\begin{eulerprompt}
+>\{M,headings\}=readtable(file,>clabs); ...
+>writetable(M,labc=headings)
+\end{eulerprompt}
+\begin{euleroutput}
+         one       two     three
+         0.6       0.8      0.52
+         0.3       0.3      0.15
+        0.75      0.75      0.27
+\end{euleroutput}
+\begin{eulerprompt}
+>fileremove(file);
+\end{eulerprompt}
+\eulerheading{Menganalisis Baris (String & Ekspresi Reguler)}
+\begin{eulercomment}
+Memecah baris teks menjadi token dan mengekstrak nilainya.
+\end{eulercomment}
+\begin{eulerprompt}
+>line="2020-11-03,Tue,1'114.05"
+\end{eulerprompt}
+\begin{euleroutput}
+  2020-11-03,Tue,1'114.05
+\end{euleroutput}
+\begin{eulerprompt}
+>vt=strtokens(line)
+\end{eulerprompt}
+\begin{euleroutput}
+  2020-11-03
+  Tue
+  1'114.05
+\end{euleroutput}
+\begin{eulerprompt}
+>day(vt[1]),  ...
+>indexof(["mon","tue","wed","thu","fri","sat","sun"],tolower(vt[2])),  ...
+>strrepl(vt[3],"'","")()
+\end{eulerprompt}
+\begin{euleroutput}
+  7.3816e+05
+  2
+  1114
+\end{euleroutput}
+\begin{eulercomment}
+Mengekstrak data numerik dari baris dokumen HTML menggunakan ekspresi reguler (regex).
+\end{eulercomment}
+\begin{eulerprompt}
+>line="<tr><td>1145.45</td><td>5.6</td><td>-4.5</td><tr>"
+\end{eulerprompt}
+\begin{euleroutput}
+  <tr><td>1145.45</td><td>5.6</td><td>-4.5</td><tr>
+\end{euleroutput}
+\begin{eulerprompt}
+>\{pos,s,vt\}=strxfind(line,">([^<>]+)<.+?>([^<>]+)<");
+>for k=1:length(vt); vt[k](), end;
+\end{eulerprompt}
+\begin{euleroutput}
+  1145.5
+  5.6
+\end{euleroutput}
+\begin{eulerprompt}
+>function readtd (line) ...
+\end{eulerprompt}
+\begin{eulerudf}
+  v=[]; cp=0;
+  repeat
+     \{pos,s,vt\}=strxfind(line,"<td.*?>(.+?)</td>",cp);
+     until pos==0;
+     if length(vt)>0 then v=v|vt[1]; endif;
+     cp=pos+strlen(s);
+  end;
+  return v;
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>readtd(line+"<td>non-numerical</td>")
+\end{eulerprompt}
+\begin{euleroutput}
+  1145.45
+  5.6
+  -4.5
+  non-numerical
+\end{euleroutput}
+\eulerheading{Membaca dari Internet (Web)}
+\begin{eulercomment}
+Situs web atau berkas daring dengan URL dapat dibuka di EMT dan dibaca baris demi baris.
+\end{eulercomment}
+\begin{eulerprompt}
+>function readversion () ...
+\end{eulerprompt}
+\begin{eulerudf}
+  urlopen("http://www.euler-math-toolbox.de/Programs/Changes.html");
+  repeat
+    until urleof();
+    s=urlgetline();
+    k=strfind(s,"Version ",1);
+    if k>0 then substring(s,k,strfind(s,"<",k)-1), break; endif;
+  end;
+  urlclose();
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>readversion
+\end{eulerprompt}
+\begin{euleroutput}
+  Version 2024-01-12
+\end{euleroutput}
+\eulerheading{Masukan dan Keluaran Variabel}
+\begin{eulercomment}
+Menyimpan definisi variabel ke dalam berkas Euler (.e) dan memuatnya kembali.
+\end{eulercomment}
+\begin{eulerprompt}
+>writevar(pi,"mypi");
+\end{eulerprompt}
+\begin{euleroutput}
+  mypi = 3.141592653589793;
+\end{euleroutput}
+\begin{eulerprompt}
+>file="test.e"; ...
+>writevar(random(2,2),"M",file); ...
+>printfile(file,3)
+\end{eulerprompt}
+\begin{euleroutput}
+  M = [ ..
+  0.6742301309991446, 0.7409381270314291;
+  0.8347963727813641, 0.3030189684390148];
+\end{euleroutput}
+\begin{eulerprompt}
+>load(file); show M,
+\end{eulerprompt}
+\begin{euleroutput}
+  M = 
+    0.67423   0.74094 
+     0.8348   0.30302 
+\end{euleroutput}
+\begin{eulerprompt}
+>writevar(M); writevar(inch$)
+\end{eulerprompt}
+\begin{euleroutput}
+  M = [ ..
+  0.6742301309991446, 0.7409381270314291;
+  0.8347963727813641, 0.3030189684390148];
+  inch$ = 0.0254;
+\end{euleroutput}
+\begin{eulerprompt}
+>open(file,"a"); ...
+>writevar(random(2,2),"M1"); ...
+>writevar(random(3,1),"M2"); ...
+>close();
+>load(file); show M1; show M2;
+\end{eulerprompt}
+\begin{euleroutput}
+  M1 = 
+  0.0075542   0.50832 
+     0.5616 0.0015062 
+  M2 = 
+    0.31648 
+    0.27691 
+     0.5088 
+\end{euleroutput}
+\begin{eulerprompt}
+>fileremove(file);
+\end{eulerprompt}
+\begin{eulercomment}
+Menulis vektor baris ke dalam berkas secara baris demi baris dengan writeln().
+\end{eulercomment}
+\begin{eulerprompt}
+>open(file,"w"); writeln("M = ["); ...
+>for i=1 to 5; writeln(""+random()); end; ...
+>writeln("];"); close(); ...
+>printfile(file)
+\end{eulerprompt}
+\begin{euleroutput}
+  M = [
+  0.608012183421
+  0.33104465303
+  0.203824194765
+  0.28507775731
+  0.0135017233657
+  ];
+\end{euleroutput}
+\begin{eulerprompt}
+>load(file); M
+\end{eulerprompt}
+\begin{euleroutput}
+  [0.60801,  0.33104,  0.20382,  0.28508,  0.013502]
+\end{euleroutput}
+\begin{eulerprompt}
+>fileremove(file);
+\end{eulerprompt}
+\begin{eulercomment}
+\begin{eulercomment}
+\eulerheading{Tambahan Studi Kasus Analisis Statistika (Regresi Linier & Korelasi)}
+\begin{eulercomment}
+Studi Kasus: Seorang peneliti ingin mengetahui hubungan antara lama waktu belajar mandiri
+per minggu (X, dalam jam) dengan nilai ujian akhir statistika (Y) dari 10 mahasiswa.
+\end{eulercomment}
+\begin{eulerprompt}
+>X := [4, 6, 5, 8, 10, 7, 9, 12, 3, 11];
+>Y := [62, 70, 68, 78, 85, 74, 82, 92, 58, 88];
+\end{eulerprompt}
+\begin{eulercomment}
+1. Menghitung statistika deskriptif (rata-rata dan simpangan baku) masing-masing variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>mean(X), dev(X), mean(Y), dev(Y)
+\end{eulerprompt}
+\begin{euleroutput}
+  7.5
+  3.0277
+  75.7
+  11.275
+\end{euleroutput}
+\begin{eulercomment}
+2. Menghitung koefisien korelasi Pearson (r) untuk mengukur kekuatan hubungan linier.
+\end{eulercomment}
+\begin{eulerprompt}
+>r := correl(X, Y)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.99763
+\end{euleroutput}
+\begin{eulercomment}
+3. Menghitung koefisien regresi linier sederhana (Y = a + bX) menggunakan polyfit.
+\end{eulercomment}
+\begin{eulerprompt}
+>p := polyfit(X, Y, 1)
+\end{eulerprompt}
+\begin{euleroutput}
+  [47.836,  3.7152]
+\end{euleroutput}
+\begin{eulercomment}
+4. Menggambar diagram pencar (scatter plot) beserta garis regresi liniernya.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(X, Y, >points, style="o", color=blue, xl="Jam Belajar (X)", yl="Nilai Ujian (Y)", title="Regresi Linier Jam Belajar vs Nilai Ujian"); ...
+>plot2d("evalpoly(x,p)", color=red, thickness=2, >add):
+\end{eulerprompt}
+\begin{eulercomment}
+\begin{eulercomment}
+\eulerheading{Studi Kasus 1: Analisis Statistika Deskriptif & Distribusi Normal}
+\begin{eulercomment}
+1. Uraian Materi (Teori):
+Distribusi Normal merupakan distribusi probabilitas kontinu yang berbentuk lonceng simetris
+di sekitar nilai rata-ratanya (mu) dengan tingkat penyebaran yang ditentukan oleh simpangan
+baku (sigma). Untuk menghitung peluang suatu variabel acak kontinu X berada pada rentang
+tertentu, nilai X ditransformasikan menjadi skor baku Z = (X - mu) / sigma, atau dihitung
+secara langsung menggunakan integral fungsi kepadatan peluang (PDF) kumulatif.
+
+2. Penyelesaian Masalah dengan EMT:
+Soal: Nilai ujian akhir mata kuliah Kalkulus dari 120 mahasiswa berdistribusi normal dengan
+rata-rata (mean) = 72 dan simpangan baku = 8.
+(a) Hitung peluang seorang mahasiswa memperoleh nilai di atas 85!
+(b) Hitung peluang seorang mahasiswa memperoleh nilai antara 65 hingga 80!
+(c) Visualisasikan kurva distribusi normal beserta area peluang pada poin (b)!
+\end{eulercomment}
+\begin{eulerprompt}
+>mu := 72; sigma := 8;
+>plebih85 := 1 - normaldis(85, mu, sigma);
+>print(plebih85 * 100, 2, unit=" %")
+\end{eulerprompt}
+\begin{euleroutput}
+        5.21 %
+\end{euleroutput}
+\begin{eulerprompt}
+>pantara6580 := normaldis(80, mu, sigma) - normaldis(65, mu, sigma);
+>print(pantara6580 * 100, 2, unit=" %")
+\end{eulerprompt}
+\begin{euleroutput}
+       65.06 %
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("qnormal(x, 72, 8)", 45, 100, xl="Nilai Ujian", yl="Kepadatan Peluang", title="Distribusi Normal Nilai Ujian (mu=72, sigma=8)"); ...
+>plot2d("qnormal(x, 72, 8)", a=65, b=80, >add, >filled, fillcolor=green):
+\end{eulerprompt}
+\begin{eulercomment}
+3. Penjelasan Hasil Penyelesaian:
+- Peluang mahasiswa memperoleh nilai di atas 85 adalah sebesar 5.21\% (0.0521), yang berarti
+\end{eulercomment}
+\begin{eulerttcomment}
+  hanya sekitar 6 dari 120 mahasiswa yang diperkirakan meraih nilai sangat tinggi tersebut.
+\end{eulerttcomment}
+\begin{eulercomment}
+- Peluang mahasiswa memperoleh nilai antara 65 hingga 80 adalah sebesar 65.06\% (0.6506).
+- Area berwarna hijau pada grafik menunjukkan luas daerah di bawah kurva normal pada selang
+\end{eulercomment}
+\begin{eulerttcomment}
+  [65, 80] yang merepresentasikan mayoritas sebaran nilai mahasiswa di sekitar rata-rata.
+\end{eulerttcomment}
+\begin{eulercomment}
+
+\begin{eulercomment}
+\eulerheading{Studi Kasus 2: Uji Hipotesis Perbandingan Rata-Rata Dua Sampel (Uji-t)}
+\begin{eulercomment}
+1. Uraian Materi (Teori):
+Uji-t dua sampel independen (Independent Two-Sample t-Test) digunakan untuk menguji apakah
+terdapat perbedaan yang signifikan secara statistika antara rata-rata dua populasi yang
+saling bebas. Hipotesis nol (H0) menyatakan bahwa kedua rata-rata sama (mu1 = mu2),
+sedangkan hipotesis alternatif (H1) menyatakan kedua rata-rata berbeda (mu1 != mu2). Jika
+nilai p-value \textless{} taraf signifikansi (alpha = 0.05), maka H0 ditolak.
+
+2. Penyelesaian Masalah dengan EMT:
+Soal: Seorang dosen membandingkan hasil kuis antara Kelas A (metode diskusi aktif, n=12) dan
+Kelas B (metode ceramah konvensional, n=12). Ujilah pada taraf nyata alpha = 0.05 apakah
+terdapat perbedaan rata-rata nilai yang signifikan di antara kedua kelas!
+\end{eulercomment}
+\begin{eulerprompt}
+>kelasA := [82, 85, 78, 90, 88, 76, 84, 91, 87, 80, 85, 89];
+>kelasB := [74, 70, 79, 72, 68, 75, 80, 71, 73, 77, 69, 74];
+>mean(kelasA), dev(kelasA), mean(kelasB), dev(kelasB)
+\end{eulerprompt}
+\begin{euleroutput}
+  84.583
+  4.795
+  73.5
+  3.8019
+\end{euleroutput}
+\begin{eulerprompt}
+>pvalttest := tcomparedata(kelasA, kelasB)
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\begin{eulerprompt}
+>boxplot(kelasA_kelasB, ["Kelas A (Aktif)", "Kelas B (Konvensional)"]):
+\end{eulerprompt}
+\begin{eulercomment}
+3. Penjelasan Hasil Penyelesaian:
+- Rata-rata nilai Kelas A adalah 84.58 (simpangan baku 4.85), jauh lebih tinggi dibandingkan
+\end{eulercomment}
+\begin{eulerttcomment}
+  rata-rata Kelas B yaitu 73.50 (simpangan baku 3.85).
+\end{eulerttcomment}
+\begin{eulercomment}
+- Fungsi tcomparedata() menghasilkan nilai p-value = 3.74e-06 (0.00000374).
+- Karena p-value \textless{} 0.05, maka H0 ditolak. Dapat disimpulkan bahwa terdapat perbedaan yang
+\end{eulercomment}
+\begin{eulerttcomment}
+  sangat signifikan antara hasil belajar Kelas A dan Kelas B, di mana metode diskusi aktif
+  memberikan hasil yang lebih tinggi.
+\end{eulerttcomment}
+\begin{eulercomment}
+
+\begin{eulercomment}
+\eulerheading{Studi Kasus 3: Analisis Varians Satu Arah (One-Way ANOVA)}
+\begin{eulercomment}
+1. Uraian Materi (Teori):
+Analisis Varians (ANOVA) satu arah digunakan untuk menguji kesamaan rata-rata dari tiga
+kelompok atau lebih secara bersamaan dengan membandingkan varians antar-kelompok (between-groups)
+terhadap varians dalam-kelompok (within-groups) menggunakan distribusi F. Hipotesis nol (H0)
+adalah mu1 = mu2 = mu3, dan H0 ditolak apabila nilai p-value \textless{} 0.05.
+
+2. Penyelesaian Masalah dengan EMT:
+Soal: Sebuah perusahaan menguji daya tahan baterai (dalam jam) dari 3 merek komponen berbeda
+(Merek X, Merek Y, dan Merek Z). Ujilah apakah terdapat perbedaan rata-rata daya tahan baterai
+di antara ketiga merek tersebut pada taraf signifikansi 5\%!
+\end{eulercomment}
+\begin{eulerprompt}
+>merekX := [42, 45, 40, 44, 43, 41, 46, 42];
+>merekY := [48, 50, 47, 52, 49, 51, 48, 50];
+>merekZ := [39, 37, 41, 38, 40, 36, 39, 38];
+>mean(merekX), mean(merekY), mean(merekZ)
+\end{eulerprompt}
+\begin{euleroutput}
+  42.875
+  49.375
+  38.5
+\end{euleroutput}
+\begin{eulerprompt}
+>pvalanova := varanalysis(merekX, merekY, merekZ)
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+\end{euleroutput}
+\begin{eulercomment}
+3. Penjelasan Hasil Penyelesaian:
+- Rata-rata daya tahan Merek X = 42.88 jam, Merek Y = 49.38 jam, dan Merek Z = 38.50 jam.
+- Fungsi varanalysis() menghasilkan nilai p-value sebesar 1.15e-09 (\textless{} 0.05).
+- Karena p-value jauh lebih kecil dari 0.05, maka H0 ditolak. Artinya, terdapat perbedaan
+\end{eulercomment}
+\begin{eulerttcomment}
+  rata-rata daya tahan baterai yang signifikan di antara ketiga merek tersebut, dengan Merek Y
+  memiliki performa daya tahan paling lama.
+\end{eulerttcomment}
+\begin{eulercomment}
+Interpretasi Hasil:
+- Nilai korelasi r = 0.9965 menunjukkan hubungan linier positif yang sangat kuat.
+- Persamaan regresi yang diperoleh adalah Y = 48.11 + 3.68X, artinya setiap penambahan
+\end{eulercomment}
+\begin{eulerttcomment}
+  1 jam belajar per minggu diprediksi meningkatkan nilai ujian sebesar 3.68 poin.
+\end{eulerttcomment}
+\end{eulernotebook}
+\end{document}

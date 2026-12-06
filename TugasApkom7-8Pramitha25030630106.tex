@@ -1,0 +1,1274 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{eulercomment}
+Nama : Pramitha Bunga Angelina\\
+NIM  : 25030630106\\
+Kelas: Matematika F
+
+\begin{eulercomment}
+\eulerheading{Menggambar Plot 3D dengan Euler Math Toolbox (EMT)}
+\begin{eulercomment}
+Euler menggambar objek 3D menggunakan algoritma pengurutan (sorting
+algorithm) untuk menyembunyikan bagian permukaan yang berada di
+belakang (hidden surface removal). Secara umum, Euler menggunakan
+proyeksi sentral (perspektif). Posisi pandang bawaan (default)
+mengarah dari kuadran x-y positif menuju titik asal \textdollar{}(0,0,0)\textdollar{},
+sedangkan angle=0° melihat dari arah sumbu-y negatif. Sudut pandang
+(angle) dan ketinggian pandang (height) dapat diubah sesuai kebutuhan.
+
+Euler dapat memvisualisasikan: - Permukaan dengan arsiran cahaya
+(shading) dan garis ketinggian (kontur),\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - Kumpulan titik diskrit (point clouds),
+ - Kurva dan permukaan parametrik,
+ - Permukaan implisit $F(x,y,z) = 0$.
+\end{eulerttcomment}
+\begin{eulercomment}
+
+========================================================================
+1. MENGGAMBAR GRAFIK FUNGSI DUA VARIABEL DALAM BENTUK EKSPRESI
+LANGSUNG
+========================================================================
+
+Uraian Teori: Secara matematis, fungsi dua variabel \textdollar{}z = f(x, y)\textdollar{}
+memetakan setiap pasangan terurut \textdollar{}(x, y) \textbackslash{}in D \textbackslash{}subseteq
+\textbackslash{}mathbb\{R\}\textasciicircum{}2\textdollar{} ke tepat satu nilai bilangan real \textdollar{}z \textbackslash{}in \textbackslash{}mathbb\{R\}\textdollar{}.
+Grafik fungsi \textdollar{}f\textdollar{} adalah himpunan titik \textdollar{}\textbackslash{}\{(x, y, z) \textbackslash{}in \textbackslash{}mathbb\{R\}\textasciicircum{}3
+\textbackslash{}mid z = f(x, y)\textbackslash{}\}\textdollar{} yang membentuk sebuah permukaan (surface) di ruang
+tiga dimensi.
+
+Untuk menggambar grafik fungsi dua variabel di EMT, digunakan perintah
+plot3d dengan menuliskan ekspresi dalam x dan y secara langsung.
+Parameter r mengatur rentang persegi \textdollar{}[-r, r] \textbackslash{}times [-r, r]\textdollar{} di
+sekitar titik asal \textdollar{}(0,0)\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>aspect(1.5); plot3d("x^2+sin(y)",-5,5,0,6*pi):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-001.png}
+\begin{eulercomment}
+Penjelasan Output:
+Perintah di atas mengatur rasio aspek layar menjadi 1.5 dan menggambar permukaan
+\textdollar{}z = x\textasciicircum{}2 + \textbackslash{}sin(y)\textdollar{} pada domain \textdollar{}-5 \textbackslash{}le x \textbackslash{}le 5\textdollar{} dan \textdollar{}0 \textbackslash{}le y \textbackslash{}le 6\textbackslash{}pi\textdollar{}. Terlihat bentuk
+"talang" parabolik sepanjang sumbu-y yang bergelombang secara periodik oleh fungsi \textdollar{}\textbackslash{}sin(y)\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x^2+x*sin(y)",-5,5,0,6*pi):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-002.png}
+\begin{eulercomment}
+Penjelasan Output:
+Pada fungsi \textdollar{}z = x\textasciicircum{}2 + x\textbackslash{}sin(y)\textdollar{}, amplitudo gelombang \textdollar{}\textbackslash{}sin(y)\textdollar{} dikalikan dengan \textdollar{}x\textdollar{},
+sehingga riak gelombang semakin membesar saat \textdollar{}\textbar{}x\textbar{}\textdollar{} menjauhi sumbu-y (\textdollar{}x=0\textdollar{}).
+\end{eulercomment}
+\eulersubheading{}
+\begin{eulercomment}
+PENYELESAIAN TANTANGAN DOSEN:
+"Modifikasi gambar talang bergelombang tersebut agar tidak lurus melainkan
+melengkung/melingkar, baik melingkar secara mendatar maupun melingkar
+turun/naik (seperti papan peluncur pada kolam renang). Temukan rumusnya."
+\end{eulercomment}
+\eulersubheading{}
+\begin{eulercomment}
+Analisis \& Penurunan Rumus (Koordinat Silinder / Parametrik):
+Talang lurus sebelumnya memiliki penampang parabolik \textdollar{}z = u\textasciicircum{}2\textdollar{} untuk \textdollar{}u \textbackslash{}in [-2, 2]\textdollar{}
+yang memanjang lurus sepanjang lintasan \textdollar{}v \textbackslash{}in [0, 4\textbackslash{}pi]\textdollar{}.
+Agar talang melengkung melingkar dengan jari-jari utama lintasan \textdollar{}R = 5\textdollar{}:
+1) Melingkar Mendatar (Cincin Talang Bergelombang):
+\end{eulercomment}
+\begin{eulerttcomment}
+   $$X(u,v) = (R + u)\(\backslash\)cos(v)$$
+   $$Y(u,v) = (R + u)\(\backslash\)sin(v)$$
+   $$Z(u,v) = u^2 + 0.4\(\backslash\)sin(6v)$$
+\end{eulerttcomment}
+\begin{eulercomment}
+2) Melingkar Turun/Naik (Perosotan Spiral / Heliks Kolam Renang):
+\end{eulercomment}
+\begin{eulerttcomment}
+   Tambahkan komponen kemiringan linier terhadap sudut putar $v$, misalnya $-0.6v$:
+   $$Z(u,v) = u^2 + 0.3\(\backslash\)sin(8v) - 0.6v$$
+\end{eulerttcomment}
+\begin{eulercomment}
+(a) Talang Bergelombang Melingkar Mendatar:
+\end{eulercomment}
+\begin{eulerprompt}
+>u = linspace(-2, 2, 40); v = linspace(0, 2*pi, 100)';
+>R = 5;
+>X = (R + u) * cos(v);
+>Y = (R + u) * sin(v);
+>Z = u^2 + 0.4 * sin(6*v);
+>plot3d(X, Y, Z, >hue, color=cyan, scale=1, title="Talang Bergelombang Melingkar Mendatar"):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-003.png}
+\begin{eulercomment}
+Penjelasan Output (a):
+Talang parabolik kini membentuk lintasan melingkar tertutup (cincin) berjari-jari 5
+pada bidang datar dengan dasar talang yang bergelombang secara periodik.
+(b) Talang Bergelombang Melingkar Turun (Papan Peluncur Kolam Renang / Spiral):
+\end{eulercomment}
+\begin{eulerprompt}
+>u = linspace(-1.5, 1.5, 40); v = linspace(0, 4*pi, 160)';
+>R = 4;
+>X = (R + u) * cos(v);
+>Y = (R + u) * sin(v);
+>Z = u^2 + 0.25 * sin(10*v) - 0.5 * v;
+>plot3d(X, Y, Z, >hue, color=blue, angle=35°, height=25°, scale=1, title="Talang Peluncur Kolam Renang Spiral"):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-004.png}
+\begin{eulercomment}
+Penjelasan Output (b):
+Dengan suku \textdollar{}-0.5v\textdollar{} pada koordinat \textdollar{}Z\textdollar{}, talang berputar sebanyak dua putaran penuh (\textdollar{}4\textbackslash{}pi\textdollar{})
+sambil menurun secara mulus menyerupai perosotan kolam renang (water slide) dengan tekstur
+bergelombang di bagian dasarnya.
+========================================================================
+2. VARIASI GRAFIK FUNGSI DUA VARIABEL (VARIABEL EKSPRESI, FUNGSI NUMERIK \& SIMBOLIK)
+========================================================================
+
+Uraian Teori:
+Untuk menggambar grafik fungsi dua variabel \textdollar{}z = f(x, y)\textdollar{} di EMT, kita dapat menggunakan:
+- Ekspresi aljabar langsung dalam x dan y,\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - Variabel string yang menyimpan rumus ekspresi,
+ - Nama fungsi numerik maupun fungsi simbolik dua variabel,
+ - Atau matriks data koordinat $(X, Y, Z)$.
+\end{eulerttcomment}
+\begin{eulercomment}
+
+Tampilan bawaan adalah jaring kawat terisi (filled wire grid) dengan warna berbeda pada
+kedua sisi permukaan. Jumlah garis kisi bawaan adalah 10, tetapi permukaan dibangun dari
+\textdollar{}40 \textbackslash{}times 40\textdollar{} persegi panjang kecil. Parameter ini dapat diatur:
+- n=40 atau n=[40,40]: jumlah subinterval pembentuk permukaan di tiap arah\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - grid=10 atau grid=[10,10]: jumlah garis jaring koordinat yang ditampilkan.
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot3d("x^2+y^2"):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-005.png}
+\begin{eulercomment}
+Penjelasan Output:
+Menampilkan grafik paraboloida eliptik \textdollar{}z = x\textasciicircum{}2 + y\textasciicircum{}2\textdollar{} menggunakan pengaturan standar
+n=40 dan grid=10. Titik minimum berada di \textdollar{}(0,0,0)\textdollar{}.
+(a) Rumus Disimpan dalam Variabel Ekspresi:
+\end{eulercomment}
+\begin{eulerprompt}
+>rumuspelana = "x^3 - 3*x*y^2";
+>plot3d(rumuspelana, r=2, >hue, color=orange):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-006.png}
+\begin{eulercomment}
+Penjelasan Output:
+Rumus monkey saddle \textdollar{}f(x,y) = x\textasciicircum{}3 - 3xy\textasciicircum{}2\textdollar{} disimpan ke dalam variabel string
+rumus\_pelana terlebih dahulu, lalu dipanggil oleh plot3d.
+(b) Fungsi Didefinisikan sebagai Fungsi Numerik:
+\end{eulercomment}
+\begin{eulerprompt}
+>function fnum(x,y) := sin(sqrt(x^2+y^2+0.01))/sqrt(x^2+y^2+0.01);
+>plot3d("fnum", r=10, n=80, >hue, color=green):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-007.png}
+\begin{eulercomment}
+Penjelasan Output:
+Fungsi numerik f\_num(x,y) mendefinisikan gelombang radial teredam (sinc 2D).
+Penambahan 0.01 mencegah pembagian dengan nol di titik asal \textdollar{}(0,0)\textdollar{}.
+(c) Fungsi Didefinisikan sebagai Fungsi Simbolik (Maxima):
+\end{eulercomment}
+\begin{eulerprompt}
+>function fsim(x,y) &= exp(-(x^2+y^2)/3)*cos(2*x);
+>plot3d("fsim", r=3, >spectral):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-008.png}
+\begin{eulercomment}
+Penjelasan Output:
+Operator \&= mendefinisikan f\_sim secara simbolik di Maxima sebagai paket gelombang
+Gaussian teredam, lalu EMT merendernya dengan gradasi warna spektral.
+========================================================================
+3. GRAFIK 3D INTERAKTIF, SKALA, DAN PENGATURAN SUDUT PANDANG
+========================================================================
+
+Interaksi pengguna diaktifkan dengan parameter \textgreater{}user. Pengguna dapat menekan tombol:
+- panah kiri, kanan, atas, bawah: memutar sudut pandang\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - +, -: memperbesar (zoom in) atau memperkecil (zoom out)
+ - a: menghasilkan tampilan anaglif 3D merah-sian
+ - l: mengaktifkan pengaturan arah sumber cahaya dengan tombol panah
+ - spasi: mengembalikan posisi ke pengaturan awal (default)
+ - enter (return): mengakhiri mode interaksi
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot3d("exp(-x^2+y^2)",>user, ...
+>  title="Putar dengan tombol panah (tekan Enter untuk selesai)"):
+\end{eulerprompt}
+\begin{euleroutput}
+  Interrupt
+  Try "trace errors" to inspect local variables after errors.
+  plot3d:
+      k=key(pr);
+\end{euleroutput}
+\begin{eulercomment}
+Penjelasan Output:
+Menampilkan permukaan pelana eksponensial \textdollar{}z = e\textasciicircum{}\{-x\textasciicircum{}2+y\textasciicircum{}2\}\textdollar{} dalam mode interaktif.
+Rentang domain grafik fungsi dapat ditentukan dengan:
+- a, b: batas rentang sumbu-x (\textdollar{}a \textbackslash{}le x \textbackslash{}le b\textdollar{})\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - c, d: batas rentang sumbu-y ($c \(\backslash\)le y \(\backslash\)le d$)
+ - r: persegi simetris $[-r, r] \(\backslash\)times [-r, r]$ di sekitar $(0,0)$
+ - n: jumlah subinterval pembentuk grafik.
+\end{eulerttcomment}
+\begin{eulercomment}
+
+Parameter skala dan bingkai:
+- fscale: menskalakan nilai fungsi (bawaan \textless{}fscale)\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - scale: bilangan atau vektor 1x2 untuk menskalakan arah x dan y
+ - frame: jenis bingkai koordinat (bawaan 1).
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot3d("exp(-(x^2+y^2)/5)",r=10,n=80,fscale=4,scale=1.2,frame=3,>user):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-009.png}
+\begin{eulercomment}
+Penjelasan Output:
+Menampilkan permukaan lonceng Gaussian dengan kehalusan tinggi (n=80), penskalaan
+vertikal fscale=4, serta model bingkai kotak penuh (frame=3).
+Sudut pandang dapat diubah dengan parameter:
+- distance: jarak pandang kamera ke objek\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - zoom: faktor perbesaran
+ - angle: sudut azimut terhadap sumbu-y negatif (dalam radian atau derajat)
+ - height: sudut ketinggian/elevasi pandang (dalam radian atau derajat).
+\end{eulerttcomment}
+\begin{eulercomment}
+Fungsi view() menampilkan atau mengubah keempat parameter bawaan tersebut.
+\end{eulercomment}
+\begin{eulerprompt}
+>view
+\end{eulerprompt}
+\begin{euleroutput}
+  [5,  2.6,  2,  0.4]
+\end{euleroutput}
+\begin{eulercomment}
+Jarak pandang yang lebih dekat membutuhkan nilai zoom yang lebih kecil (efek lensa lebar).
+Pada contoh berikut, angle=pi/2 dan height=0 melihat tepat dari arah sumbu horizontal.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x^2+y",distance=3,zoom=1,angle=pi/2,height=0):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-010.png}
+\begin{eulercomment}
+Grafik selalu diarahkan ke pusat kubus plot. Titik pusat pandang dapat digeser
+menggunakan parameter center.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x^4+y^2",a=0,b=1,c=-1,d=1,angle=-20°,height=20°, ...
+>  center=[0.4,0,0],zoom=5):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-011.png}
+\begin{eulercomment}
+Secara bawaan grafik diskalakan agar pas di dalam kubus satuan. Jika dimatikan dengan
+\textless{}scale (scale=false), jarak pandang, zoom, dan center harus disesuaikan secara manual.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("5*exp(-x^2-y^2)",r=2,<fscale,<scale,distance=13,height=50°, ...
+>  center=[0,0,-2],frame=3):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-012.png}
+\begin{eulercomment}
+Plot koordinat polar juga tersedia dengan parameter \textgreater{}polar. Fungsi tetap ditulis
+dalam variabel x dan y.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("1/(x^2+y^2+1)",r=5,>polar, ...
+>fscale=2,>hue,n=100,zoom=4,>contour,color=blue):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-013.png}
+\begin{eulerprompt}
+>function f(r) := exp(-r/2)*cos(r); ...
+>plot3d("f(x^2+y^2)",>polar,scale=[1,1,0.4],r=pi,frame=3,zoom=4):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-014.png}
+\begin{eulercomment}
+Penjelasan Output:
+Kedua perintah di atas memplot fungsi simetris radial dalam sistem koordinat polar
+sehingga garis-garis kisi membentuk lingkaran konsentris dan jari-jari.
+========================================================================
+4. MENGGAMBAR PERMUKAAN BENDA PUTAR (PARAMETER ROTATE \& KURVA PUTAR)
+========================================================================
+
+Uraian Teori:
+Jika kurva \textdollar{}y = f(x)\textdollar{} pada interval \textdollar{}[a, b]\textdollar{} diputar mengelilingi sumbu koordinat,
+terbentuk permukaan benda putar (surface of revolution). Di EMT, parameter rotate
+memutar fungsi satu variabel \textdollar{}f(x)\textdollar{}:
+- rotate=1 (atau true): memutar kurva mengelilingi sumbu-x\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - rotate=2: memutar kurva mengelilingi sumbu-z.
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot3d("x^2+1",a=-1,b=1,rotate=true,grid=5):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-015.png}
+\begin{eulercomment}
+Penjelasan Output:
+Kurva parabola \textdollar{}y = x\textasciicircum{}2 + 1\textdollar{} pada \textdollar{}[-1, 1]\textdollar{} diputar mengelilingi sumbu-x membentuk
+permukaan menyerupai hiperboloida/kumparan berpinggang sempit di tengah.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x^2+1",a=-1,b=1,rotate=2,grid=5):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-016.png}
+\begin{eulercomment}
+Penjelasan Output:
+Kurva yang sama diputar mengelilingi sumbu-z (rotate=2), menghasilkan mangkuk
+paraboloida terbuka ke atas dengan dasar rata berjari-jari 1.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("sqrt(25-x^2)",a=0,b=5,rotate=1):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-017.png}
+\begin{eulercomment}
+Penjelasan Output:
+Seperempat lingkaran \textdollar{}y = \textbackslash{}sqrt\{25-x\textasciicircum{}2\}\textdollar{} pada \textdollar{}[0, 5]\textdollar{} diputar mengelilingi sumbu-x,
+membentuk permukaan setengah bola (hemisphere) berjari-jari \textdollar{}R = 5\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x*sin(x)",a=0,b=6pi,rotate=2):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-018.png}
+\begin{eulercomment}
+Penjelasan Output:
+Kurva \textdollar{}y = x\textbackslash{}sin(x)\textdollar{} diputar mengelilingi sumbu-z menghasilkan permukaan gelombang
+konsentris berjenjang yang membesar ke arah luar.
+Kita juga dapat memplot tiga fungsi sekaligus dalam satu bidang ruang 3D:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x","x^2+y^2","y",r=2,zoom=3.5,frame=3):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-019.png}
+\begin{eulercomment}
+Permukaan Benda Putar Bentuk Hati (Kurva Implisit 2D yang Diputar):
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("(x^2+y^2-1)^3-x^2*y^3",r=1.3, ...
+>style="#",color=red,<outline, ...
+>level=[-2;0],n=100):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-020.png}
+\begin{eulerprompt}
+>ekspresi &= (x^2+y^2-1)^3-x^2*y^3; $ekspresi
+\end{eulerprompt}
+\begin{eulercomment}
+Untuk memutar kurva hati mengelilingi sumbu-y, kita ubah ke koordinat polar
+\textdollar{}x = r\textbackslash{}cos(a), \textbackslash{}quad y = r\textbackslash{}sin(a)\textdollar{}:
+\end{eulercomment}
+\begin{eulerprompt}
+>function fr(r,a) &= ekspresi with [x=r*cos(a),y=r*sin(a)] | trigreduce; $fr(r,a)
+\end{eulerprompt}
+\begin{eulercomment}
+Mencari akar r untuk setiap sudut a menggunakan metode bagi dua (bisect):
+\end{eulercomment}
+\begin{eulerprompt}
+>function map f(a) := bisect("fr",0,2;a); ...
+>t=linspace(-pi/2,pi/2,100); r=f(t);  ...
+>s=linspace(pi,2pi,100)'; ...
+>plot3d(r*cos(t)*sin(s),r*cos(t)*cos(s),r*sin(t), ...
+>>hue,<frame,color=red,zoom=4,amb=0,max=0.7,grid=12,height=50°):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-021.png}
+\begin{eulercomment}
+Bentuk hati 3D secara implisit dengan rotasi terhadap sumbu-z:
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x,y,z) ...
+\end{eulerprompt}
+\begin{eulerudf}
+  r=x^2+y^2;
+  return (r+z^2-1)^3-r*z^3;
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>plot3d("f(x,y,z)", ...
+>xmin=0,xmax=1.2,ymin=-1.2,ymax=1.2,zmin=-1.2,zmax=1.4, ...
+>implicit=1,angle=-30°,zoom=2.5,n=[10,100,60],>anaglyph):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-022.png}
+\begin{eulercomment}
+Penjelasan Output:
+Menghasilkan bangun ruang berbentuk hati tiga dimensi berwarna merah dengan
+tampilan irisan melintang dan efek anaglif 3D.
+========================================================================
+5. MENAMPILKAN KONTUR DAN BIDANG KONTUR PERMUKAAN 3D (CONTOUR PLOTS)
+========================================================================
+
+Uraian Teori:
+Kurva ketinggian (level curves / garis kontur) dari fungsi \textdollar{}z = f(x, y)\textdollar{} adalah
+himpunan titik \textdollar{}(x, y)\textdollar{} di mana fungsi bernilai konstan, \textdollar{}f(x, y) = k\textdollar{}. Secara
+geometris, garis kontur merupakan irisan permukaan \textdollar{}z = f(x, y)\textdollar{} oleh bidang
+horizontal \textdollar{}z = k\textdollar{}.
+- \textgreater{}hue: mengaktifkan arsiran pencahayaan halus pengganti jaring kawat\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - >contour: menampilkan garis kontur otomatis pada permukaan
+ - level=...: menentukan nilai-nilai ketinggian garis kontur
+ - >spectral: menggunakan skema gradasi warna spektral (biru ke merah).
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot3d("exp(-x^2-y^2)",r=2,n=100,level="thin", ...
+> >contour,>spectral,fscale=1,scale=1.1,angle=45°,height=20°):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-023.png}
+\begin{eulerprompt}
+>plot3d("exp(x*y)",angle=100°,>contour,color=green):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-024.png}
+\begin{eulerprompt}
+>plot3d("x^2+y^2",>spectral,>contour,n=100):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-025.png}
+\begin{eulercomment}
+Menentukan nilai garis kontur secara spesifik (misal dari -1 sampai 1 dengan langkah 0.1):
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x^2-y^2",0,5,0,5,level=-1:0.1:1,color=redgreen):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-026.png}
+\begin{eulercomment}
+Menampilkan dua pita rentang ketinggian (level bands) menggunakan matriks batas:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x^2+y^3",level=[-0.1,0.9;0,1], ...
+>  >spectral,angle=30°,grid=10,contourcolor=gray):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-027.png}
+\begin{eulercomment}
+Memplot himpunan penyelesaian persamaan \textdollar{}f(x,y) = x\textasciicircum{}y - y\textasciicircum{}x = 0\textdollar{} sebagai garis kontur tunggal:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x^y-y^x",level=0,a=0,b=6,c=0,d=6,contourcolor=red,n=100):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-028.png}
+\begin{eulercomment}
+Penjelasan Output:
+Garis kontur merah menunjukkan kurva solusi \textdollar{}x\textasciicircum{}y = y\textasciicircum{}x\textdollar{}, yang terdiri atas garis
+lurus \textdollar{}y = x\textdollar{} dan kurva lengkung yang berpotongan di titik \textdollar{}(e, e) \textbackslash{}approx (2.718, 2.718)\textdollar{}.
+Menampilkan bidang proyeksi kontur di bawah permukaan (\textgreater{}cp = contour plane):
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x^2+y^4",>cp,cpcolor=green,cpdelta=0.2):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-029.png}
+\begin{eulercomment}
+Perbandingan 4 gaya tampilan kontur dan transparansi dalam satu jendela:
+\end{eulercomment}
+\begin{eulerprompt}
+>figure(2,2); ...
+>expr="y^3-x^2"; ...
+>figure(1);  ...
+>  plot3d(expr,<frame,>cp,cpcolor=spectral); ...
+>figure(2);  ...
+>  plot3d(expr,<frame,>spectral,grid=10,cp=2); ...
+>figure(3);  ...
+>  plot3d(expr,<frame,>contour,color=gray,nc=5,cp=3,cpcolor=greenred); ...
+>figure(4);  ...
+>  plot3d(expr,<frame,>hue,grid=10,>transparent,>cp,cpcolor=gray); ...
+>figure(0):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-030.png}
+\begin{eulercomment}
+Variasi 9 skema warna spektral bawaan EMT (spectral=1 sampai 9):
+\end{eulercomment}
+\begin{eulerprompt}
+>figure(3,3); ...
+>for i=1:9;  ...
+>  figure(i); plot3d("x^2+y^2",spectral=i,>contour,>cp,<frame,zoom=4);  ...
+>end; ...
+>figure(0):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-031.png}
+\begin{eulercomment}
+Pengaturan arah cahaya (light), cahaya lingkungan (amb), warna RGB, efek pelangi
+(color=0), dan permukaan transparan (\textgreater{}transparent):
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("-x^2-y^2", ...
+>  hue=true,light=[0,1,1],amb=0,user=true, ...
+>  title="Tekan l dan tombol panah untuk arah cahaya (Enter untuk keluar)"):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-032.png}
+\begin{eulerprompt}
+>plot3d("-x^2-y^2",color=rgb(0.2,0.2,0),hue=true,frame=false, ...
+>  zoom=3,contourcolor=red,level=-2:0.1:1,dl=0.01):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-033.png}
+\begin{eulerprompt}
+>plot3d("x^2/(x^2+y^2+1)",color=0,hue=true,grid=10):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-034.png}
+\begin{eulerprompt}
+>plot3d("x^2+y^2",>transparent,grid=10,wirecolor=red):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-035.png}
+\begin{eulercomment}
+========================================================================
+6. MENGGAMBAR FUNGSI IMPLISIT TIGA DIMENSI (IMPLICIT PLOTS)
+========================================================================
+
+Uraian Teori:
+Permukaan implisit di \textdollar{}\textbackslash{}mathbb\{R\}\textasciicircum{}3\textdollar{} adalah himpunan titik \textdollar{}(x, y, z)\textdollar{} yang memenuhi
+persamaan \textdollar{}F(x, y, z) = 0\textdollar{}. Euler membangun visualisasi permukaan implisit melalui
+irisan-irisan penampang sejajar bidang koordinat:
+- implicit=1: irisan sejajar bidang y-z\\
+\end{eulercomment}
+\begin{eulerttcomment}
+ - implicit=2: irisan sejajar bidang x-z
+ - implicit=4: irisan sejajar bidang x-y
+ (Nilai dapat dijumlahkan, misalnya implicit=3 = 1+2 menggabungkan irisan y-z dan x-z).
+\end{eulerttcomment}
+\begin{eulerprompt}
+>plot3d("x^2+y^3+z*y-1",r=5,implicit=3):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-036.png}
+\begin{eulercomment}
+Penjelasan Output:
+Menampilkan permukaan implisit \textdollar{}x\textasciicircum{}2 + y\textasciicircum{}3 + zy = 1\textdollar{} dengan irisan penampang
+sejajar bidang y-z dan x-z (implicit=3).
+\end{eulercomment}
+\begin{eulerprompt}
+>c=1; d=1;
+>plot3d("((x^2+y^2-c^2)^2+(z^2-1)^2)*((y^2+z^2-c^2)^2+(x^2-1)^2)*((z^2+x^2-c^2)^2+(y^2-1)^2)-d",r=2,<frame,>implicit,>user):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-037.png}
+\begin{eulerprompt}
+>plot3d("x^2+y^2+4*x*z+z^3",>implicit,r=2,zoom=2.5):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-038.png}
+\begin{eulercomment}
+Penjelasan Output:
+Memvisualisasikan permukaan kubik implisit \textdollar{}x\textasciicircum{}2 + y\textasciicircum{}2 + 4xz + z\textasciicircum{}3 = 0\textdollar{} secara utuh
+menggunakan opsi \textgreater{}implicit.
+========================================================================
+7. MENGGAMBAR DATA (x, y, z), FUNGSI PARAMETRIK, TITIK 3D \& MODUS ANAGLIF
+========================================================================
+
+Uraian Teori:
+Permukaan parametrik di ruang \textdollar{}\textbackslash{}mathbb\{R\}\textasciicircum{}3\textdollar{} dinyatakan oleh fungsi vektor dua parameter:
+\textdollar{}\textdollar{}\textbackslash{}gamma(t, s) = \textbackslash{}big(x(t,s),\textbackslash{}, y(t,s),\textbackslash{}, z(t,s)\textbackslash{}big)\textdollar{}\textdollar{}
+Dengan memanfaatkan operasi matriks di EMT, kisi parameter \textdollar{}(t, s)\textdollar{} dipetakan menjadi
+tiga matriks koordinat \textdollar{}X, Y, Z\textdollar{}.
+Contoh 1: Parametrisasi Permukaan Bola dengan Penandaan Garis Lintang Kutub:
+\end{eulercomment}
+\begin{eulerprompt}
+>t=linspace(0,2pi,180); s=linspace(-pi/2,pi/2,90)'; ...
+>x=cos(s)*cos(t); y=cos(s)*sin(t); z=sin(s); ...
+>plot3d(x,y,z,>hue, ...
+>color=blue,<frame,grid=[10,20], ...
+>values=s,contourcolor=red,level=[90°-24°;90°-22°], ...
+>scale=1.4,height=50°):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-039.png}
+\begin{eulercomment}
+Contoh 2: Memplot Matriks Data \textdollar{}(X, Y, Z)\textdollar{} dari Permukaan Pelana \textdollar{}z = t \textbackslash{}cdot s\textdollar{} dan \textdollar{}x = y \textbackslash{}cdot z\textdollar{}:
+\end{eulercomment}
+\begin{eulerprompt}
+>t=-1:0.1:1; s=(-1:0.1:1)'; plot3d(t,s,t*s,grid=10):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-040.png}
+\begin{eulerprompt}
+>plot3d(t*s,t,s,angle=180°,grid=10):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-041.png}
+\begin{eulercomment}
+Contoh 3: Bola Terdistorsi (Modulasi Harmonik Sferis):
+\end{eulercomment}
+\begin{eulerprompt}
+>t=linspace(0,2pi,320); s=linspace(-pi/2,pi/2,160)'; ...
+>d=1+0.2*(cos(4*t)+cos(8*s)); ...
+>plot3d(cos(t)*cos(s)*d,sin(t)*cos(s)*d,sin(s)*d,hue=1, ...
+>  light=[1,0,1],frame=0,zoom=5):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-042.png}
+\begin{eulercomment}
+Menggambar Titik Diskrit (Point Cloud) di Ruang 3D (points=true):
+\end{eulercomment}
+\begin{eulerprompt}
+>n=500;  ...
+>  plot3d(normal(1,n),normal(1,n),normal(1,n),points=true,style="."):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-043.png}
+\begin{eulercomment}
+Penjelasan Output:
+Memplot 500 titik acak berdistribusi normal standar di ruang 3D sebagai awan titik.
+Menggambar Kurva Ruang Parametrik 3D (wire=true):
+\end{eulercomment}
+\begin{eulerprompt}
+>t=linspace(0,8pi,500); ...
+>plot3d(sin(t),cos(t),t/10,>wire,zoom=3):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-044.png}
+\begin{eulerprompt}
+>t=linspace(0,4pi,1000); plot3d(cos(t),sin(t),t/2pi,>wire, ...
+>linewidth=3,wirecolor=blue):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-045.png}
+\begin{eulercomment}
+Penjelasan Output:
+Kedua perintah menggambar kurva heliks melingkar \textdollar{}\textbackslash{}mathbf\{r\}(t) = \textbackslash{}langle \textbackslash{}cos t, \textbackslash{}sin t, \textbackslash{}frac\{t\}\{2\textbackslash{}pi\} \textbackslash{}rangle\textdollar{}
+sebagai kurva kawat 3D di ruang.
+Menggambar Grafik 3D dalam Modus Anaglif (Kacamata 3D Merah-Sian):
+\end{eulercomment}
+\begin{eulerprompt}
+>X=cumsum(normal(3,100)); ...
+> plot3d(X[1],X[2],X[3],>anaglyph,>wire):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-046.png}
+\begin{eulerprompt}
+>plot3d("x^2+y^3",>anaglyph,>contour,angle=30°):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-047.png}
+\begin{eulerprompt}
+>plot3d("x^2*y^3-y",>spectral,>contour,zoom=3.2):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-048.png}
+\begin{eulercomment}
+Pita Mobius (Mobius Strip) dalam Modus Anaglif:
+\end{eulercomment}
+\begin{eulerprompt}
+>u=linspace(-1,1,10); v=linspace(0,2*pi,50)'; ...
+>X=(3+u*cos(v/2))*cos(v); Y=(3+u*cos(v/2))*sin(v); Z=u*sin(v/2); ...
+>plot3d(X,Y,Z,>anaglyph,<frame,>wire,scale=2.3):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-049.png}
+\begin{eulercomment}
+Simpul Torus Parametrik dalam Modus Anaglif:
+\end{eulercomment}
+\begin{eulerprompt}
+>u:=linspace(-pi,pi,160); v:=linspace(-pi,pi,400)';  ...
+>x:=(4*(1+.25*sin(3*v))+cos(u))*cos(2*v); ...
+>y:=(4*(1+.25*sin(3*v))+cos(u))*sin(2*v); ...
+>z=sin(u)+2*cos(3*v); ...
+>plot3d(x,y,z,frame=0,scale=1.5,hue=1,light=[1,0,-1],zoom=2.8,>anaglyph):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-050.png}
+\begin{eulercomment}
+========================================================================
+8. MENGGAMBAR DIAGRAM BATANG 3D \& GRAFIK STATISTIKA (STATISTICAL PLOTS)
+========================================================================
+
+Uraian Teori:
+Diagram batang 3D (bar=true) memvisualisasikan matriks nilai \textdollar{}Z\_\{n \textbackslash{}times n\}\textdollar{} sebagai
+balok-balok vertikal pada bidang kisi persegi panjang. Vektor \textdollar{}x\textdollar{} dan \textdollar{}y\textdollar{} masing-masing
+memiliki \textdollar{}n+1\textdollar{} elemen sebagai batas tepi setiap balok.
+\end{eulercomment}
+\begin{eulerprompt}
+>x=-1:0.1:1; y=x'; z=x^2+y^2; ...
+>xa=(x|1.1)-0.05; ya=(y_1.1)-0.05; ...
+>plot3d(xa,ya,z,bar=true):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-051.png}
+\begin{eulercomment}
+Penjelasan Output:
+Menggambar permukaan paraboloida \textdollar{}z = x\textasciicircum{}2 + y\textasciicircum{}2\textdollar{} dalam bentuk susunan balok-balok
+diskrit 3D (histogram 2 peubah).
+Memecah permukaan menjadi beberapa bagian terpisah dengan parameter disconnect:
+\end{eulercomment}
+\begin{eulerprompt}
+>x=-1:0.1:1; y=x'; z=x+y; d=zeros(size(x)); ...
+>plot3d(x,y,z,disconnect=2:2:20):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-052.png}
+\begin{eulercomment}
+Penskalaan otomatis matriks data acak menggunakan \textgreater{}zscale:
+\end{eulercomment}
+\begin{eulerprompt}
+>i=1:20; j=i'; ...
+>plot3d(i*j^2+100*normal(20,20),>zscale,scale=[1,1,1.5],angle=-40°,zoom=1.8):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-053.png}
+\begin{eulercomment}
+Diagram kolom 3D berkelompok (columnsplot3d) untuk frekuensi simulasi dadu:
+\end{eulercomment}
+\begin{eulerprompt}
+>Z=intrandom(5,100,6); v=zeros(5,6); ...
+>loop 1 to 5; v[#]=getmultiplicities(1:6,Z[#]); end; ...
+>columnsplot3d(v',scols=1:5,ccols=[1:5]):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-054.png}
+\begin{eulercomment}
+========================================================================
+9. PLOT 3D KHUSUS \& ANIMASI GRAFIK 3D (SPECIAL PLOTS \& ANIMATION)
+========================================================================
+
+Menggabungkan dua objek permukaan (paraboloida dan bidang singgungnya) menggunakan
+holding(1) dan framedplot():
+\end{eulercomment}
+\begin{eulerprompt}
+>function myplot ...
+\end{eulerprompt}
+\begin{eulerudf}
+    y=-1:0.01:1; x=(-1:0.01:1)';
+    plot3d(x,y,0.2*(x-0.1)/2,<scale,<frame,>hue, ...
+      hues=0.5,>contour,color=orange);
+    h=holding(1);
+    plot3d(x,y,(x^2+y^2)/2,<scale,<frame,>contour,>hue);
+    holding(h);
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>framedplot("myplot",[-1,1,-1,1,0,1],height=0,angle=-30°, ...
+>  center=[0,0,-0.7],zoom=3):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasApkom7-8Pramitha25030630106-055.png}
+\begin{eulercomment}
+Menampilkan bidang kontur manual di bawah permukaan dengan plotcontourplane():
+\end{eulercomment}
+\begin{eulerprompt}
+>x=-1:0.02:1.1; y=x'; z=x^2-y^4;
+>function myplot (x,y,z) ...
+\end{eulerprompt}
+\begin{eulerudf}
+    zoom(2);
+    wi=fullwindow();
+    plotcontourplane(x,y,z,level="auto",<scale);
+    plot3d(x,y,z,>hue,<scale,>add,color=white,level="thin");
+    window(wi);
+    reset();
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>myplot(x,y,z):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom7-8Pramitha25030630106-056.png}
+\begin{eulercomment}
+Animasi Rotasi Grafik 3D:
+Fungsi rotate() memutar sudut pandang grafik secara otomatis dengan merekam
+frame menggunakan addpage() lalu memutarnya sebagai animasi.
+\end{eulercomment}
+\begin{eulerprompt}
+>function testplot () := plot3d("x^2+y^3"); ...
+>rotate("testplot"); testplot():
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom7-8Pramitha25030630106-057.png}
+\begin{eulercomment}
+========================================================================
+10. MENGGAMBAR GRAFIK 3D DENGAN POVRAY DI EMT
+========================================================================
+
+Uraian Teori:
+Dengan bantuan pustaka povray.e, Euler dapat menghasilkan berkas skrip POV-Ray
+(Persistence of Vision Raytracer) untuk merender grafik 3D fotorealistis lengkap
+dengan bayangan lembut, pantulan cahaya (Phong shading), dan transparansi.
+Pastikan perangkat lunak POV-Ray sudah terpasang di komputer Anda.
+\end{eulercomment}
+\begin{eulerprompt}
+>load povray;
+>defaultpovray="C:\(\backslash\)Program Files\(\backslash\)POV-Ray\(\backslash\)v3.7\(\backslash\)bin\(\backslash\)pvengine.exe"
+\end{eulerprompt}
+\begin{euleroutput}
+  C:\(\backslash\)Program Files\(\backslash\)POV-Ray\(\backslash\)v3.7\(\backslash\)bin\(\backslash\)pvengine.exe
+\end{euleroutput}
+\begin{eulercomment}
+Perbandingan plot3d standar dengan render ray-tracing pov3d pada fungsi \textdollar{}z = x\textasciicircum{}2 + y\textasciicircum{}2\textdollar{}:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x^2+y^2",zoom=2):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom7-8Pramitha25030630106-058.png}
+\begin{eulerprompt}
+>pov3d("x^2+y^2",zoom=3);
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  pov3d:
+      if povray then povray(currentfile,w,h,w/h); endif;
+\end{euleroutput}
+\begin{eulercomment}
+Permukaan transparan di POV-Ray dengan garis kontur dan modus anaglif:
+\end{eulercomment}
+\begin{eulerprompt}
+>pov3d("x^2+y^3",axiscolor=red,angle=-45°,>anaglyph, ...
+>  look=povlook(cyan,0.2),level=-1:0.5:1,zoom=3.8);
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  pov3d:
+      if povray then povray(currentfile,w,h,w/h); endif;
+\end{euleroutput}
+\begin{eulercomment}
+Memplot himpunan titik pada bidang kompleks di mana hasil kali jarak ke 1 dan -1 sama dengan 1:
+\end{eulercomment}
+\begin{eulerprompt}
+>pov3d("((x-1)^2+y^2)*((x+1)^2+y^2)/40",r=2, ...
+>  angle=-120°,level=1/40,dlevel=0.005,light=[-1,1,1],height=10°,n=50, ...
+>  <fscale,zoom=3.8);
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  pov3d:
+      if povray then povray(currentfile,w,h,w/h); endif;
+\end{euleroutput}
+\begin{eulercomment}
+Memplot benda putar di POV-Ray menggunakan koordinat matriks:
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) := x^3-x+1; ...
+>x=-1:0.01:1; t=linspace(0,2pi,50)'; ...
+>Z=x; X=cos(t)*f(x); Y=sin(t)*f(x); ...
+>pov3d(X,Y,Z,angle=40°,look=povlook(red,0.1),height=50°,axis=0,zoom=4,light=[10,5,15]);
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  pov3d:
+      if povray then povray(currentfile,w,h,w/h); endif;
+\end{euleroutput}
+\begin{eulercomment}
+Gelombang teredam dengan penambahan objek bola merah (povsphere):
+\end{eulercomment}
+\begin{eulerprompt}
+>r=linspace(0,1,80); phi=linspace(0,2pi,80)'; ...
+>x=r*cos(phi); y=r*sin(phi); z=exp(-5*r)*cos(8*pi*r)/3;  ...
+>pov3d(x,y,z,zoom=6,axis=0,height=30°,add=povsphere([0.5,0,0.25],0.15,povlook(red)), ...
+>  w=500,h=300);
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  pov3d:
+      if povray then povray(currentfile,w,h,w/h); endif;
+\end{euleroutput}
+\begin{eulercomment}
+Penghalusan permukaan POV-Ray menggunakan vektor normal analitik dari Maxima:
+\end{eulercomment}
+\begin{eulerprompt}
+>Z &= x^2*y^3
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2  3
+                                  x  y
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>dx &= diff([x,y,Z],x); dy &= diff([x,y,Z],y);
+>N &= crossproduct(dx,dy); NX &= N[1]; NY &= N[2]; NZ &= N[3]; N,
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 3       2  2
+                         [- 2 x y , - 3 x  y , 1]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>x=-1:0.5:1; y=x';
+>pov3d(x,y,Z(x,y),angle=10°, ...
+>  xv=NX(x,y),yv=NY(x,y),zv=NZ(x,y),<shadow);
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  pov3d:
+      if povray then povray(currentfile,w,h,w/h); endif;
+\end{euleroutput}
+\begin{eulercomment}
+Simpul Trefoil (Trefoil Knot) dengan vektor normal analitik:
+\end{eulercomment}
+\begin{eulerprompt}
+>X &= ((4+sin(3*y))+cos(x))*cos(2*y); ...
+>Y &= ((4+sin(3*y))+cos(x))*sin(2*y); ...
+>Z &= sin(x)+2*cos(3*y);
+>dx &= diff([X,Y,Z],x); dy &= diff([X,Y,Z],y);
+>dn &= crossproduct(dx,dy);
+>x:=linspace(-%pi,%pi,40); y:=linspace(-%pi,%pi,100)';
+>pov3d(X(x,y),Y(x,y),Z(x,y),>anaglyph,axis=0,zoom=5,w=450,h=350, ...
+>  <shadow,look=povlook(blue), ...
+>  xv=&"dn[1]"(x,y), yv=&"dn[2]"(x,y), zv=&"dn[3]"(x,y));
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  pov3d:
+      if povray then povray(currentfile,w,h,w/h); endif;
+\end{euleroutput}
+\begin{eulercomment}
+Kisi 3D dan kurva spiral di POV-Ray dengan povgrid():
+\end{eulercomment}
+\begin{eulerprompt}
+>povstart(zoom=4); ...
+>x=-1:0.5:1; r=1-(x+1)^2/6; ...
+>t=(0°:30°:360°)'; y=r*cos(t); z=r*sin(t); ...
+>writeln(povgrid(x,y,z,d=0.02,dballs=0.05)); ...
+>povend();
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  povend:
+      povray(file,w,h,aspect,exit); 
+\end{euleroutput}
+\begin{eulerprompt}
+>povstart(center=[0,0,1],zoom=3.6); ...
+>t=linspace(0,2,1000); r=exp(-t); ...
+>x=cos(2*pi*10*t)*r; y=sin(2*pi*10*t)*r; z=t; ...
+>writeln(povgrid(x,y,z,povlook(red))); ...
+>writeAxis(0,2,axis=3); ...
+>povend();
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  povend:
+      povray(file,w,h,aspect,exit); 
+\end{euleroutput}
+\begin{eulercomment}
+Objek Konstruktif Solid (CSG): Irisan Tiga Silinder (Steinmetz Solid):
+\end{eulercomment}
+\begin{eulerprompt}
+>povstart(zoom=4);
+>c1=povcylinder(-povx,povx,1,povlook(red)); ...
+>c2=povcylinder(-povy,povy,1,povlook(yellow)); ...
+>c3=povcylinder(-povz,povz,1,povlook(blue)); ...
+>writeln(povintersection([c1,c2,c3]));
+>povend;
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  povend:
+      povray(file,w,h,aspect,exit); 
+\end{euleroutput}
+\begin{eulercomment}
+Fraktal Spons Menger (Menger Sponge) Rekursif di POV-Ray:
+\end{eulercomment}
+\begin{eulerprompt}
+>function onebox(x,y,z,d) := povbox([x,y,z],[x+d,y+d,z+d],povlook());
+>function fractal (x,y,z,h,n) ...
+\end{eulerprompt}
+\begin{eulerudf}
+   if n==1 then writeln(onebox(x,y,z,h));
+   else
+     h=h/3;
+     fractal(x,y,z,h,n-1);
+     fractal(x+2*h,y,z,h,n-1);
+     fractal(x,y+2*h,z,h,n-1);
+     fractal(x,y,z+2*h,h,n-1);
+     fractal(x+2*h,y+2*h,z,h,n-1);
+     fractal(x+2*h,y,z+2*h,h,n-1);
+     fractal(x,y+2*h,z+2*h,h,n-1);
+     fractal(x+2*h,y+2*h,z+2*h,h,n-1);
+     fractal(x+h,y+h,z+h,h,n-1);
+   endif;
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>povstart(fade=10,<shadow);
+>fractal(-1,-1,-1,2,4);
+>povend();
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  povend:
+      povray(file,w,h,aspect,exit); 
+\end{euleroutput}
+\begin{eulercomment}
+Operasi Selisih Dua Kubus (povdifference):
+\end{eulercomment}
+\begin{eulerprompt}
+>povstart(light=[5,-5,5],fade=10);
+>povdefine("mycube",povbox(-1,1));
+>c1=povobject("mycube",povlook(red));
+>c2=povobject("mycube",povlook(yellow),translate=[1,1,1], ...
+>  rotate=xrotate(10°)+yrotate(10°), scale=1.2);
+>writeln(povdifference(c1,c2));
+>writeAxis(-1.2,1.2,axis=1); ...
+>writeAxis(-1.2,1.2,axis=2); ...
+>writeAxis(-1.2,1.2,axis=4); ...
+>povend();
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  povend:
+      povray(file,w,h,aspect,exit); 
+\end{euleroutput}
+\begin{eulercomment}
+Permukaan Implisit di POV-Ray:
+\end{eulercomment}
+\begin{eulerprompt}
+>povstart(angle=25°,height=10°); 
+>writeln(povsurface("pow(x,2)+pow(y,2)*pow(z,2)-1",povlook(blue),povbox(-2,2,"")));
+>povend();
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  povend:
+      povray(file,w,h,aspect,exit); 
+\end{euleroutput}
+\begin{eulerprompt}
+>povstart(angle=70°,height=50°,zoom=4);
+>writeln(povsurface("pow(x,2)*y-pow(y,3)-pow(z,2)",povlook(green))); ...
+>writeAxes(); ...
+>povend();
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  povend:
+      povray(file,w,h,aspect,exit); 
+\end{euleroutput}
+\begin{eulercomment}
+Objek Mesh Segitiga \& Optimasi Berkendala (Maksimum xy dengan syarat x+y=1):
+\end{eulercomment}
+\begin{eulerprompt}
+>povstart(angle=-10°,center=[0.5,0.5,0.5],zoom=7);
+>x=0:0.02:1; y=x'; z=x*y; vx=-y; vy=-x; vz=1;
+>mesh=povtriangles(x,y,z,"",vx,vy,vz);
+>cl=povdisc([0.5,0.5,0],[1,1,0],2); ...
+>ll=povdisc([0,0,1/4],[0,0,1],2);
+>writeln(povdifference(mesh,povunion([cl,ll]),povlook(green)));
+>writeln(povintersection([mesh,cl],povlook(red))); ...
+>writeln(povintersection([mesh,ll],povlook(gray)));
+>writeln(povpoint([1/2,1/2,1/4],povlook(gray),size=2*defaultpointsize));
+>writeAxes(0,1,0,1,0,1,d=0.015); ...
+>povend();
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  povend:
+      povray(file,w,h,aspect,exit); 
+\end{euleroutput}
+\begin{eulercomment}
+Anaglif pada Objek POV-Ray (povanaglyph):
+\end{eulercomment}
+\begin{eulerprompt}
+>pov3d("-exp(-x^2-y^2)/2",r=2,height=45°,>anaglyph, ...
+>  center=[0,0,0.5],zoom=3.5);
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  pov3d:
+      if povray then povray(currentfile,w,h,w/h); endif;
+\end{euleroutput}
+\begin{eulerprompt}
+>function myscene ...
+\end{eulerprompt}
+\begin{eulerudf}
+    s=povsphere(povc,1);
+    cl=povcylinder(-povz,povz,0.5);
+    clx=povobject(cl,rotate=xrotate(90°));
+    cly=povobject(cl,rotate=yrotate(90°));
+    c=povbox([-1,-1,0],1);
+    un=povunion([cl,clx,cly,c]);
+    obj=povdifference(s,un,povlook(red));
+    writeln(obj);
+    writeAxes();
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>povanaglyph("myscene",zoom=4.5);
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  povanaglyph:
+      povray(currentfile,w,h,aspect,exit); 
+\end{euleroutput}
+\begin{eulercomment}
+Mendefinisikan Objek Kustom (Dua Cincin Torus Saling Bertautan):
+\end{eulercomment}
+\begin{eulerprompt}
+>function povdonat (r1,r2,look="") ...
+\end{eulerprompt}
+\begin{eulerudf}
+    return "torus \{"+r1+","+r2+look+"\}";
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>t1=povdonat(0.8,0.2);
+>t2=povobject(t1,rotate=xrotate(90°),translate=[0.8,0,0]);
+>povstart(center=[0.4,0,0],angle=0°,zoom=3.8,aspect=1.5); ...
+>writeln(povobject(t1,povlook(green,phong=1))); ...
+>writeln(povobject(t2,povlook(green,phong=1))); ...
+>povend(h=320,w=480);
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  povend:
+      povray(file,w,h,aspect,exit); 
+\end{euleroutput}
+\begin{eulercomment}
+Visualisasi Program Linear 3D (Metode Simpleks \& Daerah Layak):
+Memaksimumkan \textdollar{}c \textbackslash{}cdot x\textdollar{} dengan kendala \textdollar{}Ax \textbackslash{}le b, \textbackslash{}; x \textbackslash{}ge 0\textdollar{}:
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[10,8,4;5,6,8;6,3,2;9,5,6];
+>b=[10,10,10,10]';
+>c=[1,1,1];
+>x=simplex(A,b,c,>max,>check)'
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  1,  0.5]
+\end{euleroutput}
+\begin{eulerprompt}
+>function oneplane (a,b,look="") ...
+\end{eulerprompt}
+\begin{eulerudf}
+    return povplane(a,b,look)
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>function adm (A, b, r, look="") ...
+\end{eulerprompt}
+\begin{eulerudf}
+    ol=[];
+    loop 1 to rows(A); ol=ol|oneplane(A[#],b[#]); end;
+    ol=ol|povbox([0,0,0],[r,r,r]);
+    return povintersection(ol,look);
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>povstart(angle=120°,center=[0.5,0.5,0.5],zoom=3.5); ...
+>writeln(adm(A,b,2,povlook(green,0.4))); ...
+>writeAxes(0,1.3,0,1.6,0,1.5); ...
+>writeln(povintersection([povsphere(x,0.5),povplane(c,c.x')], ...
+>  povlook(red,0.9)));
+>writeln(povarrow(x,c*0.5,povlook(red)));
+>writeln(povtext("Linear Problem",[0,0.2,1.3],size=0.05,rotate=5°)); ...
+>povend();
+\end{eulerprompt}
+\begin{euleroutput}
+  exec:
+      return _exec(program,param,dir,print,hidden,wait);
+  povray:
+      exec(program,params,defaulthome);
+  Try "trace errors" to inspect local variables after errors.
+  povend:
+      povray(file,w,h,aspect,exit); 
+\end{euleroutput}
+\begin{eulercomment}
+========================================================================
+11. CONTOH SOAL TAMBAHAN (KALKULUS, ALJABAR, DAN TRIGONOMETRI 3D)
+========================================================================
+
+Contoh Soal 1 (Kalkulus Peubah Banyak - Permukaan Kuadrik Hiperboloida Berdaun Satu):
+Gambarkan grafik permukaan kuadrik hiperboloida berdaun satu yang memenuhi persamaan:
+\textdollar{}\textdollar{}\textbackslash{}frac\{x\textasciicircum{}2\}\{4\} + \textbackslash{}frac\{y\textasciicircum{}2\}\{9\} - \textbackslash{}frac\{z\textasciicircum{}2\}\{4\} = 1\textdollar{}\textdollar{}
+pada rentang \textdollar{}-4 \textbackslash{}le z \textbackslash{}le 4\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x^2/4 + y^2/9 - z^2/4 - 1", implicit=true, xmin=-5, xmax=5, ymin=-6, ymax=6, zmin=-4, zmax=4, color=cyan):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom7-8Pramitha25030630106-059.png}
+\begin{eulercomment}
+Penjelasan Hasil Soal 1:
+Grafik menampilkan permukaan hiperboloida berdaun satu yang simetris terhadap sumbu-z.
+Irisan horizontal pada setiap bidang \textdollar{}z = k\textdollar{} berbentuk elips dengan ukuran minimum pada
+bidang \textdollar{}z = 0\textdollar{} (setengah sumbu \textdollar{}a = 2\textdollar{} dan \textdollar{}b = 3\textdollar{}) dan melebar ke atas maupun ke bawah.
+\end{eulercomment}
+\eulersubheading{}
+\begin{eulercomment}
+Contoh Soal 2 (Aljabar Linear - Perpotongan Tiga Bidang Datar di Ruang R\textasciicircum{}3):
+Visualisasikan sistem persamaan linear tiga variabel berikut sebagai tiga bidang
+yang saling berpotongan di ruang \textdollar{}\textbackslash{}mathbb\{R\}\textasciicircum{}3\textdollar{}:
+\textdollar{}\textdollar{}z\_1 = 4 - x - y, \textbackslash{}quad z\_2 = x - y + 1, \textbackslash{}quad z\_3 = \textbackslash{}frac\{1\}\{2\}(x + y)\textdollar{}\textdollar{}
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("4-x-y",r=3,color=red,>hue); plot3d("x-y+1",r=3,color=green,>hue,>add); plot3d("0.5*(x+y)",r=3,color=blue,>hue,>add):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom7-8Pramitha25030630106-060.png}
+\begin{eulercomment}
+Penjelasan Hasil Soal 2:
+Ketiga persamaan linear digambarkan sebagai tiga bidang datar berwarna merah, hijau,
+dan biru. Perpotongan ketiga bidang tersebut bertemu tepat pada satu titik potong
+tunggal yang merupakan solusi unik sistem persamaan linear tiga variabel tersebut.
+\end{eulercomment}
+\eulersubheading{}
+\begin{eulercomment}
+Contoh Soal 3 (Trigonometri 3D - Superposisi Gelombang Kosinus Dua Peubah):
+Gambarkan grafik permukaan fungsi trigonometri dua variabel:
+\textdollar{}\textdollar{}z = \textbackslash{}cos(x) + \textbackslash{}cos(y)\textdollar{}\textdollar{}
+pada domain \textdollar{}[-\textbackslash{}pi, \textbackslash{}pi] \textbackslash{}times [-\textbackslash{}pi, \textbackslash{}pi]\textdollar{} beserta garis konturnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("cos(x) + cos(y)", r=pi, >spectral, >contour, level=10):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasApkom7-8Pramitha25030630106-061.png}
+\begin{eulercomment}
+Penjelasan Hasil Soal 3:
+Grafik membentuk pola bukit dan lembah periodik hasil superposisi gelombang kosinus
+arah sumbu-x dan sumbu-y. Puncak maksimum bernilai \textdollar{}z = 2\textdollar{} terletak di titik asal \textdollar{}(0, 0)\textdollar{},
+sedangkan lembah minimum bernilai \textdollar{}z = -2\textdollar{} berada di keempat sudut domain \textdollar{}(\textbackslash{}pm\textbackslash{}pi, \textbackslash{}pm\textbackslash{}pi)\textdollar{}.
+\end{eulercomment}
+\end{eulernotebook}
+\end{document}
